@@ -13,6 +13,7 @@ export const HOP_DURATION = 450
 export const FALL_TIME_FACTOR = 40
 export const ROOM_WIDTH = 640
 export const ROOM_HEIGHT = 360
+export const BASKET = { lane: 2, x: 205 }
 
 export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
 export type Facing = "left" | "right"
@@ -32,6 +33,8 @@ type PetState = {
   moveHeld: (x: number, feetY: number) => void
   drop: () => void
   land: () => void
+  goingToBed: boolean
+  toggleSleep: () => void
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
@@ -48,6 +51,34 @@ export const findLandingLane = (x: number, feetY: number) => {
   return lane === -1 ? LANES.length - 1 : lane
 }
 
+const walkStep = (state: PetState, target: number): Partial<PetState> => {
+  const x = clampToLane(state.lane, target)
+  if (x === state.x) return {}
+  return {
+    x,
+    facing: x < state.x ? "left" : "right",
+    activity: "walk",
+    moveMs: (Math.abs(x - state.x) / WALK_SPEED) * 1000,
+  }
+}
+
+const hopStep = (state: PetState, lane: number): Partial<PetState> => {
+  if (lane === state.lane || lane < 0 || lane >= LANES.length) return {}
+  return {
+    lane,
+    x: clampToLane(lane, state.x),
+    activity: "hop",
+    moveMs: HOP_DURATION,
+  }
+}
+
+const stepToBasket = (state: PetState): Partial<PetState> => {
+  if (state.lane !== BASKET.lane) return hopStep(state, state.lane + Math.sign(BASKET.lane - state.lane))
+  if (state.x !== BASKET.x) return walkStep(state, BASKET.x)
+  return { activity: "sleep", facing: "left", goingToBed: false, moveMs: 0 }
+}
+
+
 export const usePetStore = create<PetState>()((set) => ({
   lane: 1,
   x: 300,
@@ -55,39 +86,21 @@ export const usePetStore = create<PetState>()((set) => ({
   facing: "left",
   activity: "idle",
   moveMs: 0,
+  goingToBed: false,
 
-  walkTo: (target) =>
-    set((state) => {
-      const x = clampToLane(state.lane, target)
-      if (x === state.x) return {}
-      return {
-        x,
-        facing: x < state.x ? "left" : "right",
-        activity: "walk",
-        moveMs: (Math.abs(x - state.x) / WALK_SPEED) * 1000,
-      }
-    }),
+  walkTo: (target) => set((state) => walkStep(state, target)),
 
-  hopTo: (lane) =>
-    set((state) => {
-      if (lane === state.lane || lane < 0 || lane >= LANES.length) return {}
-      return {
-        lane,
-        x: clampToLane(lane, state.x),
-        activity: "hop",
-        moveMs: HOP_DURATION,
-      }
-    }),
+  hopTo: (lane) => set((state) => hopStep(state,lane)),
 
-    jump: () => 
+  jump: () => 
       set((state) => {
         if (state.activity !== "idle") return {}
         return {activity: "jump", moveMs: HOP_DURATION}
       }),
 
-  arrive: () => set({ activity: "idle", moveMs: 0 }),
+  arrive: () => set((state) => (state.goingToBed ? stepToBasket(state) : {activity: "idle", moveMs: 0 })),
 
-  pickUp: () => set({ activity: "held", moveMs: 0 }),
+  pickUp: () => set({ activity: "held", moveMs: 0, goingToBed: false }),
 
   moveHeld: (x, feetY) =>
     set({
@@ -113,4 +126,12 @@ export const usePetStore = create<PetState>()((set) => ({
     }),
 
   land: () => set({ activity: "land", moveMs: 0 }),
+
+  toggleSleep: () =>
+    set((state) => {
+      if (state.activity === "sleep") return { activity: "idle" }
+      if (state.goingToBed) return { goingToBed: false }
+      if (state.activity === "idle") return { goingToBed: true, ...stepToBasket(state) }
+      return { goingToBed: true }
+    }),
 }))

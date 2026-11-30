@@ -1,0 +1,11 @@
+@use "../../../../shared/assets/scss/variables" as *;
+
+.basket-front {
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .basket:hover + .basket-front {
+        filter: $hover-glow;
+    }
+}

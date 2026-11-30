@@ -1,0 +1,3 @@
+$hover-glow:
+    drop-shadow(0 0 calc(1px * var(--scale)) rgb(255 240 190))
+    drop-shadow(0 0 calc(3px * var(--scale)) rgb(255 205 100 / 85%));

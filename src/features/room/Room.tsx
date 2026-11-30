@@ -68,6 +68,7 @@ import { useRoomScale } from "./hooks/useRoomScale"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
+import Basket from "../pet/components/Basket"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 
@@ -279,6 +280,7 @@ const Room = () => {
           onClick={toggleLights}
           pressed={lightsOn}
         />
+        <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
         <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />

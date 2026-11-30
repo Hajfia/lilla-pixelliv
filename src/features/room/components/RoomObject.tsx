@@ -12,9 +12,11 @@ type RoomObjectProps = {
   frames?: number
   duration?: number
   depth?: number
+  className?: string
 }
 
-const RoomObject = ({ src, alt, x, y, width, onClick, pressed, frames, duration = 1000, depth }: RoomObjectProps) => {
+const RoomObject = ({ src, alt, x, y, width, onClick, pressed, frames, duration = 1000, depth, className }: RoomObjectProps) => {
+  const classes = className ? `room-object ${className}`: "room-object"
   const style = { "--x": x, "--y": y, "--width": width, "--z": depth } as CSSProperties
   const spriteStyle = { "--frames": frames, "--duration": `${duration}ms` } as CSSProperties
 
@@ -27,18 +29,18 @@ const RoomObject = ({ src, alt, x, y, width, onClick, pressed, frames, duration 
   if (!onClick) {
     if (sprite) {
       return (
-        <span className="room-object" style={style} role="img" aria-label={alt}>
+        <span className={classes} style={style} role="img" aria-label={alt}>
           {sprite}
         </span>
       )
     }
-    return <img src={src} alt={alt} className="room-object" style={style} />
+    return <img src={src} alt={alt} className={classes} style={style} />
   }
 
   return (
     <button
       type="button"
-      className="room-object room-object--button"
+      className={`${classes} room-object--button`}
       style={style}
       onClick={onClick}
       aria-pressed={pressed}
