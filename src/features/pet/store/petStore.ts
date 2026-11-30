@@ -14,7 +14,7 @@ export const FALL_TIME_FACTOR = 40
 export const ROOM_WIDTH = 640
 export const ROOM_HEIGHT = 360
 
-export type PetActivity = "idle" | "walk" | "hop" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
+export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
 export type Facing = "left" | "right"
 
 type PetState = {
@@ -26,6 +26,7 @@ type PetState = {
   moveMs: number
   walkTo: (target: number) => void
   hopTo: (lane: number) => void
+  jump: () => void
   arrive: () => void
   pickUp: () => void
   moveHeld: (x: number, feetY: number) => void
@@ -77,6 +78,12 @@ export const usePetStore = create<PetState>()((set) => ({
         moveMs: HOP_DURATION,
       }
     }),
+
+    jump: () => 
+      set((state) => {
+        if (state.activity !== "idle") return {}
+        return {activity: "jump", moveMs: HOP_DURATION}
+      }),
 
   arrive: () => set({ activity: "idle", moveMs: 0 }),
 

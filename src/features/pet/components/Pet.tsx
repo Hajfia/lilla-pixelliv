@@ -8,6 +8,7 @@ import type { PetActivity } from "../store/petStore"
 import { usePetRoaming } from "../hooks/usePetRoaming"
 import { usePetDrag } from "../hooks/usePetDrag"
 import "../assets/scss/Pet.scss"
+import { usePetKeyboard } from "../hooks/usePetKeyboard"
 
 type Sprite = {
   src: string
@@ -24,6 +25,7 @@ const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   idle: IDLE_SPRITE,
   walk: WALK_SPRITE,
   hop: WALK_SPRITE,
+  jump: WALK_SPRITE,
   held: HELD_SPRITE,
   fall: FRONT_SPRITE,
   land: FRONT_SPRITE,
@@ -49,6 +51,7 @@ const Pet = () => {
 
   usePetRoaming()
   const dragHandlers = usePetDrag()
+  usePetKeyboard()
 
   const sprite = SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"
@@ -76,6 +79,7 @@ const Pet = () => {
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLSpanElement>) => {
     if (event.animationName === "pet-land") arrive()
+    if (event.animationName === "pet-jump") arrive()
   }
 
   return (
