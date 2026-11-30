@@ -72,6 +72,18 @@
     scale: -1 1;
 }
 
+.pet--sleep {
+    cursor: pointer;
+}
+
+.pet__zzz {
+    position: absolute;
+    left: calc(32 * var(--scale) * 1px);
+    top: calc(-14 * var(--scale) * 1px);
+    width: calc(27 * var(--scale) * 1px);
+    pointer-events: none;
+}
+
 @keyframes pet-hop {
     50% {
         translate: 0 calc(-12px * var(--scale));

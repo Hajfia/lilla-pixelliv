@@ -3,6 +3,8 @@ import chickIdle from "../assets/images/chick-idle.png"
 import chickWalk from "../assets/images/chick-walk.png"
 import chickFront from "../assets/images/chick-front.png"
 import chickHeld from "../assets/images/chick-held.png"
+import chickSleep from "../assets/images/chick-sleep.png"
+import zzz from "../assets/images/zzz.png"
 import { LANES, PET_FEET_Y, PET_SIZE, usePetStore } from "../store/petStore"
 import type { PetActivity } from "../store/petStore"
 import { usePetRoaming } from "../hooks/usePetRoaming"
@@ -20,6 +22,8 @@ const IDLE_SPRITE: Sprite = { src: chickIdle, frames: 4, duration: 2400 }
 const WALK_SPRITE: Sprite = { src: chickWalk, frames: 4, duration: 800 }
 const FRONT_SPRITE: Sprite = { src: chickFront, frames: 1, duration: 1000 }
 const HELD_SPRITE: Sprite = { src: chickHeld, frames: 4, duration: 600 }
+const SLEEP_SPRITE: Sprite = { src: chickSleep, frames: 2, duration: 1600 }
+const ZZZ_SPRITE: Sprite = { src: zzz, frames: 4, duration: 2400 }
 
 const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   idle: IDLE_SPRITE,
@@ -29,6 +33,7 @@ const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   held: HELD_SPRITE,
   fall: FRONT_SPRITE,
   land: FRONT_SPRITE,
+  sleep: SLEEP_SPRITE,
 }
 
 const FINISHED_BY: Partial<Record<PetActivity, string>> = {
@@ -48,6 +53,7 @@ const Pet = () => {
   const moveMs = usePetStore((state) => state.moveMs)
   const arrive = usePetStore((state) => state.arrive)
   const land = usePetStore((state) => state.land)
+  const toggleSleep = usePetStore((state) => state.toggleSleep)
 
   usePetRoaming()
   const dragHandlers = usePetDrag()
@@ -55,6 +61,7 @@ const Pet = () => {
 
   const sprite = SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"
+  const isAsleep = activity === "sleep"
   const feetY = isHeld ? heldY : LANES[lane]
 
   const style = {
@@ -68,6 +75,11 @@ const Pet = () => {
   const spriteStyle = {
     "--frames": sprite.frames,
     "--duration": `${sprite.duration}ms`,
+  } as CSSProperties
+
+  const zzzStyle = {
+    "--frames": ZZZ_SPRITE.frames,
+    "--duration": `${ZZZ_SPRITE.duration}ms`,
   } as CSSProperties
 
   const handleTransitionEnd = (event: TransitionEvent<HTMLSpanElement>) => {
@@ -90,6 +102,7 @@ const Pet = () => {
       aria-label="Kyckling"
       onTransitionEnd={handleTransitionEnd}
       onAnimationEnd={handleAnimationEnd}
+      onClick={isAsleep ? toggleSleep : undefined}
       {...dragHandlers}
     >
       <span className={facing === "right" ? "pet__body pet__body--right" : "pet__body"}>
@@ -97,6 +110,11 @@ const Pet = () => {
           <img src={sprite.src} alt="" className="sprite__strip" draggable={false} />
         </span>
       </span>
+      {isAsleep && (
+        <span className="sprite pet__zzz" style={zzzStyle}>
+          <img src={ZZZ_SPRITE.src} alt="" className="sprite__strip" draggable={false} />
+          </span>
+      )}
     </span>
   )
 }
