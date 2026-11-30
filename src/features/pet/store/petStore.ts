@@ -88,6 +88,7 @@ export const usePetStore = create<PetState>()((set) => ({
       heldY: clamp(feetY, PET_FEET_Y, ROOM_HEIGHT),
     }),
 
+  // let go: find the lane below, then fall to it (or land right away if already there)
   drop: () =>
     set((state) => {
       const lane = findLandingLane(state.x, state.heldY)
@@ -99,6 +100,8 @@ export const usePetStore = create<PetState>()((set) => ({
         x,
         activity: "fall",
         moveMs: Math.sqrt(distance) * FALL_TIME_FACTOR,
+        // fall time grows with the square root of the distance, realistic gravity,
+        // so long drops don't feel slow and floaty (ease-in in Pet.scss adds the speed-up)
       }
     }),
 
