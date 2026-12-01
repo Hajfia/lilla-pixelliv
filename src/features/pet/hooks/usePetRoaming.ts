@@ -8,9 +8,10 @@ const randomBetween = (min: number, max: number) => min + Math.random() * (max -
 
 export const usePetRoaming = () => {
   const activity = usePetStore((state) => state.activity)
+  const walkDirection = usePetStore((state) => state.walkDirection)
 
   useEffect(() => {
-    if (activity !== "idle") return
+    if (activity !== "idle" || walkDirection) return
 
     const timer = window.setTimeout(() => {
       const { lane, x, walkTo, hopTo } = usePetStore.getState()
@@ -33,5 +34,5 @@ export const usePetRoaming = () => {
     }, randomBetween(2000, 5000))
 
     return () => window.clearTimeout(timer)
-  }, [activity])
+  }, [activity, walkDirection])
 }

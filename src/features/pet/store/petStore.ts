@@ -15,6 +15,7 @@ export const ROOM_WIDTH = 640
 export const ROOM_HEIGHT = 360
 export const BASKET = { lane: 2, x: 205 }
 export const EAT_SPOT = { lane: 0, x: 534}
+export const WALK_STEP = 15
 
 export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
 export type Facing = "left" | "right"
@@ -28,6 +29,10 @@ type PetState = {
   facing: Facing
   activity: PetActivity
   moveMs: number
+  walkFrom: number
+  walkStartedAt: number
+  walkDirection: number
+  setWalkDirection: (direction: number) => void
   walkTo: (target: number) => void
   hopTo: (lane: number) => void
   jump: () => void
@@ -66,7 +71,15 @@ const walkStep = (state: PetState, target: number): Partial<PetState> => {
     facing: x < state.x ? "left" : "right",
     activity: "walk",
     moveMs: (Math.abs(x - state.x) / WALK_SPEED) * 1000,
+    walkFrom: state.x,
+    walkStartedAt: performance.now(),
   }
+}
+
+const currentX = (state: PetState) => {
+  if (state.activity !== "walk") return state.x
+  const progress = Math.min(1, (performance.now() - state.walkStartedAt) / state.moveMs)
+  return Math.round(state.walkFrom + (state.x - state.walkFrom) * progress)
 }
 
 const hopStep = (state: PetState, lane: number): Partial<PetState> => {
@@ -96,8 +109,14 @@ const stepToward = (state: PetState, destination: Destination): Partial<PetState
   return { ...ARRIVAL[destination], destination: null, moveMs: 0 }
 }
 
-const nextMove = (state: PetState): Partial<PetState> =>
-  state.destination ? stepToward(state, state.destination) : { activity: "idle", moveMs: 0 }
+const nextMove = (state: PetState): Partial<PetState> => {
+  if (state.destination) return stepToward(state, state.destination)
+  if (state.walkDirection) {
+    const step = walkStep(state, state.x + state.walkDirection * WALK_STEP)
+    if (step.activity) return step
+  }
+  return { activity: "idle", moveMs: 0 }
+}
 
 // actions 
 
@@ -110,6 +129,23 @@ export const usePetStore = create<PetState>()((set) => ({
   moveMs: 0,
   destination: null,
   bowl: "empty",
+  walkFrom: 300,
+  walkStartedAt: 0,
+  walkDirection: 0,
+
+  setWalkDirection: (walkDirection) =>
+    set((state) => {
+      if (!walkDirection || (state.activity !== "idle" && state.activity !== "walk")) return { walkDirection }
+      const here = { ...state, x: currentX(state) }
+      return {
+        walkDirection,
+        destination: null,
+        x: here.x,
+        activity: "idle",
+        moveMs: 0,
+        ...walkStep(here, here.x + walkDirection * WALK_STEP),
+      }
+    }),
 
   walkTo: (target) => set((state) => walkStep(state, target)),
 
