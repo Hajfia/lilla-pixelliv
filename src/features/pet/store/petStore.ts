@@ -17,6 +17,7 @@ export const BASKET = { lane: 2, x: 205 }
 
 export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
 export type Facing = "left" | "right"
+export type BowlLevel = "empty" | "half" | "full"
 
 type PetState = {
   lane: number
@@ -35,6 +36,8 @@ type PetState = {
   land: () => void
   goingToBed: boolean
   toggleSleep: () => void
+  bowl: BowlLevel
+  setBowl: (bowl: BowlLevel) => void
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
@@ -78,6 +81,7 @@ const stepToBasket = (state: PetState): Partial<PetState> => {
   return { activity: "sleep", facing: "left", goingToBed: false, moveMs: 0 }
 }
 
+// actions 
 
 export const usePetStore = create<PetState>()((set) => ({
   lane: 1,
@@ -87,6 +91,7 @@ export const usePetStore = create<PetState>()((set) => ({
   activity: "idle",
   moveMs: 0,
   goingToBed: false,
+  bowl: "empty",
 
   walkTo: (target) => set((state) => walkStep(state, target)),
 
@@ -134,4 +139,6 @@ export const usePetStore = create<PetState>()((set) => ({
       if (state.activity === "idle") return { goingToBed: true, ...stepToBasket(state) }
       return { goingToBed: true }
     }),
+
+    setBowl: (bowl) => set({ bowl }),
 }))
