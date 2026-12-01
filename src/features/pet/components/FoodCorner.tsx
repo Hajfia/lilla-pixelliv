@@ -9,6 +9,7 @@ import bowlHalf from "../assets/images/bowl-half.png"
 import bowlFull from "../assets/images/bowl-full.png"
 import { LANES, usePetStore, type BowlLevel } from "../store/petStore"
 import RoomObject from "../../room/components/RoomObject"
+import "../assets/scss/FoodCorner.scss"
 
 
 type BagPose = {
@@ -20,7 +21,7 @@ type BagPose = {
 
 const BAG_POSES: Record<PourPhase, BagPose> = {
     rest: { src: seedBag, x: 552, y: 160, width: 15 },
-    lift: { src: seedBagOpen, x: 524, y: 298, width: 15 },
+    lift: { src: seedBagOpen, x: 524, y: 208, width: 15 },
     tilt: { src: seedBagTilt, x: 519, y: 206, width: 26 },
     pour: { src: seedBagPour, x: 522, y: 211, width: 20 },
     lower: { src: seedBagOpen, x: 552, y: 161, width: 15 },
@@ -40,10 +41,11 @@ const BOWL_ALT: Record<BowlLevel, string> = {
 
 const BOWL = { x: 547, y: 258, width: 26 }
 const RAINBOW = { x: 540, y: 214, width: 26 }
-const FOOD_DEPTH = LANES[0] +1
+const FOOD_DEPTH = LANES[0] - 1
 
 const FoodCorner = () => {
     const bowl = usePetStore((state) => state.bowl)
+    const goEat = usePetStore((state) => state.goEat)
     const { phase, startPour } = usePour()
     const bag = BAG_POSES[phase]
 
@@ -64,9 +66,10 @@ return (
         onClick={handleBagClick}
         className={`seed-bag seed-bag--${phase}`} 
     />
+{phase === "pour" && (
     <RoomObject 
         src={rainbowStream}
-        alt="Regnbåde av frön som rinner ner i skålen"
+        alt="Regnbåge av frön som rinner ner i skålen"
         x={RAINBOW.x}
         y={RAINBOW.y}
         width={RAINBOW.width}
@@ -75,6 +78,7 @@ return (
         depth={FOOD_DEPTH +1}
         className="rainbow-stream"
     />
+)}
 
     <RoomObject 
         src={BOWL_IMAGES[bowl]}
@@ -83,6 +87,7 @@ return (
         y={BOWL.y}
         width={BOWL.width}
         depth={FOOD_DEPTH}
+        onClick={bowl === "empty" ? undefined : goEat}
     />
     </>
 )

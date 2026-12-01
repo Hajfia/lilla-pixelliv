@@ -1,4 +1,5 @@
 import type { AnimationEvent, CSSProperties, TransitionEvent } from "react"
+import chickEat from "../assets/images/chick-eat.png"
 import chickIdle from "../assets/images/chick-idle.png"
 import chickWalk from "../assets/images/chick-walk.png"
 import chickFront from "../assets/images/chick-front.png"
@@ -11,6 +12,7 @@ import { usePetRoaming } from "../hooks/usePetRoaming"
 import { usePetDrag } from "../hooks/usePetDrag"
 import "../assets/scss/Pet.scss"
 import { usePetKeyboard } from "../hooks/usePetKeyboard"
+import usePetEating from "../hooks/usePetEating"
 
 type Sprite = {
   src: string
@@ -24,6 +26,7 @@ const FRONT_SPRITE: Sprite = { src: chickFront, frames: 1, duration: 1000 }
 const HELD_SPRITE: Sprite = { src: chickHeld, frames: 4, duration: 600 }
 const SLEEP_SPRITE: Sprite = { src: chickSleep, frames: 2, duration: 1600 }
 const ZZZ_SPRITE: Sprite = { src: zzz, frames: 4, duration: 2400 }
+const EAT_SPRITE: Sprite = { src: chickEat, frames: 4, duration: 1000}
 
 const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   idle: IDLE_SPRITE,
@@ -34,6 +37,7 @@ const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   fall: FRONT_SPRITE,
   land: FRONT_SPRITE,
   sleep: SLEEP_SPRITE,
+  eat: EAT_SPRITE,
 }
 
 const FINISHED_BY: Partial<Record<PetActivity, string>> = {
@@ -58,6 +62,7 @@ const Pet = () => {
   usePetRoaming()
   const dragHandlers = usePetDrag()
   usePetKeyboard()
+  usePetEating()
 
   const sprite = SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"

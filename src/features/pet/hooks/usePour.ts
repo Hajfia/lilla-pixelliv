@@ -22,21 +22,27 @@ const POUR_STEPS: PourStep[] = [
 export const usePour = () => {
     const [step, setStep] = useState<number | null>(null)
     const setBowl = usePetStore((state) => state.setBowl)
+    const goEat = usePetStore((state) => state.goEat)
 
     useEffect(() => {
         if (step === null) return
         const { bowl, ms } = POUR_STEPS[step]
         if (bowl) setBowl(bowl)
-            const timer = window.setTimeout(() => {
-        setStep(step +1 < POUR_STEPS.length ? step +1 : null)
-    }, ms)
-     return () => window.clearTimeout(timer)
-}, [step, setBowl])
+        const timer = window.setTimeout(() => {
+            if (step + 1 < POUR_STEPS.length) {
+                setStep(step + 1)
+            } else {
+                setStep(null)
+                goEat()
+            }
+        }, ms)
+        return () => window.clearTimeout(timer)
+    }, [step, setBowl, goEat])
 
-const startPour = () => {
-    if (step === null) setStep(0)
-}
+    const startPour = () => {
+        if (step === null) setStep(0)
+    }
 
-const phase: PourPhase = step === null ? "rest" : POUR_STEPS[step].phase
-  return { phase, startPour }
+    const phase: PourPhase = step === null ? "rest" : POUR_STEPS[step].phase
+    return { phase, startPour }
 }

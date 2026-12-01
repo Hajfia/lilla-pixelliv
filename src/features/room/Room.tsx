@@ -28,11 +28,9 @@ import tableLampOn from "./assets/images/table-lamp-on.png"
 import tableLampOff from "./assets/images/table-lamp-off.png"
 import foodShelf from "./assets/images/food-shelf.png"
 import foodPicture from "./assets/images/food-picture.png"
-import seedBag from "./assets/images/seed-bag.png"
 import umbrella from "./assets/images/umbrella.png"
 import sunglasses from "./assets/images/sunglasses.png"
 import wallHook from "./assets/images/wall-hook.png"
-import bowlEmpty from "./assets/images/bowl-empty.png"
 import bookShelf from "./assets/images/book-shelf.png"
 import books from "./assets/images/books.png"
 import lavaLampOff from "./assets/images/lava-lamp-off.png"
@@ -69,6 +67,7 @@ import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import Basket from "../pet/components/Basket"
+import FoodCorner from "../pet/components/FoodCorner"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 
@@ -161,7 +160,6 @@ const Room = () => {
         <RoomObject src={wallHook} alt="Tom krok på väggen" x={550} y={200} width={4} />
         <RoomObject src={wallHook} alt="Tom krok på väggen" x={560} y={200} width={4} />
         <RoomObject src={umbrella} alt="Ihopfällt paraply på en krok" x={569} y={200} width={12} />
-        <RoomObject src={seedBag} alt="Fröpåse med ett hjärta" x={552} y={160} width={15} />
         <RoomObject src={hangingPlant} alt="Hängväxt i rosa kruka" x={260} y={110} width={26} />
         <LampGlow cx={190} cy={84} on={lightsOn} />
         <LampGlow cx={410} cy={84} on={lightsOn} />
@@ -260,7 +258,6 @@ const Room = () => {
         <RoomObject src={vaseLilies} alt="Glasvas med rosa liljor" x={405} y={186} width={32} />
         <RoomObject src={plant} alt="Grön växt i rosa kruka" x={486} y={208} width={48} />
         <RoomObject src={butterflyChair} alt="Rosa fjärilsstol" x={358} y={225} width={36} depth={283} />
-        <RoomObject src={bowlEmpty} alt="Tom matskål" x={547} y={253} width={26} />
         <RoomObject src={doorFrame} alt="" x={607} y={147} width={33} />
         <RoomObject
           src={doorOpen ? doorOpenImg : doorClosed}
@@ -280,6 +277,7 @@ const Room = () => {
           onClick={toggleLights}
           pressed={lightsOn}
         />
+        <FoodCorner />
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />

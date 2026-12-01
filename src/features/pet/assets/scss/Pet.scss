@@ -84,6 +84,11 @@
     pointer-events: none;
 }
 
+.pet--eat .sprite {
+    width: calc(64 * var(--scale) * 1px);
+    margin-left: calc(-14 * var(--scale) * 1px);
+}
+
 @keyframes pet-hop {
     50% {
         translate: 0 calc(-12px * var(--scale));
