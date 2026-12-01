@@ -56,6 +56,9 @@ import floorLampOff from "./assets/images/floor-lamp-off.png"
 import floorLampTube from "./assets/images/floor-lamp-tube.png"
 import floorLampBase from "./assets/images/floor-lamp-base.png"
 import floorLampKnob from "./assets/images/floor-lamp-knob.png"
+import needHunger from "../pet/assets/images/need-hunger.png"
+import needWalk from "../pet/assets/images/need-walk.png"
+import needSleep from "../pet/assets/images/need-sleep.png"
 import RoomObject from "./components/RoomObject"
 import LampGlow from "./components/LampGlow"
 import SoftGlow from "./components/SoftGlow"
@@ -63,6 +66,7 @@ import CrossFadeObject from "./components/CrossFadeObject"
 import Clock from "./components/Clock"
 import BigClock from "./components/BigClock"
 import { useRoomScale } from "./hooks/useRoomScale"
+import { useDaytime } from "./hooks/useDaytime"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
@@ -79,6 +83,7 @@ const FLOOR_LAMP_HEIGHT_LABELS = ["låg", "mellan", "hög"]
 
 const Room = () => {
   const scale = useRoomScale(SCENE_WIDTH, SCENE_HEIGHT)
+  const isDaytime = useDaytime()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
   const doorOpen = useRoomStore((state) => state.doorOpen)
@@ -107,8 +112,8 @@ const Room = () => {
         <CrossFadeObject
           src={windowLeftDay}
           fadeSrc={windowLeftNight}
-          faded={!lightsOn}
-          alt={lightsOn ? "Fönster med moln" : "Fönster med stjärnhimmel"}
+          faded={!isDaytime}
+          alt={isDaytime ? "Fönster med moln" : "Fönster med stjärnhimmel"}
           x={261}
           y={108}
           width={98}
@@ -116,8 +121,8 @@ const Room = () => {
         <CrossFadeObject
           src={windowRightDay}
           fadeSrc={windowRightNight}
-          faded={!lightsOn}
-          alt={lightsOn ? "Fönster med sol" : "Fönster med stjärnhimmel"}
+          faded={!isDaytime}
+          alt={isDaytime ? "Fönster med sol" : "Fönster med stjärnhimmel"}
           x={440}
           y={108}
           width={98}
@@ -282,13 +287,14 @@ const Room = () => {
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
-        <NeedBar label="Hunger" value={70} x={20} y={8} />
-        <NeedBar label="Promenad" value={40} x={20} y={18} />
-        <NeedBar label="Sömn" value={90} x={20} y={28} />        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
+        <NeedBar label="Hunger" value={70} x={20} y={8} color="pink" icon={needHunger}/>
+        <NeedBar label="Promenad" value={40} x={20} y={22} color="mint" icon={needWalk}/>
+        <NeedBar label="Sömn" value={90} x={20} y={36} color="lilac" icon={needSleep} />
         <LampGlow cx={195} cy={228} on={sideLampOn} />
         <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />
         <SoftGlow cx={300} cy={218} on={!lightsOn} width={56} height={48} />
+        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
         <ZoomModal open={openItem === "painting"} origin={originRect} label="Tavlan förstorad" onClose={closeModal}>
           <img src={painting} alt="Tavla med en kyckling" className="painting-zoom" />
         </ZoomModal>

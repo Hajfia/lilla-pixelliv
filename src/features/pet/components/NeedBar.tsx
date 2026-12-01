@@ -9,19 +9,25 @@ type NeedBarProps = {
     x: number
     y: number 
     color: NeedBarColor
+    icon: string
 }
 
-const NeedBar = ({ label, value, x , y, color }: NeedBarProps) => (
+const NeedBar = ({ label, value, x , y, color, icon }: NeedBarProps) => (
     <div
     className={`need-bar need-bar--${color}`}
     style={{ "--x": x, "--y": y, "--value": value } as CSSProperties }
-    role="meter"
-    aria-label={label}
-    aria-valuenow={Math.round(value)}
-    aria-valuemin={0}
-    aria-valuemax={100}
     >
-        <span className="need-bar__fill"/>
+        <img className="need-bar__icon" src={icon} alt="" />
+        <div 
+        className="need-bar__track"
+        role="meter"
+        aria-label={label}
+        aria-valuenow={Math.round(value)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        >
+            <span className="need-bar__fill"/>
+        </div>
     </div>
 )
 

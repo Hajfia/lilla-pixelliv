@@ -2,16 +2,39 @@
     position: absolute;
     left: calc(var(--x) * var(--scale) * 1px);
     top: calc(var(--y) * var(--scale) * 1px);
-    width: calc(40 * var(--scale) * 1px);
-    height: calc(5 * var(--scale) * 1px);
-    border: calc(var(--scale) * 1px) solid rgb(90 50 90);
-    background: rgb(255 240 245);
+    display: flex;
+    align-items: center;
+    gap: calc(5 * var(--scale) * 1px);
     z-index: 1001;
+}
+
+.need-bar__icon {
+    height: calc(12 * var(--scale) * 1px);
+    image-rendering: pixelated;
+}
+
+.need-bar__track {
+    width: calc(80 * var(--scale) * 1px);
+    height: calc(6 * var(--scale) * 1px);
+    border: calc(var(--scale) * 1px) solid rgb(90 50 90);
+    background-color: rgb(255 240 245);
 }
 
 .need-bar__fill {
     display: block;
     width: calc(var(--value) * 1%);
     height: 100%;
-    background: rgb(240 110 160);
+    background: var(--fill);
+}
+
+.need-bar--pink {
+    --fill: rgb(240 110 160);
+}
+
+.need-bar--mint {
+    --fill: rgb(120 210 170);
+}
+
+.need-bar--lilac {
+    --fill: rgb(170 140 230);
 }
