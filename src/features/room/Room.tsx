@@ -68,6 +68,7 @@ import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import Basket from "../pet/components/Basket"
 import FoodCorner from "../pet/components/FoodCorner"
+import NeedBar from "../pet/components/NeedBar"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 
@@ -281,7 +282,9 @@ const Room = () => {
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
-        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
+        <NeedBar label="Hunger" value={70} x={20} y={8} />
+        <NeedBar label="Promenad" value={40} x={20} y={18} />
+        <NeedBar label="Sömn" value={90} x={20} y={28} />        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
         <LampGlow cx={195} cy={228} on={sideLampOn} />
         <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />

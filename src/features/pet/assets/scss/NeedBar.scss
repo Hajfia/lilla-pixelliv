@@ -1,0 +1,17 @@
+.need-bar {
+    position: absolute;
+    left: calc(var(--x) * var(--scale) * 1px);
+    top: calc(var(--y) * var(--scale) * 1px);
+    width: calc(40 * var(--scale) * 1px);
+    height: calc(5 * var(--scale) * 1px);
+    border: calc(var(--scale) * 1px) solid rgb(90 50 90);
+    background: rgb(255 240 245);
+    z-index: 1001;
+}
+
+.need-bar__fill {
+    display: block;
+    width: calc(var(--value) * 1%);
+    height: 100%;
+    background: rgb(240 110 160);
+}
