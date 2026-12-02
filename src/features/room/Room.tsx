@@ -107,7 +107,11 @@ const Room = () => {
   const closeModal = useUiStore((state) => state.closeModal)
 
   return (
-    <div className="room" style={{ "--scale": scale } as CSSProperties}>
+    <div
+      className="room"
+      style={{ "--scale": scale } as CSSProperties}
+      onDragStart={(event) => event.preventDefault()}
+    >
         <img src={background} alt="Ett rosa rum i pixelgrafik" className="room-bg" />
         <CrossFadeObject
           src={windowLeftDay}
