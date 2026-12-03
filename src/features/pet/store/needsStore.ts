@@ -1,7 +1,8 @@
 import { create } from "zustand"
+import { persist } from "zustand/middleware"
 
 // for testing, lowering time 
-const MINUTE = 1000
+const MINUTE = 60 * 1000
 
 const DECAY_PER_MINUTE = {
     hunger: 10,
@@ -9,28 +10,43 @@ const DECAY_PER_MINUTE = {
     sleep: 5,
 }
 
+type NeedName = "hunger" | "walk" | "sleep"
+
 type NeedsState = {
     hunger: number
     walk: number
     sleep: number
     updatedAt: number
     tick: () => void
+    refill: (need: NeedName, amount: number) => void
+
 }
 
-export const useNeedsStore = create<NeedsState>()((set)=> ({
-    hunger: 70,
-    walk: 40,
-    sleep: 90,
-    updatedAt: Date.now(),
-    tick: () => 
-    set((state) => {
-        const now = Date.now()
-        const minutes = now - state.updatedAt / MINUTE
-        return {
-            hunger: Math.max(0, state.hunger - DECAY_PER_MINUTE.hunger * minutes),
-            walk: Math.max(0, state.walk - DECAY_PER_MINUTE.walk * minutes),
-            sleep: Math.max(0, state.sleep - DECAY_PER_MINUTE.sleep * minutes),
-            updatedAt: now,
-        }
-    })
-}))
+export const useNeedsStore = create<NeedsState>()(
+    // wrap store in persist
+    persist(
+        (set) => ({
+            hunger: 70,
+            walk: 40,
+            sleep: 90,
+            updatedAt: Date.now(),
+            tick: () => 
+            set((state) => {
+                const now = Date.now()
+                const minutes = (now - state.updatedAt) / MINUTE
+                return {
+                    hunger: Math.max(0, state.hunger - DECAY_PER_MINUTE.hunger * minutes),
+                    walk: Math.max(0, state.walk - DECAY_PER_MINUTE.walk * minutes),
+                    sleep: Math.max(0, state.sleep - DECAY_PER_MINUTE.sleep * minutes),
+                    updatedAt: now,
+                }
+            }),
+            refill: (need, amount) =>
+                set((state) => ({
+                    [need]: Math.min(100, state[need] + amount),
+                })),
+        }),
+        // key in local storage for persist
+        { name: "pixelliv-needs"},
+    )
+)
