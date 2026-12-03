@@ -76,6 +76,7 @@ import NeedBar from "../pet/components/NeedBar"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 import { useNeedsStore } from "../pet/store/needsStore"
+import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -109,6 +110,7 @@ const Room = () => {
   const hunger = useNeedsStore((state) => state.hunger)
   const walk = useNeedsStore((state) => state.walk)
   const sleep = useNeedsStore((state) => state.sleep)
+  useNeedsDecay()
 
   return (
     <div
