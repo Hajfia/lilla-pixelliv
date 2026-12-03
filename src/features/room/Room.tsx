@@ -77,6 +77,7 @@ import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 import { useNeedsStore } from "../pet/store/needsStore"
 import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
+import { usePetStore } from "../pet/store/petStore"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -90,6 +91,13 @@ const Room = () => {
   const toggleLights = useRoomStore((state) => state.toggleLights)
   const doorOpen = useRoomStore((state) => state.doorOpen)
   const toggleDoor = useRoomStore((state) => state.toggleDoor)
+  const toggleWalk = usePetStore((state) => state.toggleWalk)
+  const handleDoor = () => {
+    if (usePetStore.getState().activity === "out")
+      useNeedsStore.getState().refill("walk", 100)
+    toggleWalk()
+    toggleDoor()
+  }
   const computerOn = useRoomStore((state) => state.computerOn)
   const toggleComputer = useRoomStore((state) => state.toggleComputer)
   const sideLampOn = useRoomStore((state) => state.sideLampOn)
@@ -281,7 +289,7 @@ const Room = () => {
           x={611}
           y={153}
           width={25}
-          onClick={toggleDoor}
+          onClick={handleDoor}
           pressed={doorOpen}
         />
         <RoomObject
