@@ -15,12 +15,13 @@ export const ROOM_WIDTH = 640
 export const ROOM_HEIGHT = 360
 export const BASKET = { lane: 2, x: 205 }
 export const EAT_SPOT = { lane: 0, x: 534}
+export const DOOR_SPOT = { lane: 0, x: 580 }
 export const WALK_STEP = 15
 
-export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep"
+export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep" | "out"
 export type Facing = "left" | "right"
 export type BowlLevel = "empty" | "half" | "full"
-export type Destination = "basket" | "bowl"
+export type Destination = "basket" | "bowl" | "door"
 
 type PetState = {
   lane: number
@@ -45,6 +46,7 @@ type PetState = {
   goEat: () => void
   takeBite: () => void
   toggleSleep: () => void
+  toggleWalk: () => void
   bowl: BowlLevel
   setBowl: (bowl: BowlLevel) => void
 }
@@ -95,11 +97,13 @@ const hopStep = (state: PetState, lane: number): Partial<PetState> => {
 const SPOTS: Record<Destination, { lane: number; x: number }> = {
   basket: BASKET,
   bowl: EAT_SPOT,
+  door: DOOR_SPOT,
 }
 
 const ARRIVAL: Record<Destination, Partial<PetState>> = {
   basket: { activity: "sleep", facing: "left" },
   bowl: { activity: "eat", facing: "right" },
+  door: { activity: "out", facing: "right" },
 }
 
 const stepToward = (state: PetState, destination: Destination): Partial<PetState> => {
@@ -192,6 +196,14 @@ export const usePetStore = create<PetState>()((set) => ({
       if (state.destination) return { destination: null }
       if (state.activity === "idle") return { destination: "basket", ...stepToward(state, "basket") }
       return { destination: "basket" }
+    }),
+
+    toggleWalk: () =>
+    set((state) => {
+      if (state.activity === "out") return { activity: "idle", moveMs: 0 }
+      if (state.destination === "door") return { destination: null }
+      if (state.activity === "idle" || state.activity === "sleep") return { destination: "door", ...stepToward(state, "door") }
+      return { destination: "door" }
     }),
 
     setBowl: (bowl) => set({ bowl }),
