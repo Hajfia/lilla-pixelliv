@@ -75,6 +75,7 @@ import FoodCorner from "../pet/components/FoodCorner"
 import NeedBar from "../pet/components/NeedBar"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
+import { useNeedsStore } from "../pet/store/needsStore"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -105,6 +106,9 @@ const Room = () => {
   const originRect = useUiStore((state) => state.originRect)
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
+  const hunger = useNeedsStore((state) => state.hunger)
+  const walk = useNeedsStore((state) => state.walk)
+  const sleep = useNeedsStore((state) => state.sleep)
 
   return (
     <div
@@ -291,9 +295,9 @@ const Room = () => {
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
-        <NeedBar label="Hunger" value={70} x={20} y={8} color="pink" icon={needHunger}/>
-        <NeedBar label="Promenad" value={40} x={20} y={22} color="mint" icon={needWalk}/>
-        <NeedBar label="Sömn" value={90} x={20} y={36} color="lilac" icon={needSleep} />
+        <NeedBar label="Hunger" value={hunger} x={20} y={8} color="pink" icon={needHunger}/>
+        <NeedBar label="Promenad" value={walk} x={20} y={22} color="mint" icon={needWalk}/>
+        <NeedBar label="Sömn" value={sleep} x={20} y={36} color="lilac" icon={needSleep} />
         <LampGlow cx={195} cy={228} on={sideLampOn} />
         <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />
