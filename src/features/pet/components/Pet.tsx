@@ -13,6 +13,8 @@ import { usePetDrag } from "../hooks/usePetDrag"
 import "../assets/scss/Pet.scss"
 import { usePetKeyboard } from "../hooks/usePetKeyboard"
 import usePetEating from "../hooks/usePetEating"
+import chickSad from "../assets/images/chick-sad.png"
+import { selectIsSad, useNeedsStore } from "../store/needsStore"
 
 type Sprite = {
   src: string
@@ -21,6 +23,7 @@ type Sprite = {
 }
 
 const IDLE_SPRITE: Sprite = { src: chickIdle, frames: 4, duration: 2400 }
+const SAD_SPRITE: Sprite = { src: chickSad, frames: 4, duration: 2000 }
 const WALK_SPRITE: Sprite = { src: chickWalk, frames: 4, duration: 800 }
 const FRONT_SPRITE: Sprite = { src: chickFront, frames: 1, duration: 1000 }
 const HELD_SPRITE: Sprite = { src: chickHeld, frames: 4, duration: 600 }
@@ -54,6 +57,7 @@ const Pet = () => {
   const heldY = usePetStore((state) => state.heldY)
   const facing = usePetStore((state) => state.facing)
   const activity = usePetStore((state) => state.activity)
+  const isSad = useNeedsStore(selectIsSad)
   const moveMs = usePetStore((state) => state.moveMs)
   const arrive = usePetStore((state) => state.arrive)
   const land = usePetStore((state) => state.land)
@@ -65,7 +69,7 @@ const Pet = () => {
   usePetEating()
   if (activity === "out") return null
 
-  const sprite = SPRITES[activity] ?? IDLE_SPRITE
+  const sprite = activity === "idle" && isSad ? SAD_SPRITE : SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"
   const isAsleep = activity === "sleep"
   const feetY = isHeld ? heldY : LANES[lane]

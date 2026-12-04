@@ -17,6 +17,8 @@ const SLEEP_REFILL_PER_MINUTE = {
 
 const WALK_REFILL_PER_MINUTE = 80
 
+const MAX_AWAY_MINUTES = 3
+
 type NeedName = "hunger" | "walk" | "sleep"
 
 type NeedsState = {
@@ -40,7 +42,7 @@ export const useNeedsStore = create<NeedsState>()(
             tick: (sleeping, dark, outside) => 
             set((state) => {
                 const now = Date.now()
-                const minutes = (now - state.updatedAt) / MINUTE
+                const minutes = Math.min(MAX_AWAY_MINUTES, (now - state.updatedAt) / MINUTE)
                 const sleepRate = dark ? SLEEP_REFILL_PER_MINUTE.dark : SLEEP_REFILL_PER_MINUTE.light
                 return {
                     hunger: Math.max(0, state.hunger - DECAY_PER_MINUTE.hunger * minutes),
@@ -62,3 +64,8 @@ export const useNeedsStore = create<NeedsState>()(
         { name: "pixelliv-needs"},
     )
 )
+
+const SAD_BELOW = 20
+
+export const selectIsSad = (state: NeedsState) =>
+    state.hunger < SAD_BELOW || state.walk < SAD_BELOW || state.sleep < SAD_BELOW
