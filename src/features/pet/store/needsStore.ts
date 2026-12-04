@@ -15,7 +15,7 @@ const SLEEP_REFILL_PER_MINUTE = {
     dark: 60,
 }
 
-const WALK_REFILL_PER_MINUTE = 60
+const WALK_REFILL_PER_MINUTE = 80
 
 type NeedName = "hunger" | "walk" | "sleep"
 

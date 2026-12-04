@@ -15,7 +15,7 @@ export const ROOM_WIDTH = 640
 export const ROOM_HEIGHT = 360
 export const BASKET = { lane: 2, x: 205 }
 export const EAT_SPOT = { lane: 0, x: 534}
-export const DOOR_SPOT = { lane: 0, x: 580 }
+export const DOOR_SPOT = { lane: 0, x: 618 }
 export const WALK_STEP = 15
 
 export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep" | "out"
@@ -65,8 +65,8 @@ export const findLandingLane = (x: number, feetY: number) => {
   return lane === -1 ? LANES.length - 1 : lane
 }
 
-const walkStep = (state: PetState, target: number): Partial<PetState> => {
-  const x = clampToLane(state.lane, target)
+const walkStep = (state: PetState, target: number, clamped = true ): Partial<PetState> => {
+  const x = clamped ? clampToLane(state.lane, target) : Math.round(target)
   if (x === state.x) return {}
   return {
     x,
@@ -109,7 +109,7 @@ const ARRIVAL: Record<Destination, Partial<PetState>> = {
 const stepToward = (state: PetState, destination: Destination): Partial<PetState> => {
   const spot = SPOTS[destination]
   if (state.lane !== spot.lane) return hopStep(state, state.lane + Math.sign(spot.lane - state.lane))
-  if (state.x !== spot.x) return walkStep(state, spot.x)
+  if (state.x !== spot.x) return walkStep(state, spot.x, false)
   return { ...ARRIVAL[destination], destination: null, moveMs: 0 }
 }
 
