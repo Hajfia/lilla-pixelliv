@@ -89,13 +89,8 @@ const Room = () => {
   const isDaytime = useDaytime()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
-  const doorOpen = useRoomStore((state) => state.doorOpen)
-  const toggleDoor = useRoomStore((state) => state.toggleDoor)
+  const doorOpen = usePetStore((state) => state.activity === "out")
   const toggleWalk = usePetStore((state) => state.toggleWalk)
-  const handleDoor = () => {
-    toggleWalk()
-    toggleDoor()
-  }
   const computerOn = useRoomStore((state) => state.computerOn)
   const toggleComputer = useRoomStore((state) => state.toggleComputer)
   const sideLampOn = useRoomStore((state) => state.sideLampOn)
@@ -287,7 +282,7 @@ const Room = () => {
           x={611}
           y={153}
           width={25}
-          onClick={handleDoor}
+          onClick={toggleWalk}
           pressed={doorOpen}
         />
         <RoomObject
