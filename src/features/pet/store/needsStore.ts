@@ -15,6 +15,8 @@ const SLEEP_REFILL_PER_MINUTE = {
     dark: 60,
 }
 
+const WALK_REFILL_PER_MINUTE = 60
+
 type NeedName = "hunger" | "walk" | "sleep"
 
 type NeedsState = {
@@ -22,7 +24,7 @@ type NeedsState = {
     walk: number
     sleep: number
     updatedAt: number
-    tick: (sleeping: boolean, dark: boolean) => void
+    tick: (sleeping: boolean, dark: boolean, outside: boolean) => void
     refill: (need: NeedName, amount: number) => void
 
 }
@@ -35,14 +37,16 @@ export const useNeedsStore = create<NeedsState>()(
             walk: 40,
             sleep: 90,
             updatedAt: Date.now(),
-            tick: (sleeping, dark) => 
+            tick: (sleeping, dark, outside) => 
             set((state) => {
                 const now = Date.now()
                 const minutes = (now - state.updatedAt) / MINUTE
                 const sleepRate = dark ? SLEEP_REFILL_PER_MINUTE.dark : SLEEP_REFILL_PER_MINUTE.light
                 return {
                     hunger: Math.max(0, state.hunger - DECAY_PER_MINUTE.hunger * minutes),
-                    walk: Math.max(0, state.walk - DECAY_PER_MINUTE.walk * minutes),
+                    walk: outside
+                    ? Math.min(100, state.walk + WALK_REFILL_PER_MINUTE * minutes)
+                    : Math.max(0, state.walk - DECAY_PER_MINUTE.walk * minutes),
                     sleep: sleeping
                     ? Math.min(100, state.sleep + sleepRate * minutes )
                     : Math.max(0, state.sleep - DECAY_PER_MINUTE.sleep * minutes),

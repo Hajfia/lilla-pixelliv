@@ -93,8 +93,6 @@ const Room = () => {
   const toggleDoor = useRoomStore((state) => state.toggleDoor)
   const toggleWalk = usePetStore((state) => state.toggleWalk)
   const handleDoor = () => {
-    if (usePetStore.getState().activity === "out")
-      useNeedsStore.getState().refill("walk", 100)
     toggleWalk()
     toggleDoor()
   }

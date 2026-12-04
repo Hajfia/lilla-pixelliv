@@ -10,9 +10,11 @@ const TICK_MS = 1000
 export const useNeedsDecay = () => {
     useEffect(() => {
         const id = setInterval(() => {
-            const sleeping = usePetStore.getState().activity === "sleep"
+            const { activity } = usePetStore.getState()
+            const sleeping = activity === "sleep"
+            const outside = activity === "out"
             const dark = !useRoomStore.getState().lightsOn
-            useNeedsStore.getState().tick(sleeping, dark)
+            useNeedsStore.getState().tick(sleeping, dark, outside)
         }, TICK_MS)
         return () => clearInterval(id)
     }, [])
