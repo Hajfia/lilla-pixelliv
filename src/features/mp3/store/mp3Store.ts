@@ -6,9 +6,11 @@ const audio = new Audio()
 type Mp3State = {
   currentIndex: number
   isPlaying: boolean
+  progress: number
   toggle: () => void
   next: () => void
   prev: () => void
+  seek: (fraction: number) => void
 }
 
 export const useMp3Store = create<Mp3State>()((set, get) => {
@@ -22,16 +24,20 @@ export const useMp3Store = create<Mp3State>()((set, get) => {
   const goTo = (index: number) => {
     const wrapped = (index + tracks.length) % tracks.length
     audio.src = tracks[wrapped].src
-    set({ currentIndex: wrapped })
+    set({ currentIndex: wrapped, progress: 0 })
     if (get().isPlaying) play()
   }
 
   audio.src = tracks[0].src
   audio.addEventListener("ended", () => goTo(get().currentIndex + 1))
+  audio.addEventListener("timeupdate", () => {
+    set({ progress: audio.currentTime / audio.duration || 0 })
+  })
 
   return {
     currentIndex: 0,
     isPlaying: false,
+    progress: 0,
     toggle: () => {
       if (get().isPlaying) {
         audio.pause()
@@ -42,5 +48,10 @@ export const useMp3Store = create<Mp3State>()((set, get) => {
     },
     next: () => goTo(get().currentIndex + 1),
     prev: () => goTo(get().currentIndex - 1),
+    seek: (fraction) => {
+      if (!audio.duration) return
+      audio.currentTime = fraction * audio.duration
+      set({ progress: fraction })
+    },
   }
 })

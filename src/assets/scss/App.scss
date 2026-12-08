@@ -1,5 +1,4 @@
-
-
+@use "../../shared/assets/scss/variables" as *;
 *,
 *::before,
 *::after {
@@ -11,4 +10,9 @@ body {
     display: grid;
     place-items: center;
     background: linear-gradient(#d8d8f4, #f2f4e2);
+    font-family: $pixel-font;
+}
+
+button {
+    font: inherit;
 }
