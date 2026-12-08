@@ -37,6 +37,7 @@ import lavaLampOff from "./assets/images/lava-lamp-off.png"
 import lavaLampOn from "./assets/images/lava-lamp-on.png"
 import vaseLilies from "./assets/images/vase-lilies.png"
 import radioOff from "./assets/images/radio-off.png"
+import radioOn from "./assets/images/radio-on.png"
 import clothesRack from "./assets/images/clothes-rack.png"
 import mirror from "./assets/images/mirror.png"
 import boots from "./assets/images/boots.png"
@@ -70,6 +71,8 @@ import { useDaytime } from "./hooks/useDaytime"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
+import Mp3Player from "../mp3/components/Mp3Player"
+import { useMp3Store } from "../mp3/store/mp3Store"
 import Basket from "../pet/components/Basket"
 import FoodCorner from "../pet/components/FoodCorner"
 import NeedBar from "../pet/components/NeedBar"
@@ -110,6 +113,7 @@ const Room = () => {
   const originRect = useUiStore((state) => state.originRect)
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
+  const isPlaying = useMp3Store((state) => state.isPlaying)
   const hunger = useNeedsStore((state) => state.hunger)
   const walk = useNeedsStore((state) => state.walk)
   const sleep = useNeedsStore((state) => state.sleep)
@@ -168,7 +172,15 @@ const Room = () => {
           duration={3000}
         />
         <RoomObject src={bookShelf} alt="Vit vägghylla" x={64} y={148} width={48} />
-        <RoomObject src={radioOff} alt="Mintgrön radio" x={71} y={131} width={36} />
+        <RoomObject
+          src={isPlaying ? radioOn : radioOff}
+          alt="Mintgrön radio, öppna mp3-spelaren"
+          x={71}
+          y={131}
+          width={36}
+          onClick={(event) => openModal("mp3", event.currentTarget.getBoundingClientRect())}
+          pressed={isPlaying}
+        />
         <RoomObject src={clothesRack} alt="Klädstång med kläder" x={195} y={170} width={60} />
         <RoomObject src={mirror} alt="Liten oval spegel med rosa ram" x={210} y={124} width={30} />
         <Clock
@@ -315,6 +327,9 @@ const Room = () => {
         </ZoomModal>
         <ZoomModal open={openItem === "clock"} origin={originRect} label="Klockan förstorad" onClose={closeModal}>
           <BigClock />
+        </ZoomModal>
+        <ZoomModal open={openItem === "mp3"} origin={originRect} label="Mp3-spelaren" onClose={closeModal}>
+          <Mp3Player />
         </ZoomModal>
     </div>
   )
