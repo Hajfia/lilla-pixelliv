@@ -67,7 +67,7 @@ const Pet = () => {
   const dragHandlers = usePetDrag()
   usePetKeyboard()
   usePetEating()
-  if (activity === "out") return null
+  if (activity === "out"  || activity === "comingHome") return null
 
   const sprite = activity === "idle" && isSad ? SAD_SPRITE : SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"

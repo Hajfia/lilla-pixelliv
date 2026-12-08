@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { useNeedsStore } from "../store/needsStore"
 import { useRoomStore } from "../../room/store/roomStore"
-import { usePetStore } from "../store/petStore"
+import { selectIsAway, usePetStore } from "../store/petStore"
 
 
 // ticking "clock" for needsbar lowering 
@@ -12,7 +12,7 @@ export const useNeedsDecay = () => {
         const id = setInterval(() => {
             const { activity } = usePetStore.getState()
             const sleeping = activity === "sleep"
-            const outside = activity === "out"
+            const outside = selectIsAway(usePetStore.getState())
             const dark = !useRoomStore.getState().lightsOn
             useNeedsStore.getState().tick(sleeping, dark, outside)
         }, TICK_MS)

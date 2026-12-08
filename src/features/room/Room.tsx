@@ -77,7 +77,7 @@ import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
 import { useNeedsStore } from "../pet/store/needsStore"
 import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
-import { usePetStore } from "../pet/store/petStore"
+import { selectIsAway, usePetStore } from "../pet/store/petStore"
 import { usePetOutsideSync } from "../pet/hooks/usePetOutsideSync"
 
 const SCENE_WIDTH = 640
@@ -90,7 +90,7 @@ const Room = () => {
   const isDaytime = useDaytime()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
-  const doorOpen = usePetStore((state) => state.activity === "out")
+  const doorOpen = usePetStore(selectIsAway)
   const toggleWalk = usePetStore((state) => state.toggleWalk)
   const computerOn = useRoomStore((state) => state.computerOn)
   const toggleComputer = useRoomStore((state) => state.toggleComputer)
