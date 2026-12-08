@@ -19,10 +19,83 @@
     corner-shape: squircle;
 }
 
+.mp3-player__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(4px * var(--scale));
+    text-align: center;
+}
+
 .mp3-player__title {
     margin: 0;
     font-size: calc(8px * var(--scale));
     font-weight: bold;
+}
+
+.mp3-player__artist {
+    margin: 0;
+    font-size: calc(8px * var(--scale));
+}
+
+.mp3-player__retry {
+    padding: calc(4px * var(--scale)) calc(8px * var(--scale));
+    border: none;
+    border-radius: calc(6px * var(--scale));
+    corner-shape: squircle;
+    background-color: rgb(246 190 214);
+    color: rgb(130 50 95);
+    font-size: calc(8px * var(--scale));
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background-color: rgb(250 205 225);
+    }
+}
+
+.mp3-player__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4px * var(--scale));
+    padding: calc(3px * var(--scale)) calc(6px * var(--scale));
+    border-radius: calc(6px * var(--scale));
+    corner-shape: squircle;
+    color: rgb(130 50 95);
+    font-size: calc(8px * var(--scale));
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+
+    &:hover,
+    &:focus-visible {
+        background-color: rgb(246 190 214);
+    }
+
+    &:focus-visible {
+        outline: calc(2px * var(--scale)) solid rgb(255 120 190);
+        outline-offset: calc(1px * var(--scale));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.mp3-player__arrow {
+    width: calc(5px * var(--scale));
+    height: calc(5px * var(--scale));
+    fill: currentColor;
+    shape-rendering: crispEdges;
+    transition: translate 150ms ease-out;
+
+    .mp3-player__link:hover &,
+    .mp3-player__link:focus-visible & {
+        translate: calc(1px * var(--scale)) calc(-1px * var(--scale));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 }
 
 @mixin slider-track($direction) {
@@ -140,4 +213,11 @@
                 inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 rgb(236 110 172);
         }
     }
+}
+
+.mp3-player__slider:disabled,
+.mp3-player__button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
 }
