@@ -2,7 +2,6 @@ import { create } from "zustand"
 
 type RoomState = {
   lightsOn: boolean
-  doorOpen: boolean
   computerOn: boolean
   sideLampOn: boolean
   lavaLampOn: boolean
@@ -10,7 +9,6 @@ type RoomState = {
   floorLampOn: boolean
   floorLampLevel: number
   toggleLights: () => void
-  toggleDoor: () => void
   toggleComputer: () => void
   toggleSideLamp: () => void
   toggleLavaLamp: () => void
@@ -26,7 +24,6 @@ let feedingTimer: ReturnType<typeof setTimeout> | undefined
 
 export const useRoomStore = create<RoomState>()((set) => ({
   lightsOn: true,
-  doorOpen: false,
   computerOn: false,
   sideLampOn: false,
   lavaLampOn: false,
@@ -34,7 +31,6 @@ export const useRoomStore = create<RoomState>()((set) => ({
   floorLampOn: false,
   floorLampLevel: 1,
   toggleLights: () => set((state) => ({ lightsOn: !state.lightsOn })),
-  toggleDoor: () => set((state) => ({ doorOpen: !state.doorOpen })),
   toggleComputer: () => set((state) => ({ computerOn: !state.computerOn })),
   toggleSideLamp: () => set((state) => ({ sideLampOn: !state.sideLampOn })),
   toggleLavaLamp: () => set((state) => ({ lavaLampOn: !state.lavaLampOn })),

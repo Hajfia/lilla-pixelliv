@@ -28,6 +28,14 @@
     }
 }
 
+.pet--jump .pet__body {
+    animation: pet-jump var(--move) ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation-duration: 1ms;
+    }
+}
+
 .pet--held {
     cursor: grabbing;
 
@@ -64,6 +72,23 @@
     scale: -1 1;
 }
 
+.pet--sleep {
+    cursor: pointer;
+}
+
+.pet__zzz {
+    position: absolute;
+    left: calc(32 * var(--scale) * 1px);
+    top: calc(-14 * var(--scale) * 1px);
+    width: calc(27 * var(--scale) * 1px);
+    pointer-events: none;
+}
+
+.pet--eat .sprite {
+    width: calc(64 * var(--scale) * 1px);
+    margin-left: calc(-14 * var(--scale) * 1px);
+}
+
 @keyframes pet-hop {
     50% {
         translate: 0 calc(-12px * var(--scale));
@@ -83,5 +108,11 @@
 @keyframes pet-land {
     40% {
         transform: scale(1.12, 0.85);
+    }
+}
+
+@keyframes pet-jump {
+    50% {
+        translate: 0 calc(-12px * var(--scale));
     }
 }

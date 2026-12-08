@@ -28,11 +28,9 @@ import tableLampOn from "./assets/images/table-lamp-on.png"
 import tableLampOff from "./assets/images/table-lamp-off.png"
 import foodShelf from "./assets/images/food-shelf.png"
 import foodPicture from "./assets/images/food-picture.png"
-import seedBag from "./assets/images/seed-bag.png"
 import umbrella from "./assets/images/umbrella.png"
 import sunglasses from "./assets/images/sunglasses.png"
 import wallHook from "./assets/images/wall-hook.png"
-import bowlEmpty from "./assets/images/bowl-empty.png"
 import bookShelf from "./assets/images/book-shelf.png"
 import books from "./assets/images/books.png"
 import lavaLampOff from "./assets/images/lava-lamp-off.png"
@@ -58,6 +56,9 @@ import floorLampOff from "./assets/images/floor-lamp-off.png"
 import floorLampTube from "./assets/images/floor-lamp-tube.png"
 import floorLampBase from "./assets/images/floor-lamp-base.png"
 import floorLampKnob from "./assets/images/floor-lamp-knob.png"
+import needHunger from "../pet/assets/images/need-hunger.png"
+import needWalk from "../pet/assets/images/need-walk.png"
+import needSleep from "../pet/assets/images/need-sleep.png"
 import RoomObject from "./components/RoomObject"
 import LampGlow from "./components/LampGlow"
 import SoftGlow from "./components/SoftGlow"
@@ -65,11 +66,20 @@ import CrossFadeObject from "./components/CrossFadeObject"
 import Clock from "./components/Clock"
 import BigClock from "./components/BigClock"
 import { useRoomScale } from "./hooks/useRoomScale"
+import { useDaytime } from "./hooks/useDaytime"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import ZoomModal from "../../shared/components/ZoomModal"
+import Basket from "../pet/components/Basket"
+import FoodCorner from "../pet/components/FoodCorner"
+import NeedBar from "../pet/components/NeedBar"
 import Pet from "../pet/components/Pet"
 import "./assets/scss/Room.scss"
+import { useNeedsStore } from "../pet/store/needsStore"
+import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
+import { selectIsAway, usePetStore } from "../pet/store/petStore"
+import { usePetOutsideSync } from "../pet/hooks/usePetOutsideSync"
+import { usePetComingHome } from "../pet/hooks/usePetComingHome"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -78,10 +88,11 @@ const FLOOR_LAMP_HEIGHT_LABELS = ["låg", "mellan", "hög"]
 
 const Room = () => {
   const scale = useRoomScale(SCENE_WIDTH, SCENE_HEIGHT)
+  const isDaytime = useDaytime()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
-  const doorOpen = useRoomStore((state) => state.doorOpen)
-  const toggleDoor = useRoomStore((state) => state.toggleDoor)
+  const doorOpen = usePetStore(selectIsAway)
+  const toggleWalk = usePetStore((state) => state.toggleWalk)
   const computerOn = useRoomStore((state) => state.computerOn)
   const toggleComputer = useRoomStore((state) => state.toggleComputer)
   const sideLampOn = useRoomStore((state) => state.sideLampOn)
@@ -99,15 +110,25 @@ const Room = () => {
   const originRect = useUiStore((state) => state.originRect)
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
+  const hunger = useNeedsStore((state) => state.hunger)
+  const walk = useNeedsStore((state) => state.walk)
+  const sleep = useNeedsStore((state) => state.sleep)
+  useNeedsDecay()
+  usePetOutsideSync()
+  usePetComingHome()
 
   return (
-    <div className="room" style={{ "--scale": scale } as CSSProperties}>
+    <div
+      className="room"
+      style={{ "--scale": scale } as CSSProperties}
+      onDragStart={(event) => event.preventDefault()}
+    >
         <img src={background} alt="Ett rosa rum i pixelgrafik" className="room-bg" />
         <CrossFadeObject
           src={windowLeftDay}
           fadeSrc={windowLeftNight}
-          faded={!lightsOn}
-          alt={lightsOn ? "Fönster med moln" : "Fönster med stjärnhimmel"}
+          faded={!isDaytime}
+          alt={isDaytime ? "Fönster med moln" : "Fönster med stjärnhimmel"}
           x={261}
           y={108}
           width={98}
@@ -115,8 +136,8 @@ const Room = () => {
         <CrossFadeObject
           src={windowRightDay}
           fadeSrc={windowRightNight}
-          faded={!lightsOn}
-          alt={lightsOn ? "Fönster med sol" : "Fönster med stjärnhimmel"}
+          faded={!isDaytime}
+          alt={isDaytime ? "Fönster med sol" : "Fönster med stjärnhimmel"}
           x={440}
           y={108}
           width={98}
@@ -160,7 +181,6 @@ const Room = () => {
         <RoomObject src={wallHook} alt="Tom krok på väggen" x={550} y={200} width={4} />
         <RoomObject src={wallHook} alt="Tom krok på väggen" x={560} y={200} width={4} />
         <RoomObject src={umbrella} alt="Ihopfällt paraply på en krok" x={569} y={200} width={12} />
-        <RoomObject src={seedBag} alt="Fröpåse med ett hjärta" x={552} y={160} width={15} />
         <RoomObject src={hangingPlant} alt="Hängväxt i rosa kruka" x={260} y={110} width={26} />
         <LampGlow cx={190} cy={84} on={lightsOn} />
         <LampGlow cx={410} cy={84} on={lightsOn} />
@@ -259,7 +279,6 @@ const Room = () => {
         <RoomObject src={vaseLilies} alt="Glasvas med rosa liljor" x={405} y={186} width={32} />
         <RoomObject src={plant} alt="Grön växt i rosa kruka" x={486} y={208} width={48} />
         <RoomObject src={butterflyChair} alt="Rosa fjärilsstol" x={358} y={225} width={36} depth={283} />
-        <RoomObject src={bowlEmpty} alt="Tom matskål" x={547} y={253} width={26} />
         <RoomObject src={doorFrame} alt="" x={607} y={147} width={33} />
         <RoomObject
           src={doorOpen ? doorOpenImg : doorClosed}
@@ -267,7 +286,7 @@ const Room = () => {
           x={611}
           y={153}
           width={25}
-          onClick={toggleDoor}
+          onClick={toggleWalk}
           pressed={doorOpen}
         />
         <RoomObject
@@ -279,13 +298,18 @@ const Room = () => {
           onClick={toggleLights}
           pressed={lightsOn}
         />
+        <FoodCorner />
+        <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
-        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
+        <NeedBar label="Hunger" value={hunger} x={20} y={8} color="pink" icon={needHunger}/>
+        <NeedBar label="Promenad" value={walk} x={20} y={22} color="mint" icon={needWalk}/>
+        <NeedBar label="Sömn" value={sleep} x={20} y={36} color="lilac" icon={needSleep} />
         <LampGlow cx={195} cy={228} on={sideLampOn} />
         <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />
         <SoftGlow cx={300} cy={218} on={!lightsOn} width={56} height={48} />
+        <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
         <ZoomModal open={openItem === "painting"} origin={originRect} label="Tavlan förstorad" onClose={closeModal}>
           <img src={painting} alt="Tavla med en kyckling" className="painting-zoom" />
         </ZoomModal>

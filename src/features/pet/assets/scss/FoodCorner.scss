@@ -1,0 +1,31 @@
+.seed-bag {
+    
+    transition:
+        left 560ms ease-in-out,
+        top 560ms ease-in-out,
+        filter 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.seed-bag--tilt,
+.seed-bag--pour {
+    transition: none;
+}
+
+.rainbow-stream {
+    pointer-events: none;
+    animation: rainbow-reveal 300ms linear;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes rainbow-reveal {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+}
