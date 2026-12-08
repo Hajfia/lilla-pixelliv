@@ -322,6 +322,7 @@ const Room = () => {
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />
         <SoftGlow cx={300} cy={218} on={!lightsOn} width={56} height={48} />
         <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
+        <SoftGlow cx={89} cy={139} on={isPlaying && !lightsOn} width={56} height={40} />
         <ZoomModal open={openItem === "painting"} origin={originRect} label="Tavlan förstorad" onClose={closeModal}>
           <img src={painting} alt="Tavla med en kyckling" className="painting-zoom" />
         </ZoomModal>
