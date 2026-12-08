@@ -8,6 +8,7 @@ type RoomState = {
   fishFed: boolean
   floorLampOn: boolean
   floorLampLevel: number
+  partyOn: boolean
   toggleLights: () => void
   toggleComputer: () => void
   toggleSideLamp: () => void
@@ -15,6 +16,7 @@ type RoomState = {
   feedFish: () => void
   toggleFloorLamp: () => void
   adjustFloorLamp: () => void
+  toggleParty: () => void
 }
 
 export const FLOOR_LAMP_LEVELS = 3
@@ -30,6 +32,7 @@ export const useRoomStore = create<RoomState>()((set) => ({
   fishFed: false,
   floorLampOn: false,
   floorLampLevel: 1,
+  partyOn: false,
   toggleLights: () => set((state) => ({ lightsOn: !state.lightsOn })),
   toggleComputer: () => set((state) => ({ computerOn: !state.computerOn })),
   toggleSideLamp: () => set((state) => ({ sideLampOn: !state.sideLampOn })),
@@ -41,4 +44,5 @@ export const useRoomStore = create<RoomState>()((set) => ({
   },
   toggleFloorLamp: () => set((state) => ({ floorLampOn: !state.floorLampOn })),
   adjustFloorLamp: () => set((state) => ({ floorLampLevel: (state.floorLampLevel + 1) % FLOOR_LAMP_LEVELS })),
+  toggleParty: () => set((state) => ({ partyOn: !state.partyOn })),
 }))

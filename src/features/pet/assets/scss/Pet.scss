@@ -10,6 +10,19 @@
     user-select: none;
 }
 
+.pet--idle,
+.pet--hungry,
+.pet--sleep,
+.pet--eat,
+.pet--jump,
+.pet--land {
+    transition: left 200ms ease-out, top 200ms ease-out, width 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 .pet--walk {
     transition: left var(--move) linear;
 }
