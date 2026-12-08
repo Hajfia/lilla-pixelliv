@@ -78,6 +78,7 @@ import "./assets/scss/Room.scss"
 import { useNeedsStore } from "../pet/store/needsStore"
 import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
 import { usePetStore } from "../pet/store/petStore"
+import { usePetOutsideSync } from "../pet/hooks/usePetOutsideSync"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -112,6 +113,7 @@ const Room = () => {
   const walk = useNeedsStore((state) => state.walk)
   const sleep = useNeedsStore((state) => state.sleep)
   useNeedsDecay()
+  usePetOutsideSync()
 
   return (
     <div
