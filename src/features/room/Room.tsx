@@ -109,6 +109,8 @@ const Room = () => {
   const toggleFloorLamp = useRoomStore((state) => state.toggleFloorLamp)
   const floorLampLevel = useRoomStore((state) => state.floorLampLevel)
   const adjustFloorLamp = useRoomStore((state) => state.adjustFloorLamp)
+  const partyOn = useRoomStore((state) => state.partyOn)
+  const toggleParty = useRoomStore((state) => state.toggleParty)
   const floorLampShadeY = FLOOR_LAMP_SHADE_Y[floorLampLevel]
   const openItem = useUiStore((state) => state.openItem)
   const originRect = useUiStore((state) => state.originRect)
@@ -148,7 +150,15 @@ const Room = () => {
           width={98}
         />
         <RoomObject src={fishFood} alt="Burk med fiskmat, mata fiskarna" x={318} y={188} width={10} onClick={feedFish} />
-        <RoomObject src={flamingo} alt="Flamingostaty på fönsterbrädan" x={470} y={178} width={16} />
+        <RoomObject
+          src={flamingo}
+          alt="Flamingostaty på fönsterbrädan, starta fest"
+          x={470}
+          y={178}
+          width={16}
+          onClick={toggleParty}
+          pressed={partyOn}
+        />
         <RoomObject src={sunglasses} alt="Hjärtformade solglasögon på fönsterbrädan" x={489} y={197} width={16} />
         <RoomObject
           src={paintingSmall}
