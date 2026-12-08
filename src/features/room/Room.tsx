@@ -79,6 +79,7 @@ import { useNeedsStore } from "../pet/store/needsStore"
 import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
 import { selectIsAway, usePetStore } from "../pet/store/petStore"
 import { usePetOutsideSync } from "../pet/hooks/usePetOutsideSync"
+import { usePetComingHome } from "../pet/hooks/usePetComingHome"
 
 const SCENE_WIDTH = 640
 const SCENE_HEIGHT = 360
@@ -114,6 +115,7 @@ const Room = () => {
   const sleep = useNeedsStore((state) => state.sleep)
   useNeedsDecay()
   usePetOutsideSync()
+  usePetComingHome()
 
   return (
     <div
