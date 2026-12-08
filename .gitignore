@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Copyrighted album (local only)
+src/features/mp3/assets/music/
+src/features/mp3/assets/images/cover*

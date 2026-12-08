@@ -11,8 +11,8 @@ const DECAY_PER_MINUTE = {
 }
 
 const SLEEP_REFILL_PER_MINUTE = {
-    light: 40,
-    dark: 70,
+    light: 50,
+    dark: 80,
 }
 
 const WALK_REFILL_PER_MINUTE = 120
