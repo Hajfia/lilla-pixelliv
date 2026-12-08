@@ -29,6 +29,7 @@ export const useMp3Store = create<Mp3State>()((set, get) => {
   }
 
   audio.src = tracks[0].src
+  audio.volume = 0.7
   audio.addEventListener("ended", () => goTo(get().currentIndex + 1))
   audio.addEventListener("timeupdate", () => {
     set({ progress: audio.currentTime / audio.duration || 0 })

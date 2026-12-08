@@ -38,6 +38,7 @@ import lavaLampOn from "./assets/images/lava-lamp-on.png"
 import vaseLilies from "./assets/images/vase-lilies.png"
 import radioOff from "./assets/images/radio-off.png"
 import radioOn from "./assets/images/radio-on.png"
+import musicNotes from "./assets/images/music-notes.png"
 import clothesRack from "./assets/images/clothes-rack.png"
 import mirror from "./assets/images/mirror.png"
 import boots from "./assets/images/boots.png"
@@ -181,6 +182,18 @@ const Room = () => {
           onClick={(event) => openModal("mp3", event.currentTarget.getBoundingClientRect())}
           pressed={isPlaying}
         />
+        {isPlaying && (
+          <RoomObject
+            src={musicNotes}
+            alt="Musiknoter som svävar upp från radion"
+            x={74}
+            y={91}
+            width={30}
+            frames={12}
+            duration={2600}
+            className="music-notes"
+          />
+        )}
         <RoomObject src={clothesRack} alt="Klädstång med kläder" x={195} y={170} width={60} />
         <RoomObject src={mirror} alt="Liten oval spegel med rosa ram" x={210} y={124} width={30} />
         <Clock

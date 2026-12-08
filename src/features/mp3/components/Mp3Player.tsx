@@ -21,14 +21,14 @@ const Mp3Player = () => {
       </p>
       <input
         type="range"
-        className="mp3-player__progress"
+        className="mp3-player__slider mp3-player__slider--progress"
         min={0}
         max={1}
         step="any"
         value={progress}
         onChange={(event) => seek(event.target.valueAsNumber)}
         aria-label="Spola i låten"
-        style={{ "--progress": `${progress * 100}%` } as CSSProperties}
+        style={{ "--fill": `${progress * 100}%` } as CSSProperties}
       />
       <div className="mp3-player__controls">
         <button type="button" className="mp3-player__button" onClick={prev} aria-label="Föregående låt">

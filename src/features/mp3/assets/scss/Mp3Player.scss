@@ -25,57 +25,64 @@
     font-weight: bold;
 }
 
-@mixin progress-track {
-    height: calc(13px * var(--scale));
+@mixin slider-track($direction) {
     border: none;
     background: linear-gradient(
-        to right,
-        rgb(255 120 190) var(--progress),
-        rgb(214 200 240) var(--progress)
+        to #{$direction},
+        rgb(255 120 190) var(--fill),
+        rgb(214 200 240) var(--fill)
     );
     border-radius: calc(6px * var(--scale));
     corner-shape: squircle;
 }
 
-@mixin progress-thumb {
-    width: calc(8px * var(--scale));
-    height: calc(18px * var(--scale));
+@mixin slider-thumb($width, $height) {
+    width: calc(#{$width} * var(--scale));
+    height: calc(#{$height} * var(--scale));
     border: none;
     border-radius: calc(3px * var(--scale));
     corner-shape: squircle;
     background-color: rgb(95 65 155);
 }
 
-.mp3-player__progress {
+.mp3-player__slider {
     appearance: none;
     display: block;
-    width: calc(160px * var(--scale));
-    height: calc(18px * var(--scale));
     margin: 0;
     background: none;
     cursor: pointer;
 
-    &::-webkit-slider-runnable-track {
-        @include progress-track;
-    }
-
-    &::-moz-range-track {
-        @include progress-track;
-    }
-
     &::-webkit-slider-thumb {
-        @include progress-thumb;
         appearance: none;
-        margin-top: calc(-2.5px * var(--scale));
-    }
-
-    &::-moz-range-thumb {
-        @include progress-thumb;
     }
 
     &:focus-visible {
         outline: calc(2px * var(--scale)) solid rgb(255 120 190);
         outline-offset: calc(2px * var(--scale));
+    }
+}
+
+.mp3-player__slider--progress {
+    width: calc(160px * var(--scale));
+    height: calc(18px * var(--scale));
+
+    &::-webkit-slider-runnable-track {
+        @include slider-track(right);
+        height: calc(13px * var(--scale));
+    }
+
+    &::-moz-range-track {
+        @include slider-track(right);
+        height: calc(13px * var(--scale));
+    }
+
+    &::-webkit-slider-thumb {
+        @include slider-thumb(8px, 18px);
+        margin-top: calc(-2.5px * var(--scale));
+    }
+
+    &::-moz-range-thumb {
+        @include slider-thumb(8px, 18px);
     }
 }
 
