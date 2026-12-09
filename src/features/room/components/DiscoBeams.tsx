@@ -5,8 +5,6 @@ type DiscoBeamsProps = {
   on: boolean
   cx: number
   cy: number
-  sourceX: number
-  sourceY: number
 }
 
 const RAY_COUNT = 16
@@ -27,24 +25,16 @@ const createRays = () => {
 
 const rays = createRays()
 
-const DiscoBeams = ({ on, cx, cy, sourceX, sourceY }: DiscoBeamsProps) => {
-  const spotLength = Math.hypot(cx - sourceX, cy - sourceY)
-  const spotAngle = Math.atan2(cy - sourceY, cx - sourceX)
-
+const DiscoBeams = ({ on, cx, cy }: DiscoBeamsProps) => {
   const style = {
     "--cx": cx,
     "--cy": cy,
-    "--source-x": sourceX,
-    "--source-y": sourceY,
-    "--spot-length": spotLength,
-    "--spot-angle": `${spotAngle}rad`,
     "--ray-length": RAY_LENGTH,
     "--rays": rays,
   } as CSSProperties
 
   return (
     <div className={`disco-beams${on ? " disco-beams--on" : ""}`} style={style} aria-hidden="true">
-      <div className="disco-beams__spot" />
       <div className="disco-beams__rays" />
       <div className="disco-beams__halo" />
     </div>

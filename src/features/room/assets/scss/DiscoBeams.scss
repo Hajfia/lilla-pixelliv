@@ -23,18 +23,6 @@
     }
 }
 
-.disco-beams__spot {
-    position: absolute;
-    left: calc(var(--source-x) * var(--pixel));
-    top: calc(var(--source-y) * var(--pixel) - 12 * var(--pixel));
-    width: calc(var(--spot-length) * var(--pixel));
-    height: calc(24 * var(--pixel));
-    transform-origin: left center;
-    transform: rotate(var(--spot-angle));
-    clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
-    background: linear-gradient(to right, rgb(255 240 250 / 10%), rgb(255 240 250 / 45%));
-}
-
 .disco-beams__rays {
     position: absolute;
     left: calc((var(--cx) - var(--ray-length)) * var(--pixel));

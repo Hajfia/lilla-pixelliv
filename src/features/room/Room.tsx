@@ -340,7 +340,7 @@ const Room = () => {
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
-        <DiscoBeams on={partyOn} cx={300} cy={51} sourceX={625} sourceY={360} />
+        <DiscoBeams on={partyOn} cx={300} cy={51} />
         <RoomObject
           src={discoBall}
           alt="Discokula i taket"
