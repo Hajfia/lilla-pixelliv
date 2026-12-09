@@ -72,6 +72,8 @@ import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
 import { useSeason } from "./hooks/useSeason"
 import { WINDOW_IMAGES } from "./utils/windowImages"
+import WeatherLayer from "../weather/components/WeatherLayer"
+import { useWeather } from "../weather/hooks/useWeather"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import { useSettingsStore } from "../../shared/store/settingsStore"
@@ -98,6 +100,7 @@ const Room = () => {
   const scale = useRoomScale(SCENE_WIDTH, SCENE_HEIGHT)
   const isDaytime = useDaytime()
   const windows = WINDOW_IMAGES[useSeason()]
+  const weather = useWeather()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
   const motionOn = useSettingsStore((state) => state.motionOn)
@@ -147,6 +150,7 @@ const Room = () => {
           y={108}
           width={98}
         />
+        <WeatherLayer weather={weather} isDaytime={isDaytime} windowX={261} windowY={108} />
         <CrossFadeObject
           src={windows.right.day}
           fadeSrc={windows.right.night}
@@ -156,6 +160,7 @@ const Room = () => {
           y={108}
           width={98}
         />
+        <WeatherLayer weather={weather} isDaytime={isDaytime} windowX={440} windowY={108} />
         <RoomObject src={fishFood} alt="Burk med fiskmat, mata fiskarna" x={318} y={188} width={10} onClick={feedFish} />
         <RoomObject
           src={flamingo}
@@ -349,11 +354,11 @@ const Room = () => {
           src={discoBall}
           alt="Discokula i taket"
           x={278}
-          y={partyOn ? -25 : -98}
+          y={-98}
           width={44}
           frames={12}
           duration={1500}
-          className="disco-ball"
+          className={partyOn ? "disco-ball disco-ball--down" : "disco-ball"}
         />
         <DiscoLights on={partyOn} />
         <NeedBar label="Hunger" value={hunger} x={20} y={8} color="pink" icon={needHunger}/>
