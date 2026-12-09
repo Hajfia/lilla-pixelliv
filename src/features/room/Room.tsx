@@ -1,9 +1,5 @@
 import type { CSSProperties } from "react"
 import background from "./assets/images/background-640.png"
-import windowLeftDay from "./assets/images/window2-day.png"
-import windowLeftNight from "./assets/images/window1-night.png"
-import windowRightDay from "./assets/images/window1-day.png"
-import windowRightNight from "./assets/images/window2-night.png"
 import lampOn from "./assets/images/lamp-on.png"
 import lampOff from "./assets/images/lamp-off.png"
 import painting from "./assets/images/painting-chick.png"
@@ -74,6 +70,8 @@ import Clock from "./components/Clock"
 import BigClock from "./components/BigClock"
 import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
+import { useSeason } from "./hooks/useSeason"
+import { WINDOW_IMAGES } from "./utils/windowImages"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import { useSettingsStore } from "../../shared/store/settingsStore"
@@ -99,6 +97,7 @@ const FLOOR_LAMP_HEIGHT_LABELS = ["låg", "mellan", "hög"]
 const Room = () => {
   const scale = useRoomScale(SCENE_WIDTH, SCENE_HEIGHT)
   const isDaytime = useDaytime()
+  const windows = WINDOW_IMAGES[useSeason()]
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
   const motionOn = useSettingsStore((state) => state.motionOn)
@@ -140,8 +139,8 @@ const Room = () => {
     >
         <img src={background} alt="Ett rosa rum i pixelgrafik" className="room-bg" />
         <CrossFadeObject
-          src={windowLeftDay}
-          fadeSrc={windowLeftNight}
+          src={windows.left.day}
+          fadeSrc={windows.left.night}
           faded={!isDaytime}
           alt={isDaytime ? "Fönster med moln" : "Fönster med stjärnhimmel"}
           x={261}
@@ -149,8 +148,8 @@ const Room = () => {
           width={98}
         />
         <CrossFadeObject
-          src={windowRightDay}
-          fadeSrc={windowRightNight}
+          src={windows.right.day}
+          fadeSrc={windows.right.night}
           faded={!isDaytime}
           alt={isDaytime ? "Fönster med sol" : "Fönster med stjärnhimmel"}
           x={440}
