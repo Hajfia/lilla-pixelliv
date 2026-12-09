@@ -49,6 +49,8 @@ import fishbowlFed from "./assets/images/fishbowl-fed.png"
 import fishFood from "./assets/images/fish-food.png"
 import flamingo from "./assets/images/flamingo.png"
 import discoBall from "./assets/images/disco-ball.png"
+import motionOnIcon from "./assets/images/motion-on.png"
+import motionOffIcon from "./assets/images/motion-off.png"
 import noteboard from "./assets/images/noteboard.png"
 import plant from "./assets/images/plant.png"
 import boardLightsDay from "./assets/images/board-lights-day.png"
@@ -74,6 +76,7 @@ import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
 import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
+import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import Mp3Player from "../mp3/components/Mp3Player"
 import { useMp3Store } from "../mp3/store/mp3Store"
@@ -98,6 +101,8 @@ const Room = () => {
   const isDaytime = useDaytime()
   const lightsOn = useRoomStore((state) => state.lightsOn)
   const toggleLights = useRoomStore((state) => state.toggleLights)
+  const motionOn = useSettingsStore((state) => state.motionOn)
+  const toggleMotion = useSettingsStore((state) => state.toggleMotion)
   const doorOpen = usePetStore(selectIsAway)
   const toggleWalk = usePetStore((state) => state.toggleWalk)
   const computerOn = useRoomStore((state) => state.computerOn)
@@ -129,7 +134,7 @@ const Room = () => {
 
   return (
     <div
-      className="room"
+      className={motionOn ? "room" : "room room--still"}
       style={{ "--scale": scale } as CSSProperties}
       onDragStart={(event) => event.preventDefault()}
     >
@@ -355,6 +360,15 @@ const Room = () => {
         <NeedBar label="Hunger" value={hunger} x={20} y={8} color="pink" icon={needHunger}/>
         <NeedBar label="Promenad" value={walk} x={20} y={22} color="mint" icon={needWalk}/>
         <NeedBar label="Sömn" value={sleep} x={20} y={36} color="lilac" icon={needSleep} />
+        <RoomObject
+          src={motionOn ? motionOnIcon : motionOffIcon}
+          alt="Rörelser i rummet"
+          x={608}
+          y={8}
+          width={12}
+          onClick={toggleMotion}
+          pressed={motionOn}
+        />
         <LampGlow cx={195} cy={228} on={sideLampOn} />
         <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
         <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />

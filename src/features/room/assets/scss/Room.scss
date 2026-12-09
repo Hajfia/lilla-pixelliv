@@ -19,6 +19,10 @@ $scene-height: 360px;
     }
 }
 
+.room--still .room-object:not(.rainbow-stream) .sprite__strip {
+    animation: none;
+}
+
 .room-bg {
     display: block;
     width: 100%;

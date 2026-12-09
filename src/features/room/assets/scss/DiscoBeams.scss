@@ -45,6 +45,10 @@
         animation-play-state: running;
     }
 
+    .room--still & {
+        animation: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         animation: none;
     }
