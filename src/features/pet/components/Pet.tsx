@@ -14,7 +14,9 @@ import "../assets/scss/Pet.scss"
 import { usePetKeyboard } from "../hooks/usePetKeyboard"
 import usePetEating from "../hooks/usePetEating"
 import chickSad from "../assets/images/chick-sad.png"
+import chickDance from "../assets/images/chick-dance.png"
 import { selectIsSad, useNeedsStore } from "../store/needsStore"
+import { useRoomStore } from "../../room/store/roomStore"
 
 type Sprite = {
   src: string
@@ -30,6 +32,7 @@ const HELD_SPRITE: Sprite = { src: chickHeld, frames: 4, duration: 600 }
 const SLEEP_SPRITE: Sprite = { src: chickSleep, frames: 2, duration: 1600 }
 const ZZZ_SPRITE: Sprite = { src: zzz, frames: 4, duration: 2400 }
 const EAT_SPRITE: Sprite = { src: chickEat, frames: 4, duration: 1000}
+const DANCE_SPRITE: Sprite = { src: chickDance, frames: 14, duration: 2100 }
 
 const SPRITES: Partial<Record<PetActivity, Sprite>> = {
   idle: IDLE_SPRITE,
@@ -58,6 +61,7 @@ const Pet = () => {
   const facing = usePetStore((state) => state.facing)
   const activity = usePetStore((state) => state.activity)
   const isSad = useNeedsStore(selectIsSad)
+  const partyOn = useRoomStore((state) => state.partyOn)
   const moveMs = usePetStore((state) => state.moveMs)
   const arrive = usePetStore((state) => state.arrive)
   const land = usePetStore((state) => state.land)
@@ -69,7 +73,8 @@ const Pet = () => {
   usePetEating()
   if (activity === "out"  || activity === "comingHome") return null
 
-  const sprite = activity === "idle" && isSad ? SAD_SPRITE : SPRITES[activity] ?? IDLE_SPRITE
+  const isDancing = activity === "idle" && partyOn
+  const sprite = isDancing ? DANCE_SPRITE : activity === "idle" && isSad ? SAD_SPRITE : SPRITES[activity] ?? IDLE_SPRITE
   const isHeld = activity === "held"
   const isAsleep = activity === "sleep"
   const feetY = isHeld ? heldY : LANES[lane]

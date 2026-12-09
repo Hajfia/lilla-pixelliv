@@ -48,6 +48,7 @@ import fishbowl from "./assets/images/fishbowl.png"
 import fishbowlFed from "./assets/images/fishbowl-fed.png"
 import fishFood from "./assets/images/fish-food.png"
 import flamingo from "./assets/images/flamingo.png"
+import discoBall from "./assets/images/disco-ball.png"
 import noteboard from "./assets/images/noteboard.png"
 import plant from "./assets/images/plant.png"
 import boardLightsDay from "./assets/images/board-lights-day.png"
@@ -64,6 +65,8 @@ import needSleep from "../pet/assets/images/need-sleep.png"
 import RoomObject from "./components/RoomObject"
 import LampGlow from "./components/LampGlow"
 import SoftGlow from "./components/SoftGlow"
+import DiscoLights from "./components/DiscoLights"
+import DiscoBeams from "./components/DiscoBeams"
 import CrossFadeObject from "./components/CrossFadeObject"
 import Clock from "./components/Clock"
 import BigClock from "./components/BigClock"
@@ -337,6 +340,18 @@ const Room = () => {
         <Basket />
         <Pet />
         <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
+        <DiscoBeams on={partyOn} cx={300} cy={51} sourceX={625} sourceY={360} />
+        <RoomObject
+          src={discoBall}
+          alt="Discokula i taket"
+          x={278}
+          y={partyOn ? -25 : -98}
+          width={44}
+          frames={12}
+          duration={1500}
+          className="disco-ball"
+        />
+        <DiscoLights on={partyOn} />
         <NeedBar label="Hunger" value={hunger} x={20} y={8} color="pink" icon={needHunger}/>
         <NeedBar label="Promenad" value={walk} x={20} y={22} color="mint" icon={needWalk}/>
         <NeedBar label="Sömn" value={sleep} x={20} y={36} color="lilac" icon={needSleep} />

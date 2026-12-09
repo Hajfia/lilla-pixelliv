@@ -1,0 +1,79 @@
+.disco-beams {
+    --pixel: calc(1px * var(--scale));
+
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 400ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.disco-beams--on {
+    opacity: 1;
+    transition: opacity 800ms ease-in-out 900ms;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.disco-beams__spot {
+    position: absolute;
+    left: calc(var(--source-x) * var(--pixel));
+    top: calc(var(--source-y) * var(--pixel) - 12 * var(--pixel));
+    width: calc(var(--spot-length) * var(--pixel));
+    height: calc(24 * var(--pixel));
+    transform-origin: left center;
+    transform: rotate(var(--spot-angle));
+    clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
+    background: linear-gradient(to right, rgb(255 240 250 / 10%), rgb(255 240 250 / 45%));
+}
+
+.disco-beams__rays {
+    position: absolute;
+    left: calc((var(--cx) - var(--ray-length)) * var(--pixel));
+    top: calc((var(--cy) - var(--ray-length)) * var(--pixel));
+    width: calc(var(--ray-length) * 2 * var(--pixel));
+    height: calc(var(--ray-length) * 2 * var(--pixel));
+    border-radius: 50%;
+    background: var(--rays);
+    mask-image: radial-gradient(
+        circle,
+        transparent calc(16 * var(--pixel)),
+        black calc(22 * var(--pixel)),
+        rgb(0 0 0 / 40%) 40%,
+        transparent 70%
+    );
+    opacity: 0.55;
+    animation: disco-spin 12s linear infinite paused;
+
+    .disco-beams--on & {
+        animation-play-state: running;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.disco-beams__halo {
+    position: absolute;
+    left: calc((var(--cx) - 36) * var(--pixel));
+    top: calc((var(--cy) - 36) * var(--pixel));
+    width: calc(72 * var(--pixel));
+    height: calc(72 * var(--pixel));
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 230 250 / 70%) 30%, rgb(255 200 240 / 0%) 70%);
+}
+
+@keyframes disco-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}

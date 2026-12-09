@@ -52,3 +52,11 @@ $scene-height: 360px;
 .music-notes {
     pointer-events: none;
 }
+
+.disco-ball {
+    transition: top 1200ms cubic-bezier(0.34, 1.3, 0.64, 1), left 200ms ease-out, width 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

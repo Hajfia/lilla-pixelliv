@@ -44,5 +44,5 @@ export const useRoomStore = create<RoomState>()((set) => ({
   },
   toggleFloorLamp: () => set((state) => ({ floorLampOn: !state.floorLampOn })),
   adjustFloorLamp: () => set((state) => ({ floorLampLevel: (state.floorLampLevel + 1) % FLOOR_LAMP_LEVELS })),
-  toggleParty: () => set((state) => ({ partyOn: !state.partyOn })),
+  toggleParty: () => set((state) => (state.partyOn ? { partyOn: false } : { partyOn: true, lightsOn: false })),
 }))

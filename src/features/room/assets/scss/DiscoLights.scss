@@ -1,0 +1,61 @@
+.disco-lights {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 600ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.disco-lights--on {
+    opacity: 1;
+}
+
+.disco-lights__spot {
+    --pixel: calc(1px * var(--scale));
+    --color: hsl(var(--hue) 100% 72%);
+
+    position: absolute;
+    left: calc(var(--x) * var(--pixel));
+    top: calc(var(--y) * var(--pixel));
+    width: var(--pixel);
+    height: var(--pixel);
+    background: var(--color);
+    opacity: 0;
+    animation: glitter-twinkle var(--duration) ease-in-out var(--delay) infinite paused;
+
+    .disco-lights--on & {
+        animation-play-state: running;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        opacity: 0.8;
+    }
+}
+
+.disco-lights__spot--star {
+    background: white;
+    box-shadow:
+        var(--pixel) 0 var(--color),
+        calc(-1 * var(--pixel)) 0 var(--color),
+        0 var(--pixel) var(--color),
+        0 calc(-1 * var(--pixel)) var(--color);
+}
+
+@keyframes glitter-twinkle {
+    0%,
+    35%,
+    65%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
