@@ -47,9 +47,9 @@ const SPRITES: Partial<Record<PetActivity, Sprite>> = {
 }
 
 const FINISHED_BY: Partial<Record<PetActivity, string>> = {
-  walk: "left",
-  hop: "top",
-  fall: "top",
+  walk: "--pet-x",
+  hop: "--pet-y",
+  fall: "--pet-y",
 }
 
 const HELD_Z = 999
@@ -80,8 +80,8 @@ const Pet = () => {
   const feetY = isHeld ? heldY : LANES[lane]
 
   const style = {
-    "--x": x - PET_SIZE / 2,
-    "--y": feetY - PET_FEET_Y,
+    "--pet-x": x - PET_SIZE / 2,
+    "--pet-y": feetY - PET_FEET_Y,
     "--width": PET_SIZE,
     "--z": isHeld ? HELD_Z : LANES[lane],
     "--move": `${moveMs}ms`,

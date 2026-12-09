@@ -1,7 +1,19 @@
+@property --pet-x {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --pet-y {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 .pet {
     position: absolute;
-    left: calc(var(--x) * var(--scale) * 1px);
-    top: calc(var(--y) * var(--scale) * 1px);
+    left: calc(var(--pet-x) * var(--scale) * 1px);
+    top: calc(var(--pet-y) * var(--scale) * 1px);
     width: calc(var(--width) * var(--scale) * 1px);
     z-index: var(--z);
     image-rendering: pixelated;
@@ -10,27 +22,14 @@
     user-select: none;
 }
 
-.pet--idle,
-.pet--hungry,
-.pet--sleep,
-.pet--eat,
-.pet--jump,
-.pet--land {
-    transition: left 200ms ease-out, top 200ms ease-out, width 200ms ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-}
-
 .pet--walk {
-    transition: left var(--move) linear;
+    transition: --pet-x var(--move) linear;
 }
 
 .pet--hop {
     transition:
-        left var(--move) ease-in-out,
-        top var(--move) ease-in-out;
+        --pet-x var(--move) ease-in-out,
+        --pet-y var(--move) ease-in-out;
 
     .pet__body {
         animation: pet-hop var(--move) ease-in-out;
@@ -64,8 +63,8 @@
 
 .pet--fall {
     transition:
-        left var(--move) ease-out,
-        top var(--move) ease-in;
+        --pet-x var(--move) ease-out,
+        --pet-y var(--move) ease-in;
 }
 
 .pet--land .pet__body {

@@ -3,12 +3,7 @@
     mix-blend-mode: screen;
     pointer-events: none;
     opacity: 0;
-    transition:
-        opacity 600ms ease-in-out,
-        left 200ms ease-out,
-        top 200ms ease-out,
-        width 200ms ease-out,
-        height 200ms ease-out;
+    transition: opacity 600ms ease-in-out;
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
