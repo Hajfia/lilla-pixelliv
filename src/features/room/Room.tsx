@@ -286,13 +286,14 @@ const Room = () => {
         <RoomObject src={heels} alt="Rosa klackskor" x={235} y={246} width={18} />
         <RoomObject src={fishCabinet} alt="Rosa plastskåp med två dörrar" x={276} y={228} width={48} />
         <RoomObject
+          key={fishFed ? "fishbowl-fed" : "fishbowl"}
           src={fishFed ? fishbowlFed : fishbowl}
           alt={fishFed ? "Fiskskål där guldfiskarna får mat" : "Fiskskål med två guldfiskar"}
           x={285}
           y={205}
           width={30}
-          frames={24}
-          duration={3000}
+          frames={fishFed ? 48 : 24}
+          duration={fishFed ? 6000 : 3000}
         />
         <RoomObject src={desk} alt="Vitt skrivbord med lådor" x={353} y={228} width={96} />
         <RoomObject

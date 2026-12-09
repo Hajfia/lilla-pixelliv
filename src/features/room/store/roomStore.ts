@@ -22,9 +22,8 @@ type RoomState = {
 export const FLOOR_LAMP_LEVELS = 3
 
 const FEEDING_TIME = 6000
-let feedingTimer: ReturnType<typeof setTimeout> | undefined
 
-export const useRoomStore = create<RoomState>()((set) => ({
+export const useRoomStore = create<RoomState>()((set, get) => ({
   lightsOn: true,
   computerOn: false,
   sideLampOn: false,
@@ -38,9 +37,9 @@ export const useRoomStore = create<RoomState>()((set) => ({
   toggleSideLamp: () => set((state) => ({ sideLampOn: !state.sideLampOn })),
   toggleLavaLamp: () => set((state) => ({ lavaLampOn: !state.lavaLampOn })),
   feedFish: () => {
-    clearTimeout(feedingTimer)
+    if (get().fishFed) return
     set({ fishFed: true })
-    feedingTimer = setTimeout(() => set({ fishFed: false }), FEEDING_TIME)
+    setTimeout(() => set({ fishFed: false }), FEEDING_TIME)
   },
   toggleFloorLamp: () => set((state) => ({ floorLampOn: !state.floorLampOn })),
   adjustFloorLamp: () => set((state) => ({ floorLampLevel: (state.floorLampLevel + 1) % FLOOR_LAMP_LEVELS })),
