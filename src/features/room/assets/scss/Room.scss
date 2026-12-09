@@ -12,11 +12,7 @@ $scene-height: 360px;
     width: calc(#{$scene-width} * var(--scale));
     height: calc(#{$scene-height} * var(--scale));
     overflow: hidden;
-    transition: --scale 200ms ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
+    isolation: isolate;
 }
 
 .room--still .room-object:not(.rainbow-stream) .sprite__strip {

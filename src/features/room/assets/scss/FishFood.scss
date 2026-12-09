@@ -1,0 +1,29 @@
+.fish-food--lift,
+.fish-food--lower {
+    transition:
+        left 560ms ease-in-out,
+        top 560ms ease-in-out,
+        filter 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.fish-food--pour {
+    animation: fish-food-shake 240ms steps(2) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes fish-food-shake {
+    to {
+        transform: translate(calc(var(--scale) * 2px), calc(var(--scale) * -2px));
+    }
+}
+
+.fish-food-stream {
+    pointer-events: none;
+}
