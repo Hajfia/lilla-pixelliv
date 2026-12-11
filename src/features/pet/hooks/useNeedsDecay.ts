@@ -16,7 +16,8 @@ export const useNeedsDecay = () => {
             const { lightsOn, partyOn } = useRoomStore.getState()
             const dark = !lightsOn
             const dancing = activity === "idle" && partyOn
-            useNeedsStore.getState().tick(sleeping, dark, outside, dancing)
+            const reading = activity === "read"
+            useNeedsStore.getState().tick(sleeping, dark, outside, dancing, reading)
         }, TICK_MS)
         return () => clearInterval(id)
     }, [])
