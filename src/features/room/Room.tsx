@@ -1,8 +1,6 @@
 import background from "./assets/images/background-640.png"
 import lampOn from "./assets/images/lamp-on.png"
 import lampOff from "./assets/images/lamp-off.png"
-import painting from "./assets/images/painting-chick.png"
-import paintingSmall from "./assets/images/painting-chick-small.png"
 import alvaPainting from "./assets/images/alva-painting.png"
 import sofa from "./assets/images/sofa.png"
 import doorFrame from "./assets/images/door-frame.png"
@@ -41,7 +39,7 @@ import heels from "./assets/images/heels.png"
 import fishCabinet from "./assets/images/fish-cabinet.png"
 import fishbowl from "./assets/images/fishbowl.png"
 import fishbowlFed from "./assets/images/fishbowl-fed.png"
-import flamingo from "./assets/images/flamingo.png"
+import discoStand from "./assets/images/disco-stand.png"
 import discoBall from "./assets/images/disco-ball.png"
 import motionOnIcon from "./assets/images/motion-on.png"
 import motionOffIcon from "./assets/images/motion-off.png"
@@ -68,6 +66,9 @@ import CrossFadeObject from "./components/CrossFadeObject"
 import Clock from "./components/Clock"
 import RoomFrame from "./components/RoomFrame"
 import BigClock from "./components/BigClock"
+import PaintingZoom from "./components/PaintingZoom"
+import { PAINTING_IMAGES } from "./utils/paintingImages"
+import { usePetChoiceStore } from "../pet/store/petChoiceStore"
 import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
 import { useSeason } from "./hooks/useSeason"
@@ -127,6 +128,7 @@ const Room = () => {
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
   const isPlaying = useMp3Store((state) => state.isPlaying)
+  const painting = PAINTING_IMAGES[usePetChoiceStore((state) => state.petType)]
   const hunger = useNeedsStore((state) => state.hunger)
   const walk = useNeedsStore((state) => state.walk)
   const sleep = useNeedsStore((state) => state.sleep)
@@ -163,8 +165,8 @@ const Room = () => {
           <WeatherLayer weather={weather} isDaytime={isDaytime} windowX={440} windowY={108} />
           <FishFood />
           <RoomObject
-            src={flamingo}
-            alt="Flamingostaty på fönsterbrädan, starta fest"
+            src={discoStand}
+            alt="Liten discokula på fönsterbrädan, starta fest"
             x={470}
             y={178}
             width={16}
@@ -173,8 +175,8 @@ const Room = () => {
           />
           <RoomObject src={sunglasses} alt="Hjärtformade solglasögon på fönsterbrädan" x={489} y={197} width={16} />
           <RoomObject
-            src={paintingSmall}
-            alt="Tavla med en kyckling"
+            src={painting.small}
+            alt={painting.alt}
             x={66}
             y={160}
             width={43}
@@ -381,7 +383,7 @@ const Room = () => {
           <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
           <SoftGlow cx={89} cy={139} on={isPlaying && !lightsOn} width={56} height={40} />
           <ZoomModal open={openItem === "painting"} origin={originRect} label="Tavlan förstorad" onClose={closeModal}>
-            <img src={painting} alt="Tavla med en kyckling" className="painting-zoom" />
+            <PaintingZoom />
           </ZoomModal>
           <ZoomModal open={openItem === "clock"} origin={originRect} label="Klockan förstorad" onClose={closeModal}>
             <BigClock />

@@ -7,7 +7,7 @@ export type Coordinates = {
   longitude: number
 }
 
-const CLOUD_CODES = [2, 3, 45, 48]
+const CLOUD_CODES = [2, 3, 45, 48, 51, 53]
 const SNOW_CODES = [71, 73, 75, 77, 85, 86]
 
 export const weatherFromCode = (code: number): Weather => {

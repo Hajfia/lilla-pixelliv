@@ -47,13 +47,6 @@ $scene-height: 360px;
     opacity: 1;
 }
 
-.painting-zoom {
-    display: block;
-    width: calc(54px * 5 * var(--scale));
-    height: calc(56px * 5 * var(--scale));
-    image-rendering: pixelated;
-}
-
 
 .music-notes {
     pointer-events: none;

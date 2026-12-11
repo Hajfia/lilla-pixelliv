@@ -9,6 +9,7 @@ type RoomState = {
   floorLampOn: boolean
   floorLampLevel: number
   partyOn: boolean
+  lightsBeforeParty: boolean
   toggleLights: () => void
   toggleComputer: () => void
   toggleSideLamp: () => void
@@ -32,6 +33,7 @@ export const useRoomStore = create<RoomState>()((set, get) => ({
   floorLampOn: false,
   floorLampLevel: 1,
   partyOn: false,
+  lightsBeforeParty: true,
   toggleLights: () => set((state) => ({ lightsOn: !state.lightsOn })),
   toggleComputer: () => set((state) => ({ computerOn: !state.computerOn })),
   toggleSideLamp: () => set((state) => ({ sideLampOn: !state.sideLampOn })),
@@ -43,5 +45,10 @@ export const useRoomStore = create<RoomState>()((set, get) => ({
   },
   toggleFloorLamp: () => set((state) => ({ floorLampOn: !state.floorLampOn })),
   adjustFloorLamp: () => set((state) => ({ floorLampLevel: (state.floorLampLevel + 1) % FLOOR_LAMP_LEVELS })),
-  toggleParty: () => set((state) => (state.partyOn ? { partyOn: false } : { partyOn: true, lightsOn: false })),
+  toggleParty: () =>
+    set((state) =>
+      state.partyOn
+        ? { partyOn: false, lightsOn: state.lightsBeforeParty }
+        : { partyOn: true, lightsBeforeParty: state.lightsOn, lightsOn: false },
+    ),
 }))
