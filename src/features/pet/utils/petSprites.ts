@@ -6,6 +6,7 @@ import chickHeld from "../assets/images/chick-held.png"
 import chickSleep from "../assets/images/chick-sleep.png"
 import chickEat from "../assets/images/chick-eat.png"
 import chickDance from "../assets/images/chick-dance.png"
+import chickRead from "../assets/images/chick-read.png"
 import catIdle from "../assets/images/cat-idle.png"
 import catSad from "../assets/images/cat-sad.png"
 import catWalk from "../assets/images/cat-walk.png"
@@ -14,6 +15,7 @@ import catHeld from "../assets/images/cat-held.png"
 import catSleep from "../assets/images/cat-sleep.png"
 import catEat from "../assets/images/cat-eat.png"
 import catDance from "../assets/images/cat-dance.png"
+import catRead from "../assets/images/cat-read.png"
 import type { PetType } from "../store/petChoiceStore"
 
 export type Sprite = {
@@ -32,6 +34,7 @@ export type PetSprites = {
   sleep: Sprite
   eat: Sprite
   dance: Sprite
+  read: Sprite
 }
 
 export const PET_SPRITES: Record<PetType, PetSprites> = {
@@ -45,6 +48,7 @@ export const PET_SPRITES: Record<PetType, PetSprites> = {
     sleep: { src: chickSleep, frames: 2, duration: 1600 },
     eat: { src: chickEat, frames: 4, duration: 1000 },
     dance: { src: chickDance, frames: 14, duration: 2100 },
+    read: { src: chickRead, frames: 6, duration: 3000 },
   },
   cat: {
     label: "Katt",
@@ -56,5 +60,6 @@ export const PET_SPRITES: Record<PetType, PetSprites> = {
     sleep: { src: catSleep, frames: 2, duration: 1600 },
     eat: { src: catEat, frames: 4, duration: 1000 },
     dance: { src: catDance, frames: 14, duration: 2100 },
+    read: { src: catRead, frames: 6, duration: 3000 },
   },
 }

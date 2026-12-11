@@ -16,6 +16,7 @@ import butterflyChair from "./assets/images/butterfly-chair.png"
 import flowerRug from "./assets/images/flower-rug.png"
 import deskRug from "./assets/images/desk-rug.png"
 import coffeeTable from "./assets/images/coffee-table.png"
+import coffeeBook from "./assets/images/coffee-book.png"
 import sideTable from "./assets/images/side-table.png"
 import tableLampOn from "./assets/images/table-lamp-on.png"
 import tableLampOff from "./assets/images/table-lamp-off.png"
@@ -109,6 +110,9 @@ const Room = () => {
   const toggleMotion = useSettingsStore((state) => state.toggleMotion)
   const doorOpen = usePetStore(selectIsAway)
   const toggleWalk = usePetStore((state) => state.toggleWalk)
+  const toggleRead = usePetStore((state) => state.toggleRead)
+  const reading = usePetStore((state) => state.activity === "read")
+  const bookTaken = usePetStore((state) => state.onSofa)
   const computerOn = useRoomStore((state) => state.computerOn)
   const toggleComputer = useRoomStore((state) => state.toggleComputer)
   const sideLampOn = useRoomStore((state) => state.sideLampOn)
@@ -253,7 +257,15 @@ const Room = () => {
           />
           <RoomObject src={flowerRug} alt="Lila matta formad som en blomma" x={55} y={270} width={122} />
           <RoomObject src={deskRug} alt="Mintgrön rektangulär matta med fransar" x={284} y={291} width={228} />
-          <RoomObject src={sofa} alt="Ljusblå soffa" x={52} y={220} width={125} />
+          <RoomObject
+            src={sofa}
+            alt={reading ? "Ljusblå soffa, sluta läsa" : "Ljusblå soffa, sätt dig och läs en bok"}
+            x={52}
+            y={220}
+            width={125}
+            onClick={toggleRead}
+            pressed={reading}
+          />
           <RoomObject src={floorLampTube} alt="" x={32} y={floorLampShadeY + 15} width={2} />
           <RoomObject src={floorLampBase} alt="Golvlampa med teleskopstång" x={22} y={224} width={22} />
           <RoomObject
@@ -274,6 +286,16 @@ const Room = () => {
             pressed={floorLampOn}
           />
           <RoomObject src={coffeeTable} alt="Rosa soffbord med rundade inrullade kortsidor" x={77} y={268} width={78} />
+          {!bookTaken && (
+            <RoomObject
+              src={coffeeBook}
+              alt="Rosa bok på soffbordet, sätt dig och läs"
+              x={126}
+              y={266}
+              width={16}
+              onClick={toggleRead}
+            />
+          )}
           <RoomObject src={sideTable} alt="Runt vitt sidobord med tre fack" x={184} y={234} width={24} />
           <RoomObject
             src={sideLampOn ? tableLampOn : tableLampOff}

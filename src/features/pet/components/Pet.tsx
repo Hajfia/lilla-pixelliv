@@ -1,6 +1,6 @@
 import type { AnimationEvent, CSSProperties, TransitionEvent } from "react"
 import zzz from "../assets/images/zzz.png"
-import { LANES, PET_FEET_Y, PET_SIZE, usePetStore } from "../store/petStore"
+import { LANES, PET_FEET_Y, PET_SIZE, SOFA_SPOT, usePetStore } from "../store/petStore"
 import type { PetActivity } from "../store/petStore"
 import { usePetRoaming } from "../hooks/usePetRoaming"
 import { usePetDrag } from "../hooks/usePetDrag"
@@ -25,6 +25,7 @@ const SPRITE_FOR: Partial<Record<PetActivity, keyof Omit<PetSprites, "label">>> 
   land: "front",
   sleep: "sleep",
   eat: "eat",
+  read: "read",
 }
 
 const FINISHED_BY: Partial<Record<PetActivity, string>> = {
@@ -39,6 +40,7 @@ const Pet = () => {
   const lane = usePetStore((state) => state.lane)
   const x = usePetStore((state) => state.x)
   const heldY = usePetStore((state) => state.heldY)
+  const onSofa = usePetStore((state) => state.onSofa)
   const facing = usePetStore((state) => state.facing)
   const activity = usePetStore((state) => state.activity)
   const isSad = useNeedsStore(selectIsSad)
@@ -47,6 +49,7 @@ const Pet = () => {
   const arrive = usePetStore((state) => state.arrive)
   const land = usePetStore((state) => state.land)
   const toggleSleep = usePetStore((state) => state.toggleSleep)
+  const toggleRead = usePetStore((state) => state.toggleRead)
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
 
   usePetRoaming()
@@ -59,13 +62,14 @@ const Pet = () => {
   const sprite = isDancing ? petSprites.dance : activity === "idle" && isSad ? petSprites.sad : petSprites[SPRITE_FOR[activity] ?? "idle"]
   const isHeld = activity === "held"
   const isAsleep = activity === "sleep"
-  const feetY = isHeld ? heldY : LANES[lane]
+  const isReading = activity === "read"
+  const feetY = isHeld ? heldY : onSofa ? SOFA_SPOT.y : LANES[lane]
 
   const style = {
     "--pet-x": x - PET_SIZE / 2,
     "--pet-y": feetY - PET_FEET_Y,
     "--width": PET_SIZE,
-    "--z": isHeld ? HELD_Z : LANES[lane],
+    "--z": isHeld ? HELD_Z : onSofa ? SOFA_SPOT.y : LANES[lane],
     "--move": `${moveMs}ms`,
   } as CSSProperties
 
@@ -99,7 +103,7 @@ const Pet = () => {
       aria-label={petSprites.label}
       onTransitionEnd={handleTransitionEnd}
       onAnimationEnd={handleAnimationEnd}
-      onClick={isAsleep ? toggleSleep : undefined}
+      onClick={isAsleep ? toggleSleep : isReading ? toggleRead : undefined}
       {...dragHandlers}
     >
       <span className={facing === "right" ? "pet__body pet__body--right" : "pet__body"}>
