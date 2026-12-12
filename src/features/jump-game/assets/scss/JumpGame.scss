@@ -1,0 +1,62 @@
+@use "../../../../shared/assets/scss/variables" as *;
+
+.jump-game {
+    position: relative;
+    width: min(90vw, calc(90dvh * 16 / 9));
+    container-type: inline-size;
+    font-family: $pixel-font;
+    user-select: none;
+}
+
+.jump-game__canvas {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.jump-game__score {
+    position: absolute;
+    top: 3cqw;
+    right: 4cqw;
+    margin: 0;
+    font-size: 6cqw;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0.5cqw 0 rgb(28 18 58 / 40%);
+}
+
+.jump-game__message {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: grid;
+    place-content: center;
+    gap: 3cqw;
+    text-align: center;
+    font-size: 3.5cqw;
+    color: rgb(28 18 58);
+    pointer-events: none;
+
+    p {
+        margin: 0;
+    }
+}
+
+.jump-game__button {
+    justify-self: center;
+    padding: 1.5cqw 4cqw;
+    border: 0.6cqw solid rgb(28 18 58);
+    background: #ff7eb6;
+    color: #fff;
+    font-size: 3.5cqw;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:hover,
+    &:focus-visible {
+        background: #ff5fa2;
+        outline: none;
+    }
+}
