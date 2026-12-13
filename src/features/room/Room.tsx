@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react"
 import background from "./assets/images/background-640.png"
 import lampOn from "./assets/images/lamp-on.png"
 import lampOff from "./assets/images/lamp-off.png"
@@ -80,6 +81,7 @@ import { useRoomStore } from "./store/roomStore"
 import { useUiStore } from "../../shared/store/uiStore"
 import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
+import JumpGame from "../jump-game/components/JumpGame"
 import Mp3Player from "../mp3/components/Mp3Player"
 import { useMp3Store } from "../mp3/store/mp3Store"
 import Basket from "../pet/components/Basket"
@@ -131,6 +133,11 @@ const Room = () => {
   const originRect = useUiStore((state) => state.originRect)
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
+
+  const openGame = (event: MouseEvent<HTMLButtonElement>) => {
+    if (!computerOn) toggleComputer()
+    openModal("game", event.currentTarget.getBoundingClientRect())
+  }
   const isPlaying = useMp3Store((state) => state.isPlaying)
   const painting = PAINTING_IMAGES[usePetChoiceStore((state) => state.petType)]
   const hunger = useNeedsStore((state) => state.hunger)
@@ -331,12 +338,11 @@ const Room = () => {
           />
           <RoomObject
             src={computerOn ? computerOnImg : computerOff}
-            alt="Rosa dator"
+            alt="Rosa dator, spela hoppspelet"
             x={361}
             y={199}
             width={41}
-            onClick={toggleComputer}
-            pressed={computerOn}
+            onClick={openGame}
           />
           <RoomObject src={noteboard} alt="Anslagstavla i kork med lappar och ett foto" x={371} y={154} width={59} />
           <CrossFadeObject
@@ -412,6 +418,9 @@ const Room = () => {
           </ZoomModal>
           <ZoomModal open={openItem === "mp3"} origin={originRect} label="Mp3-spelaren" onClose={closeModal}>
             <Mp3Player />
+          </ZoomModal>
+          <ZoomModal open={openItem === "game"} origin={originRect} label="Hoppspelet" onClose={closeModal}>
+            <JumpGame />
           </ZoomModal>
       </div>
     </RoomFrame>

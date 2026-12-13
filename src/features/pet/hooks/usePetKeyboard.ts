@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { useUiStore } from "../../../shared/store/uiStore"
 import { LANE_BOUNDS, LANES, usePetStore } from "../store/petStore"
 
 const DIRECTIONS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
@@ -10,6 +11,7 @@ export const usePetKeyboard = () => {
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
+            if (useUiStore.getState().openItem) return
 
             const { activity, lane, x, hopTo, jump, setWalkDirection } = usePetStore.getState()
             const direction = DIRECTIONS[event.key]

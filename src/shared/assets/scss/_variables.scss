@@ -3,3 +3,12 @@ $hover-glow:
     drop-shadow(0 0 calc(3px * var(--scale)) rgb(255 205 100 / 85%));
 
 $pixel-font: "Silkscreen", monospace;
+
+$hot-pink: rgb(255 120 190);
+
+$focus-color: rgb(130 50 95);
+
+@mixin focus-ring {
+    outline: calc(2px * var(--scale, 1)) dashed $focus-color;
+    outline-offset: calc(2px * var(--scale, 1));
+}

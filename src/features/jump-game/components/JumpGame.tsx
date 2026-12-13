@@ -20,7 +20,14 @@ const JumpGame = () => {
       <p className="jump-game__score" aria-live="polite">
         {score}
       </p>
-      {status === "ready" && <p className="jump-game__message">Tryck ↑ eller på skärmen för att börja</p>}
+      {status === "ready" && (
+        <div className="jump-game__message">
+          <p>Hoppa med ↑ eller tryck på skärmen</p>
+          <button type="button" className="jump-game__button" onClick={restart} autoFocus>
+            Starta
+          </button>
+        </div>
+      )}
       {status === "over" && (
         <div className="jump-game__message">
           <p>Du hoppade över {rainbowText(score)}!</p>

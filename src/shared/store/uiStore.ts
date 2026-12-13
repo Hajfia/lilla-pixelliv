@@ -1,6 +1,6 @@
 import { create } from "zustand"
 
-export type ModalItem = "clock" | "painting" | "mp3"
+export type ModalItem = "clock" | "painting" | "mp3" | "game"
 
 type UiState = {
   openItem: ModalItem | null
