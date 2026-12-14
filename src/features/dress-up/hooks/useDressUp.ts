@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { SLOTS, SLOT_LABELS, WARDROBE, type Garment, type Slot } from "../utils/wardrobe"
 import { ACCESSORIES, ACCESSORY_NAMES, type AccessoryName } from "../utils/accessories"
+import { LIPSTICKS } from "../utils/lipsticks"
 
 export type Outfit = Record<Slot, number | null>
 
@@ -26,6 +27,7 @@ const wearsDress = (outfit: Outfit) => garmentAt("top", outfit.top)?.dress === t
 export const useDressUp = () => {
   const [outfit, setOutfit] = useState<Outfit>(BASE_OUTFIT)
   const [accessories, setAccessories] = useState(NO_ACCESSORIES)
+  const [lipstickIndex, setLipstickIndex] = useState(0)
   const [announcement, setAnnouncement] = useState("")
 
   const step = (slot: Slot, direction: 1 | -1) => {
@@ -40,6 +42,19 @@ export const useDressUp = () => {
     const isOn = !accessories[name]
     setAccessories({ ...accessories, [name]: isOn })
     setAnnouncement(`${isOn ? "Tog på" : "Tog av"} ${ACCESSORIES[name].label}`)
+  }
+
+  const nextLipstick = () => {
+    const next = (lipstickIndex + 1) % LIPSTICKS.length
+    setLipstickIndex(next)
+    setAnnouncement(LIPSTICKS[next].label)
+  }
+
+  const clearAll = () => {
+    setOutfit(BASE_OUTFIT)
+    setAccessories(NO_ACCESSORIES)
+    setLipstickIndex(0)
+    setAnnouncement("Allt är avtaget, börja om")
   }
 
   const randomize = () => {
@@ -62,5 +77,7 @@ export const useDressUp = () => {
     shoes: garmentAt("shoes", outfit.shoes),
   }
 
-  return { worn, step, accessories, toggleAccessory, randomize, announcement }
+  const lipstick = LIPSTICKS[lipstickIndex]
+
+  return { worn, step, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement }
 }

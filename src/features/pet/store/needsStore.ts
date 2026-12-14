@@ -32,6 +32,7 @@ type NeedsState = {
     updatedAt: number
     tick: (sleeping: boolean, dark: boolean, outside: boolean, dancing: boolean, reading: boolean) => void
     refill: (need: NeedName, amount: number) => void
+    pause: () => void
 
 }
 
@@ -67,6 +68,7 @@ export const useNeedsStore = create<NeedsState>()(
                 set((state) => ({
                     [need]: Math.min(100, state[need] + amount),
                 })),
+            pause: () => set({ updatedAt: Date.now() }),
         }),
         // key in local storage for persist
         { name: "pixelliv-needs"},

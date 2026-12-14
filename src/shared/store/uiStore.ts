@@ -15,3 +15,5 @@ export const useUiStore = create<UiState>()((set) => ({
   openModal: (item, originRect) => set({ openItem: item, originRect }),
   closeModal: () => set({ openItem: null, originRect: null }),
 }))
+
+export const selectPetInGame = (state: UiState) => state.openItem === "game" || state.openItem === "dressup"

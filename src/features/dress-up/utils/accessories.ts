@@ -19,13 +19,13 @@ export type Accessory = {
 export const ACCESSORIES: Record<AccessoryName, Accessory> = {
   necklace: {
     label: "halsband med ett halvt hjärta",
-    shelf: { src: necklace, x: 248, y: 93.5, width: 15 },
+    shelf: { src: necklace, x: 248, y: 83.5, width: 15 },
     worn: { src: necklace, x: 26.5, y: 44, width: 15 },
     overHair: false,
   },
   bag: {
     label: "rosa väska",
-    shelf: { src: bag, x: 292, y: 96, width: 16 },
+    shelf: { src: bag, x: 282, y: 86, width: 16 },
     worn: { src: bagHeld, x: 1.5, y: 89, width: 16 },
     overHair: false,
   },
@@ -37,7 +37,7 @@ export const ACCESSORIES: Record<AccessoryName, Accessory> = {
   },
   hibiscus: {
     label: "rosa hibiskusblomma",
-    shelf: { src: hibiscus, x: 270, y: 99, width: 15 },
+    shelf: { src: hibiscus, x: 264, y: 89, width: 15 },
     worn: { src: hibiscus, x: 7.5, y: 18.5, width: 15 },
     overHair: true,
   },

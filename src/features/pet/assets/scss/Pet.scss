@@ -22,6 +22,10 @@
     user-select: none;
 }
 
+.pet--in-game {
+    visibility: hidden;
+}
+
 .pet--walk {
     transition: --pet-x var(--move) linear;
 }

@@ -2,16 +2,20 @@ import type { CSSProperties } from "react"
 import background from "../../room/assets/images/background-640.png"
 import mirror from "../../room/assets/images/mirror.png"
 import clothesRack from "../../room/assets/images/clothes-rack.png"
+import boots from "../../room/assets/images/boots.png"
+import heels from "../../room/assets/images/heels.png"
 import bookShelf from "../../room/assets/images/book-shelf.png"
 import arrow from "../../room/assets/images/arrow.png"
 import dollBody from "../assets/images/doll-body.png"
 import dollHair from "../assets/images/doll-hair.png"
 import dice from "../assets/images/dice.png"
+import trashBin from "../assets/images/trash-bin.png"
 import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
 import { useDressUp } from "../hooks/useDressUp"
 import { SLOTS, SLOT_LABELS, type Slot } from "../utils/wardrobe"
 import { ACCESSORIES, ACCESSORY_NAMES, type AccessoryName } from "../utils/accessories"
+import { LIPSTICK_SPOT } from "../utils/lipsticks"
 import "../assets/scss/DressUpGame.scss"
 
 const ARROW_ROWS: { slot: Slot; y: number }[] = [
@@ -22,7 +26,7 @@ const ARROW_ROWS: { slot: Slot; y: number }[] = [
 
 const LAYER_ORDER: Slot[] = ["shoes", "bottom", "top"]
 const BOOTS_LAYER_ORDER: Slot[] = ["bottom", "shoes", "top"]
-const SHELF_Y = [66, 114]
+const SHELF_Y = [66, 104]
 const SPARKLE_STYLE = { "--frames": 8, "--duration": "1120ms" } as CSSProperties
 
 const place = (x: number, y: number, width: number) => ({ "--x": x, "--y": y, "--width": width }) as CSSProperties
@@ -31,7 +35,7 @@ const DressUpGame = () => {
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
   const idle = petSprites.idle
   const spriteStyle = { "--frames": idle.frames, "--duration": `${idle.duration}ms` } as CSSProperties
-  const { worn, step, accessories, toggleAccessory, randomize, announcement } = useDressUp()
+  const { worn, step, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement } = useDressUp()
 
   const layerOrder = worn.shoes?.boots ? BOOTS_LAYER_ORDER : LAYER_ORDER
   const wornAccessories = ACCESSORY_NAMES.filter((name) => accessories[name])
@@ -39,6 +43,7 @@ const DressUpGame = () => {
   const dollLabel = [
     ...SLOTS.map((slot) => worn[slot]?.label ?? SLOT_LABELS[slot].nothing),
     ...wornAccessories.map((name) => ACCESSORIES[name].label),
+    lipstick.label,
   ].join(", ")
 
   const renderWorn = (name: AccessoryName) => {
@@ -62,6 +67,8 @@ const DressUpGame = () => {
       <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -305, 1200)} />
       <img src={mirror} alt="" className="dress-up__item" style={place(30, 6, 45)} />
       <img src={clothesRack} alt="" className="dress-up__item" style={place(12, 70, 80)} />
+      <img src={boots} alt="" className="dress-up__item" style={place(24, 146, 30.7)} />
+      <img src={heels} alt="" className="dress-up__item" style={place(56, 165, 24)} />
       {SHELF_Y.map((y) => (
         <img key={y} src={bookShelf} alt="" className="dress-up__item" style={place(246, y, 62)} />
       ))}
@@ -82,8 +89,21 @@ const DressUpGame = () => {
           </button>
         )
       })}
+      <button
+        type="button"
+        className="dress-up__item dress-up__accessory"
+        style={place(LIPSTICK_SPOT.x, LIPSTICK_SPOT.y, LIPSTICK_SPOT.width)}
+        aria-label={`Läppstift, byt färg. Nu: ${lipstick.label}`}
+        onClick={nextLipstick}
+      >
+        <img src={lipstick.tube} alt="" draggable={false} />
+      </button>
+      <span className="dress-up__item sprite" style={{ ...place(212, 142, 50), ...spriteStyle }} role="img" aria-label={petSprites.label}>
+        <img src={idle.src} alt="" className="sprite__strip" />
+      </span>
       <div className="dress-up__item dress-up__doll" style={place(128, 34, 65)} role="group" aria-label={`Docka: ${dollLabel}`}>
         <img src={dollBody} alt="" className="dress-up__layer" />
+        {lipstick.lips && <img src={lipstick.lips} alt="" className="dress-up__layer" />}
         {layerOrder.map((slot) => {
           const garment = worn[slot]
           return garment && <img key={slot} src={garment.src} alt="" className="dress-up__layer" />
@@ -122,18 +142,24 @@ const DressUpGame = () => {
       <button
         type="button"
         className="dress-up__item dress-up__dice"
-        style={place(282, 172, 20)}
+        style={place(262, 172, 20)}
         aria-label="Slumpa en outfit"
         onClick={randomize}
       >
         <img src={dice} alt="" draggable={false} />
       </button>
+      <button
+        type="button"
+        className="dress-up__item dress-up__trash"
+        style={place(285, 168, 18)}
+        aria-label="Ta av allt och börja om"
+        onClick={clearAll}
+      >
+        <img src={trashBin} alt="" draggable={false} />
+      </button>
       <p className="dress-up__announcement" aria-live="polite">
         {announcement}
       </p>
-      <span className="dress-up__item sprite" style={{ ...place(222, 146, 50), ...spriteStyle }} role="img" aria-label={petSprites.label}>
-        <img src={idle.src} alt="" className="sprite__strip" />
-      </span>
     </div>
   )
 }
