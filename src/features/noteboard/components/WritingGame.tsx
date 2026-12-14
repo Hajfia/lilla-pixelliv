@@ -1,4 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react"
+import SpriteStrip from "../../../shared/components/SpriteStrip"
+import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
+import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { checkWord } from "../utils/checkWord"
 import "../assets/scss/WritingGame.scss"
 
@@ -15,6 +18,9 @@ const TARGET = "katt"
 const WritingGame = () => {
   const [typed, setTyped] = useState("")
   const [status, setStatus] = useState<Status>("writing")
+  const petType = usePetChoiceStore((state) => state.petType)
+  const petSprites = PET_SPRITES[petType]
+  const petSprite = status === "right" ? petSprites.dance : petSprites.idle
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setTyped(event.target.value)
@@ -30,7 +36,10 @@ const WritingGame = () => {
   return (
     <form className="writing-game" onSubmit={handleSubmit}>
       <h2 className="writing-game__title">Skriv ordet</h2>
-      <p className="writing-game__word">{TARGET}</p>
+      <div className="writing-game__row">
+        <p className="writing-game__word">{TARGET}</p>
+        <SpriteStrip key={status} {...petSprite} className="writing-game__pet" aria-hidden="true" />
+      </div>
       <label className="writing-game__label" htmlFor="writing-game-input">
         Skriv av ordet här
       </label>

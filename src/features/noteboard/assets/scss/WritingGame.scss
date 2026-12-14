@@ -25,6 +25,16 @@ $cork-outline: #c99a74;
     font-size: calc(10px * var(--scale));
 }
 
+.writing-game__row {
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--scale));
+}
+
+.writing-game__pet {
+    width: calc(50px * var(--scale));
+}
+
 .writing-game__word {
     margin: 0;
     font-size: calc(24px * var(--scale));
