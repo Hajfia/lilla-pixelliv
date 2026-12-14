@@ -6,7 +6,7 @@ import Room from './features/room/Room'
 function App() {
 
   return (
-    <Room /> 
+    <Room />
   )
 }
 

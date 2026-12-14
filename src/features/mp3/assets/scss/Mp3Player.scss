@@ -1,3 +1,6 @@
+@use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
+
 .mp3-player {
     display: flex;
     flex-direction: column;
@@ -72,8 +75,7 @@
     }
 
     &:focus-visible {
-        outline: calc(2px * var(--scale)) solid rgb(255 120 190);
-        outline-offset: calc(1px * var(--scale));
+        @include focus-ring;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -102,7 +104,7 @@
     border: none;
     background: linear-gradient(
         to #{$direction},
-        rgb(255 120 190) var(--fill),
+        $hot-pink var(--fill),
         rgb(214 200 240) var(--fill)
     );
     border-radius: calc(6px * var(--scale));
@@ -130,8 +132,7 @@
     }
 
     &:focus-visible {
-        outline: calc(2px * var(--scale)) solid rgb(255 120 190);
-        outline-offset: calc(2px * var(--scale));
+        @include focus-ring;
     }
 }
 
@@ -166,52 +167,17 @@
 }
 
 .mp3-player__button {
+    @include pixel-button(calc(1px * var(--scale)));
+    @include pink-button-colors;
     min-width: calc(44px * var(--scale));
     padding: calc(5px * var(--scale)) calc(8px * var(--scale));
-    border: none;
-    border-radius: calc(6px * var(--scale));
-    corner-shape: squircle;
-    background-color: rgb(246 190 214);
-    box-shadow:
-        inset calc(2px * var(--scale)) calc(2px * var(--scale)) 0 rgb(252 222 235),
-        inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 rgb(222 150 186);
-    color: rgb(130 50 95);
     font-size: calc(10px * var(--scale));
-    line-height: 1;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-        background-color: rgb(250 205 225);
-    }
-
-    &:active {
-        box-shadow:
-            inset calc(2px * var(--scale)) calc(2px * var(--scale)) 0 rgb(222 150 186),
-            inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 rgb(252 222 235);
-        transform: translateY(calc(1px * var(--scale)));
-    }
 
     &--play {
+        @include hot-pink-button-colors;
         min-width: calc(56px * var(--scale));
         padding: calc(8px * var(--scale)) calc(10px * var(--scale));
-        background-color: rgb(214 51 132);
-        box-shadow:
-            inset calc(2px * var(--scale)) calc(2px * var(--scale)) 0 rgb(236 110 172),
-            inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 rgb(170 30 100);
-        color: rgb(255 248 250);
         font-size: calc(12px * var(--scale));
-
-        &:hover,
-        &:focus-visible {
-            background-color: rgb(222 68 145);
-        }
-
-        &:active {
-            box-shadow:
-                inset calc(2px * var(--scale)) calc(2px * var(--scale)) 0 rgb(170 30 100),
-                inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 rgb(236 110 172);
-        }
     }
 }
 

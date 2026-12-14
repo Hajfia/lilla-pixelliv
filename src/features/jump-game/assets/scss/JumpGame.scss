@@ -1,0 +1,60 @@
+@use "sass:math";
+@use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
+
+$game-pixel: math.div(100cqw, 320);
+
+.jump-game {
+    position: relative;
+    width: min(90vw, calc(90dvh * 16 / 9));
+    container-type: inline-size;
+    font-family: $pixel-font;
+    user-select: none;
+}
+
+.jump-game__canvas {
+    display: block;
+    width: 100%;
+    border-radius: calc(8 * #{$game-pixel});
+    corner-shape: squircle;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.jump-game__score {
+    position: absolute;
+    top: 3cqw;
+    right: 4cqw;
+    margin: 0;
+    font-size: 6cqw;
+    font-weight: 700;
+    color: $hot-pink;
+    text-shadow: 0 0.5cqw 0 #fff;
+}
+
+.jump-game__message {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: grid;
+    place-content: center;
+    gap: 3cqw;
+    text-align: center;
+    font-size: 3.5cqw;
+    color: rgb(28 18 58);
+    pointer-events: none;
+
+    p {
+        margin: 0;
+    }
+}
+
+.jump-game__button {
+    @include pixel-button($game-pixel);
+    @include hot-pink-button-colors;
+    justify-self: center;
+    padding: calc(8 * #{$game-pixel}) calc(12 * #{$game-pixel});
+    font-size: calc(12 * #{$game-pixel});
+    pointer-events: auto;
+}

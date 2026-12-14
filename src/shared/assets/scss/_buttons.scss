@@ -1,0 +1,46 @@
+@use "variables" as *;
+
+@mixin pixel-button($unit) {
+    border: none;
+    border-radius: calc(6 * #{$unit});
+    corner-shape: squircle;
+    background-color: var(--button-base);
+    box-shadow:
+        inset calc(2 * #{$unit}) calc(2 * #{$unit}) 0 var(--button-light),
+        inset calc(-2 * #{$unit}) calc(-2 * #{$unit}) 0 var(--button-dark);
+    color: var(--button-text);
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--button-hover);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &:active {
+        box-shadow:
+            inset calc(2 * #{$unit}) calc(2 * #{$unit}) 0 var(--button-dark),
+            inset calc(-2 * #{$unit}) calc(-2 * #{$unit}) 0 var(--button-light);
+        transform: translateY($unit);
+    }
+}
+
+@mixin pink-button-colors {
+    --button-base: rgb(246 190 214);
+    --button-hover: rgb(250 205 225);
+    --button-light: rgb(252 222 235);
+    --button-dark: rgb(222 150 186);
+    --button-text: rgb(130 50 95);
+}
+
+@mixin hot-pink-button-colors {
+    --button-base: rgb(214 51 132);
+    --button-hover: rgb(222 68 145);
+    --button-light: rgb(236 110 172);
+    --button-dark: rgb(170 30 100);
+    --button-text: rgb(255 248 250);
+}

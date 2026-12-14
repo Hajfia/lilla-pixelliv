@@ -1,0 +1,27 @@
+$frame-border: 32px;
+
+.room-frame {
+    position: relative;
+    transition: --scale 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.room-frame--framed {
+    padding: calc(#{$frame-border} * var(--scale));
+}
+
+.room-frame__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.room-frame--still .sprite__strip {
+    animation: none;
+}

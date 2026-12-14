@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { LANES, LANE_BOUNDS, usePetStore } from "../store/petStore"
+import { useRoomStore } from "../../room/store/roomStore"
 
 const HOP_CHANCE = 0.3
 const MIN_WALK = 20
@@ -9,9 +10,10 @@ const randomBetween = (min: number, max: number) => min + Math.random() * (max -
 export const usePetRoaming = () => {
   const activity = usePetStore((state) => state.activity)
   const walkDirection = usePetStore((state) => state.walkDirection)
+  const partyOn = useRoomStore((state) => state.partyOn)
 
   useEffect(() => {
-    if (activity !== "idle" || walkDirection) return
+    if (activity !== "idle" || walkDirection || partyOn) return
 
     const timer = window.setTimeout(() => {
       const { lane, x, walkTo, hopTo } = usePetStore.getState()
@@ -34,5 +36,5 @@ export const usePetRoaming = () => {
     }, randomBetween(2000, 5000))
 
     return () => window.clearTimeout(timer)
-  }, [activity, walkDirection])
+  }, [activity, walkDirection, partyOn])
 }
