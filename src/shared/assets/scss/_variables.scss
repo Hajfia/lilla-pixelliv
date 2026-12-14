@@ -5,8 +5,19 @@ $hover-glow:
 $pixel-font: "Silkscreen", monospace;
 
 $hot-pink: rgb(255 120 190);
+$hot-pink-dark: rgb(170 30 100);
 
 $focus-color: rgb(130 50 95);
+
+@mixin visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 
 @mixin focus-ring {
     outline: calc(2px * var(--scale, 1)) dashed $focus-color;

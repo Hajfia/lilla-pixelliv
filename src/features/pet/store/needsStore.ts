@@ -22,7 +22,9 @@ const DANCE_REFILL_PER_MINUTE = 60
 
 const MAX_AWAY_MINUTES = 3
 
-type NeedName = "hunger" | "walk" | "sleep"
+export type NeedName = "hunger" | "walk" | "sleep"
+
+const NEED_NAMES: NeedName[] = ["hunger", "walk", "sleep"]
 
 type TickState = {
     sleeping: boolean
@@ -82,3 +84,6 @@ const SAD_BELOW = 20
 
 export const selectIsSad = (state: NeedsState) =>
     state.hunger < SAD_BELOW || state.walk < SAD_BELOW || state.sleep < SAD_BELOW
+
+export const selectLowestNeed = (state: NeedsState) =>
+    NEED_NAMES.reduce((lowest, name) => (state[name] < state[lowest] ? name : lowest))

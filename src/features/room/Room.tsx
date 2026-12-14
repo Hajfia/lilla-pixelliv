@@ -90,6 +90,7 @@ import Basket from "../pet/components/Basket"
 import FoodCorner from "../pet/components/FoodCorner"
 import NeedBar from "../pet/components/NeedBar"
 import Pet from "../pet/components/Pet"
+import PetAnnouncer from "../pet/components/PetAnnouncer"
 import "./assets/scss/Room.scss"
 import { useNeedsStore } from "../pet/store/needsStore"
 import { useNeedsDecay } from "../pet/hooks/useNeedsDecay"
@@ -415,6 +416,7 @@ const Room = () => {
             pressed={doorOpen}
           />
           <Pet />
+          <PetAnnouncer />
           <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
           <DiscoBeams on={partyOn} cx={300} cy={51} />
           <RoomObject

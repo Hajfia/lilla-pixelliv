@@ -41,7 +41,7 @@
     --button-base: rgb(214 51 132);
     --button-hover: rgb(222 68 145);
     --button-light: rgb(236 110 172);
-    --button-dark: rgb(170 30 100);
+    --button-dark: #{$hot-pink-dark};
     --button-text: rgb(255 248 250);
 }
 
