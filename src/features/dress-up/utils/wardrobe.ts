@@ -26,7 +26,6 @@ import shoesBlackMaryJanes from "../assets/images/clothes/shoes-black-mary-janes
 import shoesBuckleBoots from "../assets/images/clothes/shoes-buckle-boots.png"
 import shoesWhiteFlats from "../assets/images/clothes/shoes-white-flats.png"
 import shoesMoonBoots from "../assets/images/clothes/shoes-moon-boots.png"
-import shoesWhiteSneakers from "../assets/images/clothes/shoes-white-sneakers.png"
 
 export const SLOTS = ["top", "bottom", "shoes"] as const
 export type Slot = (typeof SLOTS)[number]
@@ -78,6 +77,5 @@ export const WARDROBE: Record<Slot, Garment[]> = {
     { src: shoesBuckleBoots, label: "svarta kängor med spännen", boots: true },
     { src: shoesWhiteFlats, label: "vita ballerinaskor" },
     { src: shoesMoonBoots, label: "svarta fluffiga vinterkängor", boots: true },
-    { src: shoesWhiteSneakers, label: "vita sneakers" },
   ],
 }

@@ -68,8 +68,8 @@ const DressUpGame = () => {
       <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -305, 1200)} />
       <img src={mirror} alt="" className="dress-up__item" style={place(30, 6, 45)} />
       <img src={clothesRack} alt="" className="dress-up__item" style={place(12, 70, 80)} />
-      <img src={boots} alt="" className="dress-up__item" style={place(24, 165, 30.7)} />
-      <img src={heels} alt="" className="dress-up__item" style={place(56, 149, 24)} />
+      <img src={boots} alt="" className="dress-up__item" style={place(24, 150, 30.7)} />
+      <img src={heels} alt="" className="dress-up__item" style={place(56, 162, 24)} />
       <img src={curtain} alt="" className="dress-up__item" style={place(105, 7, 110)} />
       {SHELF_Y.map((y) => (
         <img key={y} src={bookShelf} alt="" className="dress-up__item" style={place(246, y, 62)} />
