@@ -6,6 +6,7 @@ import bookShelf from "../../room/assets/images/book-shelf.png"
 import arrow from "../../room/assets/images/arrow.png"
 import dollBody from "../assets/images/doll-body.png"
 import dollHair from "../assets/images/doll-hair.png"
+import dice from "../assets/images/dice.png"
 import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
 import { useDressUp } from "../hooks/useDressUp"
@@ -22,6 +23,7 @@ const ARROW_ROWS: { slot: Slot; y: number }[] = [
 const LAYER_ORDER: Slot[] = ["shoes", "bottom", "top"]
 const BOOTS_LAYER_ORDER: Slot[] = ["bottom", "shoes", "top"]
 const SHELF_Y = [66, 114]
+const SPARKLE_STYLE = { "--frames": 8, "--duration": "1120ms" } as CSSProperties
 
 const place = (x: number, y: number, width: number) => ({ "--x": x, "--y": y, "--width": width }) as CSSProperties
 
@@ -29,7 +31,7 @@ const DressUpGame = () => {
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
   const idle = petSprites.idle
   const spriteStyle = { "--frames": idle.frames, "--duration": `${idle.duration}ms` } as CSSProperties
-  const { worn, step, accessories, toggleAccessory } = useDressUp()
+  const { worn, step, accessories, toggleAccessory, randomize, announcement } = useDressUp()
 
   const layerOrder = worn.shoes?.boots ? BOOTS_LAYER_ORDER : LAYER_ORDER
   const wornAccessories = ACCESSORY_NAMES.filter((name) => accessories[name])
@@ -57,9 +59,9 @@ const DressUpGame = () => {
 
   return (
     <div className="dress-up">
-      <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -340, 1280)} />
+      <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -305, 1200)} />
       <img src={mirror} alt="" className="dress-up__item" style={place(30, 6, 45)} />
-      <img src={clothesRack} alt="" className="dress-up__item" style={place(10, 86, 80)} />
+      <img src={clothesRack} alt="" className="dress-up__item" style={place(12, 70, 80)} />
       {SHELF_Y.map((y) => (
         <img key={y} src={bookShelf} alt="" className="dress-up__item" style={place(246, y, 62)} />
       ))}
@@ -86,6 +88,11 @@ const DressUpGame = () => {
           const garment = worn[slot]
           return garment && <img key={slot} src={garment.src} alt="" className="dress-up__layer" />
         })}
+        {worn.top?.sparkle && (
+          <span className="dress-up__layer sprite" style={SPARKLE_STYLE}>
+            <img src={worn.top.sparkle} alt="" className="sprite__strip" />
+          </span>
+        )}
         {wornAccessories.filter((name) => !ACCESSORIES[name].overHair).map(renderWorn)}
         <img src={dollHair} alt="" className="dress-up__layer" />
         {wornAccessories.filter((name) => ACCESSORIES[name].overHair).map(renderWorn)}
@@ -112,6 +119,18 @@ const DressUpGame = () => {
           </button>
         </div>
       ))}
+      <button
+        type="button"
+        className="dress-up__item dress-up__dice"
+        style={place(282, 172, 20)}
+        aria-label="Slumpa en outfit"
+        onClick={randomize}
+      >
+        <img src={dice} alt="" draggable={false} />
+      </button>
+      <p className="dress-up__announcement" aria-live="polite">
+        {announcement}
+      </p>
       <span className="dress-up__item sprite" style={{ ...place(222, 146, 50), ...spriteStyle }} role="img" aria-label={petSprites.label}>
         <img src={idle.src} alt="" className="sprite__strip" />
       </span>

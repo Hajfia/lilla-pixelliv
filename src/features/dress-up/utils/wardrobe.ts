@@ -8,6 +8,7 @@ import topBlueSweater from "../assets/images/clothes/top-blue-sweater.png"
 import topCreamKnit from "../assets/images/clothes/top-cream-knit.png"
 import topPinkJersey from "../assets/images/clothes/top-pink-jersey.png"
 import dressSparkly from "../assets/images/clothes/dress-sparkly.png"
+import dressSparklySparkle from "../assets/images/clothes/dress-sparkly-sparkle.png"
 import bottomPinkPleated from "../assets/images/clothes/bottom-pink-pleated.png"
 import bottomDenimBuckle from "../assets/images/clothes/bottom-denim-buckle.png"
 import bottomPinkPlaid from "../assets/images/clothes/bottom-pink-plaid.png"
@@ -35,6 +36,7 @@ export type Garment = {
   label: string
   dress?: boolean
   boots?: boolean
+  sparkle?: string
 }
 
 export const SLOT_LABELS: Record<Slot, { name: string; nothing: string }> = {
@@ -54,7 +56,7 @@ export const WARDROBE: Record<Slot, Garment[]> = {
     { src: topBlueSweater, label: "ljusblå tröja med hjärta" },
     { src: topCreamKnit, label: "vit stickad polotröja" },
     { src: topPinkJersey, label: "rosa t-shirt med en femma" },
-    { src: dressSparkly, label: "glittrig rosa klänning", dress: true },
+    { src: dressSparkly, label: "glittrig rosa klänning", dress: true, sparkle: dressSparklySparkle },
   ],
   bottom: [
     { src: bottomPinkPleated, label: "rosa veckad kjol" },
