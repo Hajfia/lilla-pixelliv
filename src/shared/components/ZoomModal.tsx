@@ -98,6 +98,11 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
     >
       <div ref={contentRef} className="zoom-modal__content">
         {open && children}
+        {open && (
+          <button type="button" className="zoom-modal__close" aria-label="Stäng" onClick={requestClose}>
+            X
+          </button>
+        )}
       </div>
     </dialog>
   )

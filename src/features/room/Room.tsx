@@ -82,6 +82,7 @@ import { useUiStore } from "../../shared/store/uiStore"
 import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import JumpGame from "../jump-game/components/JumpGame"
+import DressUpGame from "../dress-up/components/DressUpGame"
 import Mp3Player from "../mp3/components/Mp3Player"
 import { useMp3Store } from "../mp3/store/mp3Store"
 import Basket from "../pet/components/Basket"
@@ -229,7 +230,14 @@ const Room = () => {
               className="music-notes"
             />
           )}
-          <RoomObject src={clothesRack} alt="Klädstång med kläder" x={195} y={170} width={60} />
+          <RoomObject
+            src={clothesRack}
+            alt="Klädstång med kläder, spela klä-på-spelet"
+            x={195}
+            y={170}
+            width={60}
+            onClick={(event) => openModal("dressup", event.currentTarget.getBoundingClientRect())}
+          />
           <RoomObject src={mirror} alt="Liten oval spegel med rosa ram" x={210} y={124} width={30} />
           <Clock
             x={383}
@@ -421,6 +429,9 @@ const Room = () => {
           </ZoomModal>
           <ZoomModal open={openItem === "game"} origin={originRect} label="Hoppspelet" onClose={closeModal}>
             <JumpGame />
+          </ZoomModal>
+          <ZoomModal open={openItem === "dressup"} origin={originRect} label="Klä-på-spelet" onClose={closeModal}>
+            <DressUpGame />
           </ZoomModal>
       </div>
     </RoomFrame>

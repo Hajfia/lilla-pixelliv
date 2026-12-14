@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "buttons" as *;
+
 .zoom-modal {
     padding: 0;
     border: 0;
@@ -33,5 +36,20 @@
 }
 
 .zoom-modal__content {
+    position: relative;
     transform-origin: top left;
+}
+
+.zoom-modal__close {
+    @include pixel-button(calc(1px * var(--scale)));
+    @include pink-button-colors;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(22px * var(--scale));
+    height: calc(22px * var(--scale));
+    padding: 0;
+    font-family: $pixel-font;
+    font-size: calc(11px * var(--scale));
+    translate: 40% -40%;
 }

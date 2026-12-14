@@ -11,6 +11,7 @@ import { selectIsSad, useNeedsStore } from "../store/needsStore"
 import { useRoomStore } from "../../room/store/roomStore"
 import { usePetChoiceStore } from "../store/petChoiceStore"
 import { PET_SPRITES } from "../utils/petSprites"
+import { selectPetInGame, useUiStore } from "../../../shared/store/uiStore"
 import type { PetSprites, Sprite } from "../utils/petSprites"
 
 const ZZZ_SPRITE: Sprite = { src: zzz, frames: 4, duration: 2400 }
@@ -50,6 +51,7 @@ const Pet = () => {
   const land = usePetStore((state) => state.land)
   const toggleSleep = usePetStore((state) => state.toggleSleep)
   const toggleRead = usePetStore((state) => state.toggleRead)
+  const inGame = useUiStore(selectPetInGame)
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
 
   usePetRoaming()
@@ -97,7 +99,7 @@ const Pet = () => {
 
   return (
     <span
-      className={`pet pet--${activity}`}
+      className={`pet pet--${activity}${inGame ? " pet--in-game" : ""}`}
       style={style}
       role="img"
       aria-label={petSprites.label}

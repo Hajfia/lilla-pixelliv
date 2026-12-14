@@ -1,0 +1,125 @@
+@use "sass:math";
+@use "../../../../shared/assets/scss/variables" as *;
+
+$scene-pixel: math.div(100cqw, 320);
+
+.dress-up {
+    position: relative;
+    width: min(90vw, calc(90dvh * 16 / 10));
+    aspect-ratio: 320 / 200;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: calc(8 * #{$scene-pixel});
+    corner-shape: squircle;
+    user-select: none;
+}
+
+.dress-up__item {
+    position: absolute;
+    left: calc(var(--x) * #{$scene-pixel});
+    top: calc(var(--y) * #{$scene-pixel});
+    width: calc(var(--width) * #{$scene-pixel});
+    image-rendering: pixelated;
+}
+
+.dress-up__background {
+    max-width: none;
+}
+
+.dress-up__doll {
+    aspect-ratio: 65 / 160;
+}
+
+.dress-up__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.dress-up__arrow {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: scale 120ms ease-out;
+
+    img {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+    }
+
+    &:hover {
+        scale: 1.1;
+    }
+
+    &:active {
+        scale: 0.9;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.dress-up__arrow--previous img {
+    scale: -1 1;
+}
+
+.dress-up__accessory,
+.dress-up__dice,
+.dress-up__trash {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: filter 200ms ease-out;
+
+    img {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            filter: $hover-glow;
+        }
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.dress-up__accessory--taken {
+    img {
+        visibility: hidden;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            filter: none;
+        }
+    }
+}
+
+.dress-up__announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
