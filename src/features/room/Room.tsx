@@ -157,6 +157,38 @@ const Room = () => {
         onDragStart={(event) => event.preventDefault()}
       >
           <img src={background} alt="Ett rosa rum i pixelgrafik" className="room-bg" />
+          <NeedBar label="Hunger" value={hunger} x={20} y={20} color="pink" icon={needHunger}/>
+          <NeedBar label="Promenad" value={walk} x={20} y={34} color="mint" icon={needWalk}/>
+          <NeedBar label="Sömn" value={sleep} x={20} y={48} color="lilac" icon={needSleep} />
+          <RoomObject
+            src={motionOn ? motionOnIcon : motionOffIcon}
+            alt="Trollstav, rörelser i rummet"
+            x={126}
+            y={34}
+            width={12}
+            onClick={toggleMotion}
+            pressed={motionOn}
+            depth={1001}
+          />
+          <RoomObject src={floorLampTube} alt="" x={32} y={floorLampShadeY + 15} width={2} />
+          <RoomObject src={floorLampBase} alt="Golvlampa med teleskopstång" x={22} y={224} width={22} />
+          <RoomObject
+            src={floorLampOn ? floorLampOnImg : floorLampOff}
+            alt="Golvlampans skärm"
+            x={18}
+            y={floorLampShadeY}
+            width={30}
+            onClick={toggleFloorLamp}
+            pressed={floorLampOn}
+          />
+          <RoomObject
+            src={floorLampKnob}
+            alt={`Vred på golvlampan, höjd ${FLOOR_LAMP_HEIGHT_LABELS[floorLampLevel]}`}
+            x={29}
+            y={220}
+            width={10}
+            onClick={adjustFloorLamp}
+          />
           <CrossFadeObject
             src={windows.left.day}
             fadeSrc={windows.left.night}
@@ -177,25 +209,6 @@ const Room = () => {
             width={98}
           />
           <WeatherLayer weather={weather} isDaytime={isDaytime} windowX={440} windowY={108} />
-          <FishFood />
-          <RoomObject
-            src={discoStand}
-            alt="Liten discokula på fönsterbrädan, starta fest"
-            x={470}
-            y={178}
-            width={16}
-            onClick={toggleParty}
-            pressed={partyOn}
-          />
-          <RoomObject src={sunglasses} alt="Hjärtformade solglasögon på fönsterbrädan" x={489} y={197} width={16} />
-          <RoomObject
-            src={painting.small}
-            alt={painting.alt}
-            x={66}
-            y={160}
-            width={43}
-            onClick={openFrom("painting")}
-          />
           <RoomObject src={alvaPainting} alt="Alvas målning av en stor blomma" x={122} y={148} width={61} />
           <RoomObject src={bookShelf} alt="Vit vägghylla" x={64} y={121} width={48} />
           <RoomObject src={books} alt="Fem böcker i pastellfärger" x={82} y={106} width={25} />
@@ -233,6 +246,24 @@ const Room = () => {
             />
           )}
           <RoomObject
+            src={painting.small}
+            alt={painting.alt}
+            x={66}
+            y={160}
+            width={43}
+            onClick={openFrom("painting")}
+          />
+          <RoomObject src={flowerRug} alt="Lila matta formad som en blomma" x={55} y={270} width={122} />
+          <RoomObject
+            src={sofa}
+            alt={reading ? "Ljusblå soffa, sluta läsa" : "Ljusblå soffa, sätt dig och läs en bok"}
+            x={52}
+            y={220}
+            width={125}
+            onClick={toggleRead}
+            pressed={reading}
+          />
+          <RoomObject
             src={clothesRack}
             alt="Klädstång med kläder, spela klä-på-spelet"
             x={195}
@@ -249,7 +280,20 @@ const Room = () => {
             width={30}
             onClick={openFrom("dressup")}
             className="dressup-trigger"
+            tabIndex={-1}
           />
+          <RoomObject src={sideTable} alt="Runt vitt sidobord med tre fack" x={184} y={234} width={24} />
+          <RoomObject
+            src={sideLampOn ? tableLampOn : tableLampOff}
+            alt="Rosa bordslampa"
+            x={186}
+            y={218}
+            width={18}
+            onClick={toggleSideLamp}
+            pressed={sideLampOn}
+          />
+          <Basket />
+          <FishFood />
           <Clock
             x={383}
             y={112}
@@ -271,6 +315,7 @@ const Room = () => {
             width={30}
             onClick={toggleLights}
             pressed={lightsOn}
+            tabIndex={-1}
           />
           <RoomObject
             src={lightsOn ? lampOn : lampOff}
@@ -280,37 +325,9 @@ const Room = () => {
             width={30}
             onClick={toggleLights}
             pressed={lightsOn}
+            tabIndex={-1}
           />
-          <RoomObject src={flowerRug} alt="Lila matta formad som en blomma" x={55} y={270} width={122} />
           <RoomObject src={deskRug} alt="Mintgrön rektangulär matta med fransar" x={284} y={291} width={228} />
-          <RoomObject
-            src={sofa}
-            alt={reading ? "Ljusblå soffa, sluta läsa" : "Ljusblå soffa, sätt dig och läs en bok"}
-            x={52}
-            y={220}
-            width={125}
-            onClick={toggleRead}
-            pressed={reading}
-          />
-          <RoomObject src={floorLampTube} alt="" x={32} y={floorLampShadeY + 15} width={2} />
-          <RoomObject src={floorLampBase} alt="Golvlampa med teleskopstång" x={22} y={224} width={22} />
-          <RoomObject
-            src={floorLampKnob}
-            alt={`Vred på golvlampan, höjd ${FLOOR_LAMP_HEIGHT_LABELS[floorLampLevel]}`}
-            x={29}
-            y={220}
-            width={10}
-            onClick={adjustFloorLamp}
-          />
-          <RoomObject
-            src={floorLampOn ? floorLampOnImg : floorLampOff}
-            alt="Golvlampans skärm"
-            x={18}
-            y={floorLampShadeY}
-            width={30}
-            onClick={toggleFloorLamp}
-            pressed={floorLampOn}
-          />
           <RoomObject src={coffeeTable} alt="Rosa soffbord med rundade inrullade kortsidor" x={77} y={268} width={78} />
           {!bookTaken && (
             <RoomObject
@@ -320,18 +337,9 @@ const Room = () => {
               y={266}
               width={16}
               onClick={toggleRead}
+              tabIndex={-1}
             />
           )}
-          <RoomObject src={sideTable} alt="Runt vitt sidobord med tre fack" x={184} y={234} width={24} />
-          <RoomObject
-            src={sideLampOn ? tableLampOn : tableLampOff}
-            alt="Rosa bordslampa"
-            x={186}
-            y={218}
-            width={18}
-            onClick={toggleSideLamp}
-            pressed={sideLampOn}
-          />
           <RoomObject src={boots} alt="Svarta stövlar med pälskant" x={211} y={235} width={23} />
           <RoomObject src={heels} alt="Rosa klackskor" x={235} y={246} width={18} />
           <RoomObject src={fishCabinet} alt="Rosa plastskåp med två dörrar" x={276} y={228} width={48} />
@@ -347,6 +355,14 @@ const Room = () => {
           />
           <RoomObject src={desk} alt="Vitt skrivbord med lådor" x={353} y={228} width={96} />
           <RoomObject
+            src={computerOn ? computerOnImg : computerOff}
+            alt="Rosa dator, spela hoppspelet"
+            x={361}
+            y={199}
+            width={41}
+            onClick={openGame}
+          />
+          <RoomObject
             src={computerTower}
             alt="Datorlåda"
             x={404}
@@ -354,14 +370,6 @@ const Room = () => {
             width={15}
             onClick={toggleComputer}
             pressed={computerOn}
-          />
-          <RoomObject
-            src={computerOn ? computerOnImg : computerOff}
-            alt="Rosa dator, spela hoppspelet"
-            x={361}
-            y={199}
-            width={41}
-            onClick={openGame}
           />
           <RoomObject src={noteboard} alt="Anslagstavla i kork med lappar och ett foto" x={371} y={154} width={59} />
           <CrossFadeObject
@@ -374,8 +382,28 @@ const Room = () => {
             width={65}
           />
           <RoomObject src={vaseLilies} alt="Glasvas med rosa liljor" x={405} y={186} width={32} />
+          <RoomObject
+            src={discoStand}
+            alt="Liten discokula på fönsterbrädan, starta fest"
+            x={470}
+            y={178}
+            width={16}
+            onClick={toggleParty}
+            pressed={partyOn}
+          />
+          <RoomObject src={sunglasses} alt="Hjärtformade solglasögon på fönsterbrädan" x={489} y={197} width={16} />
           <RoomObject src={plant} alt="Grön växt i rosa kruka" x={486} y={208} width={48} />
           <RoomObject src={butterflyChair} alt="Rosa fjärilsstol" x={358} y={225} width={36} depth={283} />
+          <FoodCorner />
+          <RoomObject
+            src={lightsOn ? switchOn : switchOff}
+            alt="Lampknapp för taklamporna"
+            x={587}
+            y={192}
+            width={9}
+            onClick={toggleLights}
+            pressed={lightsOn}
+          />
           <RoomObject src={doorFrame} alt="" x={607} y={147} width={33} />
           <RoomObject
             src={doorOpen ? doorOpenImg : doorClosed}
@@ -386,17 +414,6 @@ const Room = () => {
             onClick={toggleWalk}
             pressed={doorOpen}
           />
-          <RoomObject
-            src={lightsOn ? switchOn : switchOff}
-            alt="Lampknapp för taklamporna"
-            x={587}
-            y={192}
-            width={9}
-            onClick={toggleLights}
-            pressed={lightsOn}
-          />
-          <FoodCorner />
-          <Basket />
           <Pet />
           <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
           <DiscoBeams on={partyOn} cx={300} cy={51} />
@@ -411,18 +428,6 @@ const Room = () => {
             className={partyOn ? "disco-ball disco-ball--down" : "disco-ball"}
           />
           <DiscoLights on={partyOn} />
-          <NeedBar label="Hunger" value={hunger} x={20} y={20} color="pink" icon={needHunger}/>
-          <NeedBar label="Promenad" value={walk} x={20} y={34} color="mint" icon={needWalk}/>
-          <NeedBar label="Sömn" value={sleep} x={20} y={48} color="lilac" icon={needSleep} />
-          <RoomObject
-            src={motionOn ? motionOnIcon : motionOffIcon}
-            alt="Trollstav, rörelser i rummet"
-            x={126}
-            y={34}
-            width={12}
-            onClick={toggleMotion}
-            pressed={motionOn}
-          />
           <LampGlow cx={195} cy={228} on={sideLampOn} />
           <LampGlow cx={33} cy={floorLampShadeY + 14} on={floorLampOn} />
           <SoftGlow cx={75} cy={104} on={lavaOn && !lightsOn} width={56} height={56} color="lilac" />

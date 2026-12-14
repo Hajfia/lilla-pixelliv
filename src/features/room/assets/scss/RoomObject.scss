@@ -29,8 +29,12 @@
         --hit-padding: 6;
     }
 
+    &[aria-disabled="true"] {
+        cursor: default;
+    }
+
     @media (hover: hover) {
-        &:hover {
+        &:hover:not([aria-disabled="true"]) {
             z-index: var(--z, 1);
             filter: $hover-glow;
         }

@@ -50,11 +50,6 @@ const FoodCorner = () => {
     const { phase, start } = usePour()
     const bag = BAG_POSES[phase]
 
-    const handleBagClick = () => {
-        if (bowl === "full") return
-        start()
-    }
-
 return (
     <>
     <RoomObject
@@ -64,7 +59,8 @@ return (
         y={bag.y}
         width={bag.width}
         depth={FOOD_DEPTH +1}
-        onClick={handleBagClick}
+        onClick={start}
+        disabled={bowl === "full"}
         className={`seed-bag seed-bag--${phase}`} 
     />
 {phase === "pour" && (
@@ -88,7 +84,8 @@ return (
         y={BOWL.y}
         width={BOWL.width}
         depth={FOOD_DEPTH}
-        onClick={bowl === "empty" ? undefined : goEat}
+        onClick={goEat}
+        disabled={bowl === "empty"}
     />
     </>
 )

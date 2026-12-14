@@ -26,6 +26,7 @@ export type Sprite = {
 
 export type PetSprites = {
   label: string
+  definite: string
   idle: Sprite
   sad: Sprite
   walk: Sprite
@@ -40,6 +41,7 @@ export type PetSprites = {
 export const PET_SPRITES: Record<PetType, PetSprites> = {
   chick: {
     label: "Kyckling",
+    definite: "kycklingen",
     idle: { src: chickIdle, frames: 4, duration: 2400 },
     sad: { src: chickSad, frames: 4, duration: 2000 },
     walk: { src: chickWalk, frames: 4, duration: 800 },
@@ -52,6 +54,7 @@ export const PET_SPRITES: Record<PetType, PetSprites> = {
   },
   cat: {
     label: "Katt",
+    definite: "katten",
     idle: { src: catIdle, frames: 4, duration: 1800 },
     sad: { src: catSad, frames: 4, duration: 2100 },
     walk: { src: catWalk, frames: 4, duration: 800 },
