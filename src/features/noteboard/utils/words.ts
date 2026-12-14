@@ -11,4 +11,6 @@ export const WORDS = [
   "klocka",
   "spegel",
   "kyckling",
-]
+] as const
+
+export type Word = (typeof WORDS)[number]
