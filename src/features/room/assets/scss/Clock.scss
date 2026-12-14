@@ -1,19 +1,8 @@
-@use "../../../../shared/assets/scss/variables" as *;
-
-.clock {
-    img {
-        display: block;
-        width: 100%;
-        image-rendering: pixelated;
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-        border-radius: 50%;
-    }
+.clock:focus-visible {
+    border-radius: 50%;
 }
 
-.clock__hands {
+.clock-hands {
     position: absolute;
     inset: 0;
     width: 100%;

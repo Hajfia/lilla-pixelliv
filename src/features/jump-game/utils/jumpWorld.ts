@@ -1,3 +1,5 @@
+import { coinFlip } from "../../../shared/utils/random"
+
 export const GAME_WIDTH = 320
 export const GAME_HEIGHT = 180
 export const GROUND_Y = 150
@@ -43,7 +45,7 @@ const speedFor = (score: number) =>
 
 const randomGap = (speed: number) => speed * (1 + Math.random() * 0.8)
 
-const randomSize = (): RainbowSize => (Math.random() < 0.5 ? "small" : "big")
+const randomSize = (): RainbowSize => (coinFlip() ? "small" : "big")
 
 const isPassed = (rainbow: Rainbow) => rainbow.x + RAINBOW_SIZES[rainbow.size].width < PET_X
 

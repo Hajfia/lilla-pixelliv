@@ -2,8 +2,9 @@ import { useState } from "react"
 import { SLOTS, SLOT_LABELS, WARDROBE, type Garment, type Slot } from "../utils/wardrobe"
 import { ACCESSORIES, ACCESSORY_NAMES, type AccessoryName } from "../utils/accessories"
 import { LIPSTICKS } from "../utils/lipsticks"
+import { coinFlip, randomIndex } from "../../../shared/utils/random"
 
-export type Outfit = Record<Slot, number | null>
+type Outfit = Record<Slot, number | null>
 
 const BASE_OUTFIT: Outfit = { top: null, bottom: null, shoes: null }
 
@@ -17,10 +18,6 @@ const stepIndex = (index: number | null, step: number, length: number) => {
 
 const garmentAt = (slot: Slot, index: number | null): Garment | null =>
   index === null ? null : WARDROBE[slot][index]
-
-const randomIndex = (length: number) => Math.floor(Math.random() * length)
-
-const coinFlip = () => Math.random() < 0.5
 
 const wearsDress = (outfit: Outfit) => garmentAt("top", outfit.top)?.dress === true
 
@@ -61,7 +58,7 @@ export const useDressUp = () => {
     const top = randomIndex(WARDROBE.top.length)
     const bottom = WARDROBE.top[top].dress ? null : randomIndex(WARDROBE.bottom.length)
     const nextOutfit: Outfit = { top, bottom, shoes: randomIndex(WARDROBE.shoes.length) }
-    const nextAccessories = { necklace: coinFlip(), bag: coinFlip(), hat: coinFlip(), hibiscus: coinFlip() }
+    const nextAccessories = Object.fromEntries(ACCESSORY_NAMES.map((name) => [name, coinFlip()])) as Record<AccessoryName, boolean>
     setOutfit(nextOutfit)
     setAccessories(nextAccessories)
     const labels = [
@@ -71,11 +68,7 @@ export const useDressUp = () => {
     setAnnouncement(`Ny outfit: ${labels.join(", ")}`)
   }
 
-  const worn: Record<Slot, Garment | null> = {
-    top: garmentAt("top", outfit.top),
-    bottom: garmentAt("bottom", outfit.bottom),
-    shoes: garmentAt("shoes", outfit.shoes),
-  }
+  const worn = Object.fromEntries(SLOTS.map((slot) => [slot, garmentAt(slot, outfit[slot])])) as Record<Slot, Garment | null>
 
   const lipstick = LIPSTICKS[lipstickIndex]
 

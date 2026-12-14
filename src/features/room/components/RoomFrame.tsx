@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
+import SpriteStrip from "../../../shared/components/SpriteStrip"
 import { useFrame } from "../hooks/useFrame"
 import { FRAME_IMAGES } from "../utils/frameImages"
 import "../assets/scss/RoomFrame.scss"
@@ -13,12 +14,8 @@ type RoomFrameProps = {
 const RoomFrame = ({ children, scale, framed, still }: RoomFrameProps) => {
   const frame = FRAME_IMAGES[useFrame()]
   const classes = ["room-frame", framed && "room-frame--framed", still && "room-frame--still"].filter(Boolean).join(" ")
-  const spriteStyle = { "--frames": frame.frames, "--duration": `${frame.duration}ms` } as CSSProperties
-
   const image = frame.frames ? (
-    <span className="room-frame__image sprite" style={spriteStyle} aria-hidden="true">
-      <img src={frame.src} alt="" className="sprite__strip" />
-    </span>
+    <SpriteStrip src={frame.src} frames={frame.frames} duration={frame.duration} className="room-frame__image" aria-hidden="true" />
   ) : (
     <img src={frame.src} alt="" className="room-frame__image" />
   )

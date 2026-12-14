@@ -1,0 +1,97 @@
+{
+  "rules": {
+    "display-config": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren(['screen', 'updatedAt'])",
+      "screen": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"
+      },
+      "text": {
+        ".validate": "newData.isString() && newData.val().length <= 30"
+      },
+      "bgColor": {
+        ".validate": "newData.isString()"
+      },
+      "textColor": {
+        ".validate": "newData.isString()"
+      },
+      "animation": {
+        ".validate": "newData.isString() && newData.val().matches(/^(none|scroll|wave|bounce)$/)"
+      },
+      "size": {
+        ".validate": "newData.isString() && newData.val().matches(/^(s|m|l)$/)"
+      },
+      "font": {
+        ".validate": "newData.isString() && newData.val().matches(/^(pixel|gothic|typewriter)$/)"
+      },
+      "shape": {
+        ".validate": "newData.isString() && newData.val().matches(/^(landscape|portrait)$/)"
+      },
+      "flipped": {
+        ".validate": "newData.isBoolean()"
+      },
+      "showLogo": {
+        ".validate": "newData.isBoolean()"
+      },
+      "showGothic": {
+        ".validate": "newData.isBoolean()"
+      },
+      "showDVD": {
+        ".validate": "newData.isBoolean()"
+      },
+      "updatedAt": {
+        ".validate": "newData.isNumber()"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "board-status": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren(['lastSeen'])",
+      "lastSeen": {
+        ".validate": "newData.val() == now"
+      },
+      "screen": {
+        ".validate": "newData.isNumber()"
+      },
+      "ip": {
+        ".validate": "newData.isString()"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "pet": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren(['outside', 'updatedAt'])",
+      "outside": {
+        ".validate": "newData.isBoolean()"
+      },
+      "petType": {
+        ".validate": "newData.val() === 'chick' || newData.val() === 'cat'"
+      },
+      "updatedAt": {
+        ".validate": "newData.val() == now"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "petBoard": {
+      ".read": true,
+      ".write": true,
+      ".validate": "newData.hasChildren(['onScreen', 'updatedAt'])",
+      "onScreen": { ".validate": "newData.isBoolean()" },
+      "updatedAt": { ".validate": "newData.val() == now" },
+      "$other": { ".validate": false }
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

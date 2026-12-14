@@ -1,0 +1,5 @@
+@use "../../../../shared/assets/scss/variables" as *;
+
+.pet-announcer {
+    @include visually-hidden;
+}

@@ -1,7 +1,8 @@
 import { useEffect } from "react"
+import { FIREBASE_DB_URL } from "../../../shared/utils/firebase"
 import { usePetStore } from "../store/petStore"
 
-const PET_BOARD_URL = `${import.meta.env.VITE_FIREBASE_DB_URL}/petBoard.json`
+const PET_BOARD_URL = `${FIREBASE_DB_URL}/petBoard.json`
 const CHECK_MS = 1000
 const MAX_WAIT_MS = 20000
 
@@ -25,14 +26,21 @@ export const usePetComingHome = () => {
     useEffect(() => {
         if (!comingHome) return
         const startedAt = Date.now()
+        let timer = 0
+        let stopped = false
 
         const check = async () => {
             const onBoard = await isOnBoard()
+            if (stopped) return
             const waitedTooLong = Date.now() - startedAt >= MAX_WAIT_MS
             if (!onBoard || waitedTooLong) usePetStore.getState().arriveHome()
+            else timer = window.setTimeout(check, CHECK_MS)
         }
 
-        const id = setInterval(check, CHECK_MS)
-        return () => clearInterval(id)
+        timer = window.setTimeout(check, CHECK_MS)
+        return () => {
+            stopped = true
+            window.clearTimeout(timer)
+        }
     }, [comingHome])
 }

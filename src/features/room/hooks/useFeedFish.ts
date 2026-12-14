@@ -1,11 +1,7 @@
-import { useEffect, useState } from "react"
+import { useSteps, type Step } from "../../../shared/hooks/useSteps"
 import { useRoomStore } from "../store/roomStore"
 
-export type FeedPhase = "rest" | "lift" | "tilt" | "pour" | "lower"
-
-type FeedStep = {
-  phase: FeedPhase
-  ms: number
+type FeedStep = Step & {
   feed?: boolean
 }
 
@@ -17,25 +13,17 @@ const FEED_STEPS: FeedStep[] = [
   { phase: "lower", ms: 560 },
 ]
 
-export const useFeedFish = () => {
-  const [step, setStep] = useState<number | null>(null)
-  const fishFed = useRoomStore((state) => state.fishFed)
-  const feedFish = useRoomStore((state) => state.feedFish)
+const feedOnPour = ({ feed }: FeedStep) => {
+  if (feed) useRoomStore.getState().feedFish()
+}
 
-  useEffect(() => {
-    if (step === null) return
-    const { feed, ms } = FEED_STEPS[step]
-    if (feed) feedFish()
-    const timer = window.setTimeout(() => {
-      setStep(step + 1 < FEED_STEPS.length ? step + 1 : null)
-    }, ms)
-    return () => window.clearTimeout(timer)
-  }, [step, feedFish])
+export const useFeedFish = () => {
+  const fishFed = useRoomStore((state) => state.fishFed)
+  const { phase, start } = useSteps(FEED_STEPS, feedOnPour)
 
   const startFeeding = () => {
-    if (step === null && !fishFed) setStep(0)
+    if (!fishFed) start()
   }
 
-  const phase: FeedPhase = step === null ? "rest" : FEED_STEPS[step].phase
   return { phase, startFeeding }
 }

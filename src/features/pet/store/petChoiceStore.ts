@@ -1,7 +1,7 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
-export const PET_TYPES = ["chick", "cat"] as const
+const PET_TYPES = ["chick", "cat"] as const
 export type PetType = (typeof PET_TYPES)[number]
 
 type PetChoiceState = {

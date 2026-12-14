@@ -11,6 +11,7 @@ type Mp3State = {
   currentIndex: number
   isPlaying: boolean
   progress: number
+  duration: number
   loadTracks: () => Promise<void>
   toggle: () => void
   next: () => void
@@ -40,6 +41,9 @@ export const useMp3Store = create<Mp3State>()((set, get) => {
   audio.addEventListener("timeupdate", () => {
     set({ progress: audio.currentTime / audio.duration || 0 })
   })
+  audio.addEventListener("durationchange", () => {
+    set({ duration: audio.duration || 0 })
+  })
 
   return {
     tracks: [],
@@ -47,6 +51,7 @@ export const useMp3Store = create<Mp3State>()((set, get) => {
     currentIndex: 0,
     isPlaying: false,
     progress: 0,
+    duration: 0,
     loadTracks: async () => {
       const { status } = get()
       if (status === "loading" || status === "ready") return

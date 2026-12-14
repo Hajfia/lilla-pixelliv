@@ -1,12 +1,11 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
+import { prefersReducedMotion } from "../utils/motion"
 
 type SettingsState = {
   motionOn: boolean
   toggleMotion: () => void
 }
-
-const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export const useSettingsStore = create<SettingsState>()(
   persist(

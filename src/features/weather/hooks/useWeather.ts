@@ -1,7 +1,6 @@
 import { useEffect } from "react"
+import { WEATHER_MAX_AGE_MS } from "../api/openMeteo"
 import { useWeatherStore } from "../store/weatherStore"
-
-const HALF_HOUR = 30 * 60_000
 
 export const useWeather = () => {
   const weather = useWeatherStore((state) => state.weather)
@@ -9,7 +8,7 @@ export const useWeather = () => {
 
   useEffect(() => {
     updateWeather()
-    const intervalId = window.setInterval(updateWeather, HALF_HOUR)
+    const intervalId = window.setInterval(updateWeather, WEATHER_MAX_AGE_MS)
     return () => window.clearInterval(intervalId)
   }, [updateWeather])
 

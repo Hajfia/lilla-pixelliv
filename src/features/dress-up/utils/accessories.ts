@@ -9,7 +9,7 @@ export type AccessoryName = (typeof ACCESSORY_NAMES)[number]
 
 type Placement = { src: string; x: number; y: number; width: number }
 
-export type Accessory = {
+type Accessory = {
   label: string
   shelf: Placement
   worn: Placement

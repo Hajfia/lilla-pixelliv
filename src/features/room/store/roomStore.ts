@@ -20,7 +20,7 @@ type RoomState = {
   toggleParty: () => void
 }
 
-export const FLOOR_LAMP_LEVELS = 3
+const FLOOR_LAMP_LEVELS = 3
 
 const FEEDING_TIME = 6000
 

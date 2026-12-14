@@ -22,6 +22,10 @@
         opacity: 0;
     }
 
+    &--still::backdrop {
+        transition: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         &::backdrop {
             transition: none;

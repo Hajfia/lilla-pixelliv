@@ -1,5 +1,6 @@
 @use "sass:math";
 @use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
 
 $scene-pixel: math.div(100cqw, 320);
 
@@ -39,33 +40,7 @@ $scene-pixel: math.div(100cqw, 320);
 }
 
 .dress-up__arrow {
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    transition: scale 120ms ease-out;
-
-    img {
-        display: block;
-        width: 100%;
-        image-rendering: pixelated;
-    }
-
-    &:hover {
-        scale: 1.1;
-    }
-
-    &:active {
-        scale: 0.9;
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
+    @include arrow-button;
 }
 
 .dress-up__arrow--previous img {
@@ -75,26 +50,13 @@ $scene-pixel: math.div(100cqw, 320);
 .dress-up__accessory,
 .dress-up__dice,
 .dress-up__trash {
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
     transition: filter 200ms ease-out;
-
-    img {
-        display: block;
-        width: 100%;
-        image-rendering: pixelated;
-    }
+    @include image-button;
 
     @media (hover: hover) {
         &:hover {
             filter: $hover-glow;
         }
-    }
-
-    &:focus-visible {
-        @include focus-ring;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -115,11 +77,5 @@ $scene-pixel: math.div(100cqw, 320);
 }
 
 .dress-up__announcement {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    @include visually-hidden;
 }
