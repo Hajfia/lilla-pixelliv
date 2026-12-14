@@ -86,6 +86,7 @@ import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import JumpGame from "../jump-game/components/JumpGame"
 import DressUpGame from "../dress-up/components/DressUpGame"
+import WritingGame from "../noteboard/components/WritingGame"
 import HelpPanel from "../help/components/HelpPanel"
 import Mp3Player from "../mp3/components/Mp3Player"
 import { useMp3Store } from "../mp3/store/mp3Store"
@@ -387,7 +388,14 @@ const Room = () => {
             onClick={toggleComputer}
             pressed={computerOn}
           />
-          <RoomObject src={noteboard} alt="Anslagstavla i kork med lappar och ett foto" x={371} y={154} width={59} />
+          <RoomObject
+            src={noteboard}
+            alt="Anslagstavla i kork, öva på att skriva ord"
+            x={371}
+            y={154}
+            width={59}
+            onClick={openFrom("board")}
+          />
           <CrossFadeObject
             src={boardLightsDay}
             fadeSrc={boardLightsNight}
@@ -466,6 +474,9 @@ const Room = () => {
           </ZoomModal>
           <ZoomModal open={openItem === "dressup"} origin={originRect} label="Klä-på-spelet" onClose={closeModal}>
             <DressUpGame />
+          </ZoomModal>
+          <ZoomModal open={openItem === "board"} origin={originRect} label="Skrivtavlan" onClose={closeModal}>
+            <WritingGame />
           </ZoomModal>
           <ZoomModal open={openItem === "help"} origin={originRect} label="Så spelar du" onClose={closeModal}>
             <HelpPanel />
