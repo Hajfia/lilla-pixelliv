@@ -26,15 +26,16 @@ $scene-pixel: math.div(100cqw, 320);
     max-width: none;
 }
 
+.dress-up__doll {
+    aspect-ratio: 65 / 160;
+}
+
 .dress-up__layer {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     image-rendering: pixelated;
-
-    & + & {
-        position: absolute;
-        inset: 0;
-    }
+    pointer-events: none;
 }
 
 .dress-up__arrow {
@@ -69,4 +70,44 @@ $scene-pixel: math.div(100cqw, 320);
 
 .dress-up__arrow--previous img {
     scale: -1 1;
+}
+
+.dress-up__accessory {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: filter 200ms ease-out;
+
+    img {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            filter: $hover-glow;
+        }
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.dress-up__accessory--taken {
+    img {
+        visibility: hidden;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            filter: none;
+        }
+    }
 }

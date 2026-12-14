@@ -1,9 +1,12 @@
 import { useState } from "react"
 import { WARDROBE, type Garment, type Slot } from "../utils/wardrobe"
+import type { AccessoryName } from "../utils/accessories"
 
 export type Outfit = Record<Slot, number | null>
 
-const NAKED: Outfit = { top: null, bottom: null, shoes: null }
+const BASE_OUTFIT: Outfit = { top: null, bottom: null, shoes: null }
+
+const NO_ACCESSORIES: Record<AccessoryName, boolean> = { necklace: false, bag: false, hat: false, hibiscus: false }
 
 const stepIndex = (index: number | null, step: number, length: number) => {
   const positions = length + 1
@@ -17,7 +20,8 @@ const garmentAt = (slot: Slot, index: number | null): Garment | null =>
 const wearsDress = (outfit: Outfit) => garmentAt("top", outfit.top)?.dress === true
 
 export const useDressUp = () => {
-  const [outfit, setOutfit] = useState<Outfit>(NAKED)
+  const [outfit, setOutfit] = useState<Outfit>(BASE_OUTFIT)
+  const [accessories, setAccessories] = useState(NO_ACCESSORIES)
 
   const step = (slot: Slot, direction: 1 | -1) =>
     setOutfit((current) => {
@@ -27,11 +31,14 @@ export const useDressUp = () => {
       return next
     })
 
+  const toggleAccessory = (name: AccessoryName) =>
+    setAccessories((current) => ({ ...current, [name]: !current[name] }))
+
   const worn: Record<Slot, Garment | null> = {
     top: garmentAt("top", outfit.top),
     bottom: garmentAt("bottom", outfit.bottom),
     shoes: garmentAt("shoes", outfit.shoes),
   }
 
-  return { worn, step }
+  return { worn, step, accessories, toggleAccessory }
 }

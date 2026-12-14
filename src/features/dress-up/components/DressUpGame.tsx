@@ -2,6 +2,7 @@ import type { CSSProperties } from "react"
 import background from "../../room/assets/images/background-640.png"
 import mirror from "../../room/assets/images/mirror.png"
 import clothesRack from "../../room/assets/images/clothes-rack.png"
+import bookShelf from "../../room/assets/images/book-shelf.png"
 import arrow from "../../room/assets/images/arrow.png"
 import dollBody from "../assets/images/doll-body.png"
 import dollHair from "../assets/images/doll-hair.png"
@@ -9,6 +10,7 @@ import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
 import { useDressUp } from "../hooks/useDressUp"
 import { SLOTS, SLOT_LABELS, type Slot } from "../utils/wardrobe"
+import { ACCESSORIES, ACCESSORY_NAMES, type AccessoryName } from "../utils/accessories"
 import "../assets/scss/DressUpGame.scss"
 
 const ARROW_ROWS: { slot: Slot; y: number }[] = [
@@ -19,6 +21,7 @@ const ARROW_ROWS: { slot: Slot; y: number }[] = [
 
 const LAYER_ORDER: Slot[] = ["shoes", "bottom", "top"]
 const BOOTS_LAYER_ORDER: Slot[] = ["bottom", "shoes", "top"]
+const SHELF_Y = [66, 114]
 
 const place = (x: number, y: number, width: number) => ({ "--x": x, "--y": y, "--width": width }) as CSSProperties
 
@@ -26,26 +29,66 @@ const DressUpGame = () => {
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
   const idle = petSprites.idle
   const spriteStyle = { "--frames": idle.frames, "--duration": `${idle.duration}ms` } as CSSProperties
-  const { worn, step } = useDressUp()
+  const { worn, step, accessories, toggleAccessory } = useDressUp()
 
   const layerOrder = worn.shoes?.boots ? BOOTS_LAYER_ORDER : LAYER_ORDER
+  const wornAccessories = ACCESSORY_NAMES.filter((name) => accessories[name])
 
-  const dollLabel = SLOTS
-    .map((slot) => worn[slot]?.label ?? SLOT_LABELS[slot].nothing)
-    .join(", ")
+  const dollLabel = [
+    ...SLOTS.map((slot) => worn[slot]?.label ?? SLOT_LABELS[slot].nothing),
+    ...wornAccessories.map((name) => ACCESSORIES[name].label),
+  ].join(", ")
+
+  const renderWorn = (name: AccessoryName) => {
+    const { label, worn: placement } = ACCESSORIES[name]
+    return (
+      <button
+        key={name}
+        type="button"
+        className="dress-up__item dress-up__accessory"
+        style={place(placement.x, placement.y, placement.width)}
+        aria-label={`Ta av ${label}`}
+        onClick={() => toggleAccessory(name)}
+      >
+        <img src={placement.src} alt="" draggable={false} />
+      </button>
+    )
+  }
 
   return (
     <div className="dress-up">
       <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -340, 1280)} />
-      <img src={mirror} alt="" className="dress-up__item" style={place(24, 20, 45)} />
-      <img src={clothesRack} alt="" className="dress-up__item" style={place(8, 112, 90)} />
-      <div className="dress-up__item" style={place(128, 34, 65)} role="img" aria-label={`Docka: ${dollLabel}`}>
+      <img src={mirror} alt="" className="dress-up__item" style={place(30, 6, 45)} />
+      <img src={clothesRack} alt="" className="dress-up__item" style={place(10, 86, 80)} />
+      {SHELF_Y.map((y) => (
+        <img key={y} src={bookShelf} alt="" className="dress-up__item" style={place(246, y, 62)} />
+      ))}
+      {ACCESSORY_NAMES.map((name) => {
+        const { label, shelf } = ACCESSORIES[name]
+        const isWorn = accessories[name]
+        return (
+          <button
+            key={name}
+            type="button"
+            className={isWorn ? "dress-up__item dress-up__accessory dress-up__accessory--taken" : "dress-up__item dress-up__accessory"}
+            style={place(shelf.x, shelf.y, shelf.width)}
+            aria-label={label}
+            aria-pressed={isWorn}
+            onClick={() => toggleAccessory(name)}
+          >
+            <img src={shelf.src} alt="" draggable={false} />
+          </button>
+        )
+      })}
+      <div className="dress-up__item dress-up__doll" style={place(128, 34, 65)} role="group" aria-label={`Docka: ${dollLabel}`}>
         <img src={dollBody} alt="" className="dress-up__layer" />
         {layerOrder.map((slot) => {
           const garment = worn[slot]
           return garment && <img key={slot} src={garment.src} alt="" className="dress-up__layer" />
         })}
+        {wornAccessories.filter((name) => !ACCESSORIES[name].overHair).map(renderWorn)}
         <img src={dollHair} alt="" className="dress-up__layer" />
+        {wornAccessories.filter((name) => ACCESSORIES[name].overHair).map(renderWorn)}
       </div>
       {ARROW_ROWS.map(({ slot, y }) => (
         <div key={slot}>
