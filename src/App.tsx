@@ -6,7 +6,14 @@ import Room from './features/room/Room'
 function App() {
 
   return (
-    <Room />
+    <main>
+      <h1 className="visually-hidden">Mitt lilla pixelliv</h1>
+      <p className="visually-hidden">
+        Ta hand om ditt husdjur i rummet. Använd Tab för att välja saker och Enter för att använda dem.
+        Piltangenterna flyttar husdjuret: vänster och höger går, upp och ner hoppar.
+      </p>
+      <Room />
+    </main>
   )
 }
 

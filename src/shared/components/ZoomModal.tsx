@@ -40,6 +40,7 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
     }
 
     if (!dialog.open) dialog.showModal()
+    content.querySelector<HTMLElement>("[data-autofocus]")?.focus()
 
     const target = content.getBoundingClientRect()
     if (!origin || target.width === 0 || still) return

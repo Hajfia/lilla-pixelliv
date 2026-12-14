@@ -46,6 +46,7 @@ import discoStand from "./assets/images/disco-stand.png"
 import discoBall from "./assets/images/disco-ball.png"
 import motionOnIcon from "./assets/images/motion-on.png"
 import motionOffIcon from "./assets/images/motion-off.png"
+import helpIcon from "./assets/images/help.png"
 import noteboard from "./assets/images/noteboard.png"
 import plant from "./assets/images/plant.png"
 import boardLightsDay from "./assets/images/board-lights-day.png"
@@ -84,6 +85,7 @@ import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import JumpGame from "../jump-game/components/JumpGame"
 import DressUpGame from "../dress-up/components/DressUpGame"
+import HelpPanel from "../help/components/HelpPanel"
 import Mp3Player from "../mp3/components/Mp3Player"
 import { useMp3Store } from "../mp3/store/mp3Store"
 import Basket from "../pet/components/Basket"
@@ -169,6 +171,15 @@ const Room = () => {
             width={12}
             onClick={toggleMotion}
             pressed={motionOn}
+            depth={1001}
+          />
+          <RoomObject
+            src={helpIcon}
+            alt="Hjälp, så spelar du"
+            x={142}
+            y={34}
+            width={12}
+            onClick={openFrom("help")}
             depth={1001}
           />
           <RoomObject src={floorLampTube} alt="" x={32} y={floorLampShadeY + 15} width={2} />
@@ -450,6 +461,9 @@ const Room = () => {
           </ZoomModal>
           <ZoomModal open={openItem === "dressup"} origin={originRect} label="Klä-på-spelet" onClose={closeModal}>
             <DressUpGame />
+          </ZoomModal>
+          <ZoomModal open={openItem === "help"} origin={originRect} label="Så spelar du" onClose={closeModal}>
+            <HelpPanel />
           </ZoomModal>
       </div>
     </RoomFrame>
