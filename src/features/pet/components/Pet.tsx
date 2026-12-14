@@ -17,7 +17,7 @@ import type { PetSprites, Sprite } from "../utils/petSprites"
 
 const ZZZ_SPRITE: Sprite = { src: zzz, frames: 4, duration: 2400 }
 
-const SPRITE_FOR: Partial<Record<PetActivity, keyof Omit<PetSprites, "label">>> = {
+const SPRITE_FOR: Partial<Record<PetActivity, keyof Omit<PetSprites, "label" | "definite">>> = {
   idle: "idle",
   walk: "walk",
   hop: "walk",

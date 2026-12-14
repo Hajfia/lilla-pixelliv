@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import { MINUTE } from "../../../shared/utils/time"
+import { MINUTE } from "../../../shared/utils/time.ts"
 
 
 const DECAY_PER_MINUTE = {

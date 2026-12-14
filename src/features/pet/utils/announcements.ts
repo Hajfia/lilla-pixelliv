@@ -1,5 +1,5 @@
-import type { PetActivity } from "../store/petStore"
-import type { NeedName } from "../store/needsStore"
+import type { PetActivity } from "../store/petStore.ts"
+import type { NeedName } from "../store/needsStore.ts"
 
 const ACTIVITY_TEXT: Partial<Record<PetActivity, string>> = {
   sleep: "sover",
