@@ -1,0 +1,37 @@
+@use "sass:math";
+
+$scene-pixel: math.div(100cqw, 320);
+
+.dress-up {
+    position: relative;
+    width: min(90vw, calc(90dvh * 16 / 10));
+    aspect-ratio: 320 / 200;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: calc(8 * #{$scene-pixel});
+    corner-shape: squircle;
+    user-select: none;
+}
+
+.dress-up__item {
+    position: absolute;
+    left: calc(var(--x) * #{$scene-pixel});
+    top: calc(var(--y) * #{$scene-pixel});
+    width: calc(var(--width) * #{$scene-pixel});
+    image-rendering: pixelated;
+}
+
+.dress-up__background {
+    max-width: none;
+}
+
+.dress-up__layer {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+
+    & + & {
+        position: absolute;
+        inset: 0;
+    }
+}
