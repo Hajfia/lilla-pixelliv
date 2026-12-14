@@ -1,7 +1,6 @@
-import { useEffect, useRef, type CSSProperties, type MouseEvent } from "react"
+import type { CSSProperties, MouseEvent } from "react"
 import clockFace from "../assets/images/clock-face.png"
-import { useNow } from "../hooks/useNow"
-import { drawClockHands, formatTime } from "../utils/clockHands"
+import { useClockHands } from "../hooks/useClockHands"
 import "../assets/scss/Clock.scss"
 
 const SIZE = 35
@@ -13,8 +12,6 @@ const HANDS = {
   minuteLength: 11,
   thickness: 1,
   pinSize: 3,
-  handColor: "#2b2233",
-  pinColor: "#8a5cc4",
 }
 
 type ClockProps = {
@@ -24,17 +21,7 @@ type ClockProps = {
 }
 
 const Clock = ({ x, y, onClick }: ClockProps) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const now = useNow()
-  const hours = now.getHours()
-  const minutes = now.getMinutes()
-
-  useEffect(() => {
-    const ctx = canvasRef.current?.getContext("2d")
-    if (!ctx) return
-    drawClockHands(ctx, hours, minutes, HANDS)
-  }, [hours, minutes])
-
+  const { canvasRef, label } = useClockHands(HANDS)
   const style = { "--x": x, "--y": y, "--width": SIZE } as CSSProperties
 
   return (
@@ -43,10 +30,10 @@ const Clock = ({ x, y, onClick }: ClockProps) => {
       className="room-object room-object--button clock"
       style={style}
       onClick={onClick}
-      aria-label={`Klockan är ${formatTime(hours, minutes)}`}
+      aria-label={label}
     >
       <img src={clockFace} alt="" />
-      <canvas ref={canvasRef} width={SIZE} height={SIZE} className="clock__hands" />
+      <canvas ref={canvasRef} width={SIZE} height={SIZE} className="clock-hands" />
     </button>
   )
 }

@@ -3,7 +3,7 @@ import { drawWorld } from "../utils/drawWorld"
 import { createWorld, hitsRainbow, jumpWorld, stepWorld } from "../utils/jumpWorld"
 import { useGameImages } from "./useGameImages"
 
-export type JumpGameStatus = "ready" | "playing" | "over"
+type JumpGameStatus = "ready" | "playing" | "over"
 
 const JUMP_KEYS = new Set(["ArrowUp", " "])
 const MAX_FRAME_SECONDS = 1 / 30
@@ -63,6 +63,7 @@ export const useJumpGame = () => {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!JUMP_KEYS.has(event.key)) return
+      if (event.key === " " && event.target instanceof HTMLButtonElement) return
       event.preventDefault()
       if (!event.repeat) press()
     }

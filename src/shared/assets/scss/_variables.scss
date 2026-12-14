@@ -12,3 +12,14 @@ $focus-color: rgb(130 50 95);
     outline: calc(2px * var(--scale, 1)) dashed $focus-color;
     outline-offset: calc(2px * var(--scale, 1));
 }
+
+@mixin lift-transition {
+    transition:
+        left 560ms ease-in-out,
+        top 560ms ease-in-out,
+        filter 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

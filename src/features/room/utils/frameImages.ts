@@ -5,11 +5,7 @@ import frameWinter from "../assets/images/frame-winter.png"
 import frameDecember from "../assets/images/frame-december.png"
 import type { Frame } from "./frame"
 
-type FrameImage = {
-  src: string
-  frames?: number
-  duration?: number
-}
+type FrameImage = { src: string; frames?: undefined } | { src: string; frames: number; duration: number }
 
 export const FRAME_IMAGES: Record<Frame, FrameImage> = {
   spring: { src: frameSpring },

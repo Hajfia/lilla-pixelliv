@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type SyntheticEvent } from "react"
+import { prefersReducedMotion } from "../utils/motion"
+import { useSettingsStore } from "../store/settingsStore"
 import "../assets/scss/ZoomModal.scss"
 
 type ZoomModalProps = {
@@ -12,8 +14,6 @@ type ZoomModalProps = {
 const DURATION = 350
 const EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)"
 
-const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
 const transformFrom = (origin: DOMRect, target: DOMRect) => {
   const x = origin.left - target.left
   const y = origin.top - target.top
@@ -26,6 +26,8 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
   const dialogRef = useRef<HTMLDialogElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const [closing, setClosing] = useState(false)
+  const motionOn = useSettingsStore((state) => state.motionOn)
+  const still = !motionOn || prefersReducedMotion()
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -40,14 +42,14 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
     if (!dialog.open) dialog.showModal()
 
     const target = content.getBoundingClientRect()
-    if (!origin || target.width === 0 || prefersReducedMotion()) return
+    if (!origin || target.width === 0 || still) return
 
     const animation = content.animate(
       [{ transform: transformFrom(origin, target) }, { transform: "none" }],
       { duration: DURATION, easing: EASING },
     )
     return () => animation.cancel()
-  }, [open, origin])
+  }, [open, origin, still])
 
   const requestClose = () => {
     const dialog = dialogRef.current
@@ -57,7 +59,7 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
     content.getAnimations().forEach((animation) => animation.cancel())
     const target = content.getBoundingClientRect()
 
-    if (!origin || target.width === 0 || prefersReducedMotion()) {
+    if (!origin || target.width === 0 || still) {
       dialog.close()
       return
     }
@@ -90,18 +92,20 @@ const ZoomModal = ({ open, origin, label, onClose, children }: ZoomModalProps) =
   return (
     <dialog
       ref={dialogRef}
-      className={closing ? "zoom-modal zoom-modal--closing" : "zoom-modal"}
+      className={["zoom-modal", closing && "zoom-modal--closing", still && "zoom-modal--still"].filter(Boolean).join(" ")}
       aria-label={label}
       onCancel={handleCancel}
       onClose={handleClose}
       onClick={handleClick}
     >
       <div ref={contentRef} className="zoom-modal__content">
-        {open && children}
         {open && (
-          <button type="button" className="zoom-modal__close" aria-label="Stäng" onClick={requestClose}>
-            X
-          </button>
+          <>
+            {children}
+            <button type="button" className="zoom-modal__close" aria-label="Stäng" onClick={requestClose}>
+              X
+            </button>
+          </>
         )}
       </div>
     </dialog>

@@ -1,6 +1,7 @@
 import type { AnimationEvent, CSSProperties, TransitionEvent } from "react"
+import SpriteStrip from "../../../shared/components/SpriteStrip"
 import zzz from "../assets/images/zzz.png"
-import { LANES, PET_FEET_Y, PET_SIZE, SOFA_SPOT, usePetStore } from "../store/petStore"
+import { LANES, PET_FEET_Y, PET_SIZE, SOFA_SPOT, selectIsAway, usePetStore } from "../store/petStore"
 import type { PetActivity } from "../store/petStore"
 import { usePetRoaming } from "../hooks/usePetRoaming"
 import { usePetDrag } from "../hooks/usePetDrag"
@@ -53,12 +54,13 @@ const Pet = () => {
   const toggleRead = usePetStore((state) => state.toggleRead)
   const inGame = useUiStore(selectPetInGame)
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
+  const isAway = usePetStore(selectIsAway)
 
   usePetRoaming()
   const dragHandlers = usePetDrag()
   usePetKeyboard()
   usePetEating()
-  if (activity === "out"  || activity === "comingHome") return null
+  if (isAway) return null
 
   const isDancing = activity === "idle" && partyOn
   const sprite = isDancing ? petSprites.dance : activity === "idle" && isSad ? petSprites.sad : petSprites[SPRITE_FOR[activity] ?? "idle"]
@@ -75,16 +77,6 @@ const Pet = () => {
     "--move": `${moveMs}ms`,
   } as CSSProperties
 
-  const spriteStyle = {
-    "--frames": sprite.frames,
-    "--duration": `${sprite.duration}ms`,
-  } as CSSProperties
-
-  const zzzStyle = {
-    "--frames": ZZZ_SPRITE.frames,
-    "--duration": `${ZZZ_SPRITE.duration}ms`,
-  } as CSSProperties
-
   const handleTransitionEnd = (event: TransitionEvent<HTMLSpanElement>) => {
     if (event.target !== event.currentTarget) return
     if (event.propertyName !== FINISHED_BY[activity]) return
@@ -93,8 +85,7 @@ const Pet = () => {
   }
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLSpanElement>) => {
-    if (event.animationName === "pet-land") arrive()
-    if (event.animationName === "pet-jump") arrive()
+    if (event.animationName === "pet-land" || event.animationName === "pet-jump") arrive()
   }
 
   return (
@@ -109,15 +100,9 @@ const Pet = () => {
       {...dragHandlers}
     >
       <span className={facing === "right" ? "pet__body pet__body--right" : "pet__body"}>
-        <span className="sprite" style={spriteStyle}>
-          <img src={sprite.src} alt="" className="sprite__strip" draggable={false} />
-        </span>
+        <SpriteStrip {...sprite} />
       </span>
-      {isAsleep && (
-        <span className="sprite pet__zzz" style={zzzStyle}>
-          <img src={ZZZ_SPRITE.src} alt="" className="sprite__strip" draggable={false} />
-          </span>
-      )}
+      {isAsleep && <SpriteStrip {...ZZZ_SPRITE} className="pet__zzz" />}
     </span>
   )
 }

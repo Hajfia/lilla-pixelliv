@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react"
+import { randomBetween } from "../../../shared/utils/random"
 import "../assets/scss/DiscoLights.scss"
 
 type DiscoLightsProps = {
@@ -17,8 +18,6 @@ type Spot = {
 const CLUSTER_COUNT = 28
 const SPOTS_PER_CLUSTER = 14
 const CLUSTER_RADIUS = 14
-
-const randomBetween = (min: number, max: number) => min + Math.random() * (max - min)
 
 const createSpots = (): Spot[] =>
   Array.from({ length: CLUSTER_COUNT }).flatMap(() => {

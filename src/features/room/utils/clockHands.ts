@@ -1,13 +1,14 @@
-type ClockHandsOptions = {
+export type ClockHands = {
   size: number
   center: number
   hourLength: number
   minuteLength: number
   thickness: number
   pinSize: number
-  handColor: string
-  pinColor: string
 }
+
+const HAND_COLOR = "#2b2233"
+const PIN_COLOR = "#8a5cc4"
 
 const handTip = (center: number, angle: number, length: number) => ({
   x: Math.round(center + length * Math.sin(angle)),
@@ -52,12 +53,12 @@ export const drawClockHands = (
   ctx: CanvasRenderingContext2D,
   hours: number,
   minutes: number,
-  options: ClockHandsOptions,
+  hands: ClockHands,
 ) => {
-  const { size, center, hourLength, minuteLength, thickness, pinSize, handColor, pinColor } = options
+  const { size, center, hourLength, minuteLength, thickness, pinSize } = hands
 
   ctx.clearRect(0, 0, size, size)
-  ctx.fillStyle = handColor
+  ctx.fillStyle = HAND_COLOR
 
   const hourAngle = (((hours % 12) + minutes / 60) / 12) * 2 * Math.PI
   const hour = handTip(center, hourAngle, hourLength)
@@ -68,6 +69,6 @@ export const drawClockHands = (
   drawPixelLine(ctx, center, center, minute.x, minute.y, thickness)
 
   const pinOffset = Math.floor(pinSize / 2)
-  ctx.fillStyle = pinColor
+  ctx.fillStyle = PIN_COLOR
   ctx.fillRect(center - pinOffset, center - pinOffset, pinSize, pinSize)
 }

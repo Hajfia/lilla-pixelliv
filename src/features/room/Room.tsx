@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react"
+import { SCENE_HEIGHT, SCENE_WIDTH } from "./utils/scene"
 import background from "./assets/images/background-640.png"
 import lampOn from "./assets/images/lamp-on.png"
 import lampOff from "./assets/images/lamp-off.png"
@@ -78,7 +79,7 @@ import { WINDOW_IMAGES } from "./utils/windowImages"
 import WeatherLayer from "../weather/components/WeatherLayer"
 import { useWeather } from "../weather/hooks/useWeather"
 import { useRoomStore } from "./store/roomStore"
-import { useUiStore } from "../../shared/store/uiStore"
+import { useUiStore, type ModalItem } from "../../shared/store/uiStore"
 import { useSettingsStore } from "../../shared/store/settingsStore"
 import ZoomModal from "../../shared/components/ZoomModal"
 import JumpGame from "../jump-game/components/JumpGame"
@@ -96,8 +97,6 @@ import { selectIsAway, usePetStore } from "../pet/store/petStore"
 import { usePetOutsideSync } from "../pet/hooks/usePetOutsideSync"
 import { usePetComingHome } from "../pet/hooks/usePetComingHome"
 
-const SCENE_WIDTH = 640
-const SCENE_HEIGHT = 360
 const FRAME_BORDER = 32
 const FLOOR_LAMP_SHADE_Y = [193, 181, 169]
 const FLOOR_LAMP_HEIGHT_LABELS = ["låg", "mellan", "hög"]
@@ -135,9 +134,12 @@ const Room = () => {
   const openModal = useUiStore((state) => state.openModal)
   const closeModal = useUiStore((state) => state.closeModal)
 
+  const openFrom = (item: ModalItem) => (event: MouseEvent<HTMLButtonElement>) =>
+    openModal(item, event.currentTarget.getBoundingClientRect())
+
   const openGame = (event: MouseEvent<HTMLButtonElement>) => {
     if (!computerOn) toggleComputer()
-    openModal("game", event.currentTarget.getBoundingClientRect())
+    openFrom("game")(event)
   }
   const isPlaying = useMp3Store((state) => state.isPlaying)
   const painting = PAINTING_IMAGES[usePetChoiceStore((state) => state.petType)]
@@ -192,7 +194,7 @@ const Room = () => {
             x={66}
             y={160}
             width={43}
-            onClick={(event) => openModal("painting", event.currentTarget.getBoundingClientRect())}
+            onClick={openFrom("painting")}
           />
           <RoomObject src={alvaPainting} alt="Alvas målning av en stor blomma" x={122} y={148} width={61} />
           <RoomObject src={bookShelf} alt="Vit vägghylla" x={64} y={121} width={48} />
@@ -215,7 +217,7 @@ const Room = () => {
             x={71}
             y={131}
             width={36}
-            onClick={(event) => openModal("mp3", event.currentTarget.getBoundingClientRect())}
+            onClick={openFrom("mp3")}
             pressed={isPlaying}
           />
           {isPlaying && (
@@ -236,13 +238,22 @@ const Room = () => {
             x={195}
             y={170}
             width={60}
-            onClick={(event) => openModal("dressup", event.currentTarget.getBoundingClientRect())}
+            onClick={openFrom("dressup")}
+            className="dressup-trigger dressup-trigger--rack"
           />
-          <RoomObject src={mirror} alt="Liten oval spegel med rosa ram" x={210} y={124} width={30} />
+          <RoomObject
+            src={mirror}
+            alt="Liten oval spegel med rosa ram, spela klä-på-spelet"
+            x={210}
+            y={124}
+            width={30}
+            onClick={openFrom("dressup")}
+            className="dressup-trigger"
+          />
           <Clock
             x={383}
             y={112}
-            onClick={(event) => openModal("clock", event.currentTarget.getBoundingClientRect())}
+            onClick={openFrom("clock")}
           />
           <RoomObject src={foodPicture} alt="Tavla med tallrik och bestick" x={547} y={131} width={27} />
           <RoomObject src={foodShelf} alt="Vit vägghylla" x={542} y={180} width={36} />
@@ -405,9 +416,9 @@ const Room = () => {
           <NeedBar label="Sömn" value={sleep} x={20} y={48} color="lilac" icon={needSleep} />
           <RoomObject
             src={motionOn ? motionOnIcon : motionOffIcon}
-            alt="Rörelser i rummet"
-            x={499}
-            y={30}
+            alt="Trollstav, rörelser i rummet"
+            x={126}
+            y={34}
             width={12}
             onClick={toggleMotion}
             pressed={motionOn}

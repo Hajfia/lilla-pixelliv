@@ -1,4 +1,5 @@
 import type { CSSProperties, MouseEvent } from "react"
+import SpriteStrip from "../../../shared/components/SpriteStrip"
 import "../assets/scss/RoomObject.scss"
 
 type RoomObjectProps = {
@@ -18,13 +19,7 @@ type RoomObjectProps = {
 const RoomObject = ({ src, alt, x, y, width, onClick, pressed, frames, duration = 1000, depth, className }: RoomObjectProps) => {
   const classes = className ? `room-object ${className}`: "room-object"
   const style = { "--x": x, "--y": y, "--width": width, "--z": depth } as CSSProperties
-  const spriteStyle = { "--frames": frames, "--duration": `${duration}ms` } as CSSProperties
-
-  const sprite = frames ? (
-    <span className="sprite" style={spriteStyle}>
-      <img src={src} alt="" className="sprite__strip" />
-    </span>
-  ) : null
+  const sprite = frames ? <SpriteStrip src={src} frames={frames} duration={duration} /> : null
 
   if (!onClick) {
     if (sprite) {

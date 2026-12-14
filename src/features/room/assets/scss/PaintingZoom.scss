@@ -1,4 +1,4 @@
-@use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
 
 .painting-zoom {
     position: relative;
@@ -17,34 +17,8 @@
     position: absolute;
     top: 50%;
     width: calc(19px * 5 * var(--scale));
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
     translate: 0 -50%;
-    transition: scale 120ms ease-out;
-
-    img {
-        display: block;
-        width: 100%;
-        image-rendering: pixelated;
-    }
-
-    &:hover {
-        scale: 1.1;
-    }
-
-    &:active {
-        scale: 0.9;
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
+    @include arrow-button;
 }
 
 .painting-zoom__arrow--previous {

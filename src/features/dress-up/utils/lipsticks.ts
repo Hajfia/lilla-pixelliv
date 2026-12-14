@@ -8,7 +8,7 @@ import lipsPink from "../assets/images/lipstick/lips-pink.png"
 import lipsBerry from "../assets/images/lipstick/lips-berry.png"
 import lipsCoral from "../assets/images/lipstick/lips-coral.png"
 
-export type Lipstick = {
+type Lipstick = {
   label: string
   tube: string
   lips: string | null

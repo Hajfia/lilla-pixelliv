@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
-
-const MINUTE = 60_000
+import { MINUTE } from "../../../shared/utils/time"
 
 const msToNextMinute = () => MINUTE - (Date.now() % MINUTE)
 

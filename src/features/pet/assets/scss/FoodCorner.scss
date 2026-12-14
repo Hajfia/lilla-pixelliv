@@ -1,13 +1,8 @@
+@use "../../../../shared/assets/scss/variables" as *;
+
 .seed-bag--lift,
 .seed-bag--lower {
-    transition:
-        left 560ms ease-in-out,
-        top 560ms ease-in-out,
-        filter 200ms ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
+    @include lift-transition;
 }
 
 .seed-bag--tilt,

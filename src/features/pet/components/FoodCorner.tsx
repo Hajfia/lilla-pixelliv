@@ -1,4 +1,5 @@
-import { usePour, type PourPhase } from "../hooks/usePour"
+import { usePour } from "../hooks/usePour"
+import type { Phase } from "../../../shared/hooks/useSteps"
 import seedBag from "../assets/images/seed-bag.png"
 import seedBagOpen from "../assets/images/seed-bag-open.png"
 import seedBagTilt from "../assets/images/seed-bag-tilt.png"
@@ -19,7 +20,7 @@ type BagPose = {
     width: number
 }
 
-const BAG_POSES: Record<PourPhase, BagPose> = {
+const BAG_POSES: Record<Phase, BagPose> = {
     rest: { src: seedBag, x: 552, y: 160, width: 15 },
     lift: { src: seedBagOpen, x: 524, y: 208, width: 15 },
     tilt: { src: seedBagTilt, x: 519, y: 206, width: 26 },
@@ -46,12 +47,12 @@ const FOOD_DEPTH = LANES[0] - 1
 const FoodCorner = () => {
     const bowl = usePetStore((state) => state.bowl)
     const goEat = usePetStore((state) => state.goEat)
-    const { phase, startPour } = usePour()
+    const { phase, start } = usePour()
     const bag = BAG_POSES[phase]
 
     const handleBagClick = () => {
         if (bowl === "full") return
-        startPour() 
+        start()
     }
 
 return (

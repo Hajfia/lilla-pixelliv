@@ -1,12 +1,11 @@
 import { useEffect } from "react"
-import { LANES, LANE_BOUNDS, usePetStore } from "../store/petStore"
+import { LANE_BOUNDS, isOnLane, usePetStore } from "../store/petStore"
 import { useRoomStore } from "../../room/store/roomStore"
 import { selectPetInGame, useUiStore } from "../../../shared/store/uiStore"
+import { randomBetween } from "../../../shared/utils/random"
 
 const HOP_CHANCE = 0.3
 const MIN_WALK = 20
-
-const randomBetween = (min: number, max: number) => min + Math.random() * (max - min)
 
 export const usePetRoaming = () => {
   const activity = usePetStore((state) => state.activity)
@@ -20,9 +19,7 @@ export const usePetRoaming = () => {
     const timer = window.setTimeout(() => {
       const { lane, x, walkTo, hopTo } = usePetStore.getState()
 
-      const neighbours = [lane - 1, lane + 1].filter(
-        (next) => next >= 0 && next < LANES.length && x >= LANE_BOUNDS[next].min && x <= LANE_BOUNDS[next].max,
-      )
+      const neighbours = [lane - 1, lane + 1].filter((next) => isOnLane(next, x))
 
       if (neighbours.length > 0 && Math.random() < HOP_CHANCE) {
         hopTo(neighbours[Math.floor(Math.random() * neighbours.length)])

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react"
+import { Fragment, type CSSProperties } from "react"
 import background from "../../room/assets/images/background-640.png"
 import mirror from "../../room/assets/images/mirror.png"
 import clothesRack from "../../room/assets/images/clothes-rack.png"
@@ -11,6 +11,7 @@ import dollHair from "../assets/images/doll-hair.png"
 import dice from "../assets/images/dice.png"
 import curtain from "../assets/images/curtain.png"
 import trashBin from "../assets/images/trash-bin.png"
+import SpriteStrip from "../../../shared/components/SpriteStrip"
 import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
 import { useDressUp } from "../hooks/useDressUp"
@@ -28,14 +29,11 @@ const ARROW_ROWS: { slot: Slot; y: number }[] = [
 const LAYER_ORDER: Slot[] = ["shoes", "bottom", "top"]
 const BOOTS_LAYER_ORDER: Slot[] = ["bottom", "shoes", "top"]
 const SHELF_Y = [66, 104]
-const SPARKLE_STYLE = { "--frames": 8, "--duration": "1120ms" } as CSSProperties
 
 const place = (x: number, y: number, width: number) => ({ "--x": x, "--y": y, "--width": width }) as CSSProperties
 
 const DressUpGame = () => {
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
-  const idle = petSprites.idle
-  const spriteStyle = { "--frames": idle.frames, "--duration": `${idle.duration}ms` } as CSSProperties
   const { worn, step, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement } = useDressUp()
 
   const layerOrder = worn.shoes?.boots ? BOOTS_LAYER_ORDER : LAYER_ORDER
@@ -100,9 +98,7 @@ const DressUpGame = () => {
       >
         <img src={lipstick.tube} alt="" draggable={false} />
       </button>
-      <span className="dress-up__item sprite" style={{ ...place(212, 142, 50), ...spriteStyle }} role="img" aria-label={petSprites.label}>
-        <img src={idle.src} alt="" className="sprite__strip" />
-      </span>
+      <SpriteStrip {...petSprites.idle} className="dress-up__item" style={place(212, 142, 50)} role="img" aria-label={petSprites.label} />
       <div className="dress-up__item dress-up__doll" style={place(128, 34, 65)} role="group" aria-label={`Docka: ${dollLabel}`}>
         <img src={dollBody} alt="" className="dress-up__layer" />
         {lipstick.lips && <img src={lipstick.lips} alt="" className="dress-up__layer" />}
@@ -111,16 +107,14 @@ const DressUpGame = () => {
           return garment && <img key={slot} src={garment.src} alt="" className="dress-up__layer" />
         })}
         {worn.top?.sparkle && (
-          <span className="dress-up__layer sprite" style={SPARKLE_STYLE}>
-            <img src={worn.top.sparkle} alt="" className="sprite__strip" />
-          </span>
+          <SpriteStrip src={worn.top.sparkle} frames={8} duration={1120} className="dress-up__layer" />
         )}
         {wornAccessories.filter((name) => !ACCESSORIES[name].overHair).map(renderWorn)}
         <img src={dollHair} alt="" className="dress-up__layer" />
         {wornAccessories.filter((name) => ACCESSORIES[name].overHair).map(renderWorn)}
       </div>
       {ARROW_ROWS.map(({ slot, y }) => (
-        <div key={slot}>
+        <Fragment key={slot}>
           <button
             type="button"
             className="dress-up__item dress-up__arrow dress-up__arrow--previous"
@@ -139,7 +133,7 @@ const DressUpGame = () => {
           >
             <img src={arrow} alt="" draggable={false} />
           </button>
-        </div>
+        </Fragment>
       ))}
       <button
         type="button"

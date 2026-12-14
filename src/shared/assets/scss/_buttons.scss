@@ -44,3 +44,37 @@
     --button-dark: rgb(170 30 100);
     --button-text: rgb(255 248 250);
 }
+
+@mixin image-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    img {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+@mixin arrow-button {
+    transition: scale 120ms ease-out;
+    @include image-button;
+
+    &:hover {
+        scale: 1.1;
+    }
+
+    &:active {
+        scale: 0.9;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

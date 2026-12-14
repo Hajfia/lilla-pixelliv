@@ -1,4 +1,5 @@
 @use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
 
 .room-object {
     position: absolute;
@@ -16,11 +17,7 @@
 
 .room-object--button {
     --hit-padding: 4;
-
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
+    @include image-button;
 
     &::before {
         content: "";
@@ -32,43 +29,10 @@
         --hit-padding: 6;
     }
 
-    img {
-        display: block;
-        width: 100%;
-        image-rendering: pixelated;
-    }
-
     @media (hover: hover) {
         &:hover {
             z-index: var(--z, 1);
             filter: $hover-glow;
         }
-    }
-
-    &:focus-visible {
-        @include focus-ring;
-    }
-}
-
-.sprite {
-    display: block;
-    overflow: hidden;
-
-    .sprite__strip {
-        display: block;
-        width: calc(var(--frames) * 100%);
-        max-width: none;
-        image-rendering: pixelated;
-        animation: sprite-play var(--duration) steps(var(--frames)) infinite;
-
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
-        }
-    }
-}
-
-@keyframes sprite-play {
-    to {
-        transform: translateX(-100%);
     }
 }

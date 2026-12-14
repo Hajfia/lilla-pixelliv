@@ -1,3 +1,5 @@
+@use "../../../../shared/assets/scss/variables" as *;
+
 @property --scale {
     syntax: "<number>";
     inherits: true;
@@ -52,6 +54,23 @@ $scene-height: 360px;
     pointer-events: none;
 }
 
+$rack-unclickable-bottom: 20;
+
+.dressup-trigger--rack {
+    pointer-events: none;
+
+    &::before {
+        bottom: calc(#{$rack-unclickable-bottom} * var(--scale) * 1px);
+        pointer-events: auto;
+    }
+}
+
+@media (hover: hover) {
+    .room:has(.dressup-trigger:hover) .dressup-trigger {
+        filter: $hover-glow;
+    }
+}
+
 @property --drop {
     syntax: "<number>";
     inherits: false;
@@ -71,4 +90,8 @@ $disco-drop: 73;
 
 .disco-ball--down {
     --drop: 1;
+}
+
+.room--still .disco-ball {
+    transition: none;
 }

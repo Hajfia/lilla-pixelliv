@@ -1,11 +1,8 @@
 import { useEffect } from "react"
 import { useUiStore } from "../../../shared/store/uiStore"
-import { LANE_BOUNDS, LANES, usePetStore } from "../store/petStore"
+import { isOnLane, usePetStore } from "../store/petStore"
 
 const DIRECTIONS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
-
-const canHopTo = (lane: number, x: number) =>
-    lane >= 0 && lane < LANES.length && x >= LANE_BOUNDS[lane].min && x <= LANE_BOUNDS[lane].max
 
 export const usePetKeyboard = () => {
     useEffect(() => {
@@ -26,11 +23,11 @@ export const usePetKeyboard = () => {
 
             switch (event.key) {
                 case "ArrowUp":
-                    if (canHopTo(lane - 1, x)) hopTo(lane - 1)
+                    if (isOnLane(lane - 1, x)) hopTo(lane - 1)
                     else jump()
                     break
                 case "ArrowDown":
-                    if (canHopTo(lane + 1, x)) hopTo(lane + 1)
+                    if (isOnLane(lane + 1, x)) hopTo(lane + 1)
                     else jump()
                     break
                 default:

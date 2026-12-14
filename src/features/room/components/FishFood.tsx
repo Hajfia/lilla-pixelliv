@@ -1,4 +1,5 @@
-import { useFeedFish, type FeedPhase } from "../hooks/useFeedFish"
+import { useFeedFish } from "../hooks/useFeedFish"
+import type { Phase } from "../../../shared/hooks/useSteps"
 import RoomObject from "./RoomObject"
 import fishFood from "../assets/images/fish-food.png"
 import fishFoodTilt from "../assets/images/fish-food-tilt.png"
@@ -13,7 +14,7 @@ type CanPose = {
   width: number
 }
 
-const CAN_POSES: Record<FeedPhase, CanPose> = {
+const CAN_POSES: Record<Phase, CanPose> = {
   rest: { src: fishFood, x: 318, y: 188, width: 10 },
   lift: { src: fishFood, x: 298, y: 182, width: 10 },
   tilt: { src: fishFoodTilt, x: 295, y: 181, width: 16 },

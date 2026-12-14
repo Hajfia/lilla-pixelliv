@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import { SCENE_HEIGHT, SCENE_WIDTH } from "../../room/utils/scene.ts"
 
 export const LANES = [272, 305, 338]
 export const LANE_BOUNDS = [
@@ -8,22 +9,20 @@ export const LANE_BOUNDS = [
 ]
 export const PET_SIZE = 50
 export const PET_FEET_Y = 47
-export const WALK_SPEED = 30
-export const HOP_DURATION = 450
-export const FALL_TIME_FACTOR = 40
-export const ROOM_WIDTH = 640
-export const ROOM_HEIGHT = 360
+const WALK_SPEED = 30
+const HOP_DURATION = 450
+const FALL_TIME_FACTOR = 40
 export const BASKET = { lane: 2, x: 205 }
-export const EAT_SPOT = { lane: 0, x: 534}
-export const DOOR_SPOT = { lane: 0, x: 618 }
-export const SOFA_STEP = { lane: 1, x: 168 }
+const EAT_SPOT = { lane: 0, x: 534 }
+const DOOR_SPOT = { lane: 0, x: 618 }
+const SOFA_STEP = { lane: 1, x: 168 }
 export const SOFA_SPOT = { x: 140, y: 248 }
-export const WALK_STEP = 15
+const WALK_STEP = 15
 
-export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "hungry" | "sleep" | "out" | "comingHome" | "read"
-export type Facing = "left" | "right"
+export type PetActivity = "idle" | "walk" | "hop" | "jump" | "held" | "fall" | "land" | "eat" | "sleep" | "out" | "comingHome" | "read"
+type Facing = "left" | "right"
 export type BowlLevel = "empty" | "half" | "full"
-export type Destination = "basket" | "bowl" | "door" | "sofa"
+type Destination = "basket" | "bowl" | "door" | "sofa"
 
 type PetState = {
   lane: number
@@ -63,10 +62,14 @@ const clampToLane = (lane: number, x: number) => {
   return Math.round(clamp(x, min, max))
 }
 
-export const findLandingLane = (x: number, feetY: number) => {
-  const lane = LANES.findIndex(
-    (laneY, index) => laneY >= feetY && x >= LANE_BOUNDS[index].min && x <= LANE_BOUNDS[index].max,
-  )
+export const isOnLane = (lane: number, x: number) =>
+  lane >= 0 && lane < LANES.length && x >= LANE_BOUNDS[lane].min && x <= LANE_BOUNDS[lane].max
+
+export const selectIsAway = (state: Pick<PetState, "activity">) =>
+  state.activity === "out" || state.activity === "comingHome"
+
+const findLandingLane = (x: number, feetY: number) => {
+  const lane = LANES.findIndex((laneY, index) => laneY >= feetY && isOnLane(index, x))
   return lane === -1 ? LANES.length - 1 : lane
 }
 
@@ -138,6 +141,13 @@ const stepToward = (state: PetState, destination: Destination): Partial<PetState
   return { ...ARRIVAL[destination], destination: null, moveMs: 0 }
 }
 
+const headTo = (state: PetState, destination: Destination): Partial<PetState> => {
+  if (selectIsAway(state)) return {}
+  if (state.activity === "read") return { ...hopOffSofa, destination }
+  if (state.activity === "idle" || state.activity === "sleep") return { destination, ...stepToward(state, destination) }
+  return { destination }
+}
+
 const nextMove = (state: PetState): Partial<PetState> => {
   if (state.onSofa && state.destination !== "sofa") return hopOffSofa
   if (state.destination) return stepToward(state, state.destination)
@@ -194,8 +204,8 @@ export const usePetStore = create<PetState>()((set) => ({
 
   moveHeld: (x, feetY) =>
     set({
-      x: clamp(x, PET_SIZE / 2, ROOM_WIDTH - PET_SIZE / 2),
-      heldY: clamp(feetY, PET_FEET_Y, ROOM_HEIGHT),
+      x: clamp(x, PET_SIZE / 2, SCENE_WIDTH - PET_SIZE / 2),
+      heldY: clamp(feetY, PET_FEET_Y, SCENE_HEIGHT),
     }),
 
   // let go: find the lane below, then fall to it (or land right away if already there)
@@ -220,10 +230,8 @@ export const usePetStore = create<PetState>()((set) => ({
   toggleSleep: () =>
     set((state) => {
       if (state.activity === "sleep") return { activity: "idle" }
-      if (state.activity === "read") return { ...hopOffSofa, destination: "basket" }
       if (state.destination) return { destination: null }
-      if (state.activity === "idle") return { destination: "basket", ...stepToward(state, "basket") }
-      return { destination: "basket" }
+      return headTo(state, "basket")
     }),
 
     toggleWalk: () =>
@@ -231,19 +239,14 @@ export const usePetStore = create<PetState>()((set) => ({
       if (state.activity === "out") return { activity: "comingHome" }
       if (state.activity === "comingHome") return {}
       if (state.destination === "door") return { destination: null }
-      if (state.activity === "read") return { ...hopOffSofa, destination: "door" }
-      if (state.activity === "idle" || state.activity === "sleep") return { 
-        destination: "door", ...stepToward(state, "door") }
-      return { destination: "door" }
+      return headTo(state, "door")
     }),
 
   toggleRead: () =>
     set((state) => {
       if (state.activity === "read") return hopOffSofa
-      if (state.activity === "out" || state.activity === "comingHome") return {}
       if (state.destination === "sofa") return { destination: null }
-      if (state.activity === "idle" || state.activity === "sleep") return { destination: "sofa", ...stepToward(state, "sofa") }
-      return { destination: "sofa" }
+      return headTo(state, "sofa")
     }),
 
     arriveHome: () =>
@@ -254,9 +257,7 @@ export const usePetStore = create<PetState>()((set) => ({
     goEat: () =>
     set((state) => {
       if (state.bowl === "empty" || state.activity === "eat" || state.activity === "sleep" || state.destination === "basket") return {}
-      if (state.activity === "read") return { ...hopOffSofa, destination: "bowl" }
-      if (state.activity === "idle") return { destination: "bowl", ...stepToward(state, "bowl") }
-      return { destination: "bowl" }
+      return headTo(state, "bowl")
     }),
 
   takeBite: () =>
@@ -265,5 +266,3 @@ export const usePetStore = create<PetState>()((set) => ({
       return { bowl: "empty", ...nextMove(state) }
     }),
 }))
-
-export const selectIsAway = (state: PetState) => state.activity === "out" || state.activity === "comingHome"
