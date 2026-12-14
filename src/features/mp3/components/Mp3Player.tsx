@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from "react"
 import cover from "../assets/images/cover.png"
 import { useMp3Store } from "../store/mp3Store"
+import { spokenTime } from "../utils/spokenTime"
 import "../assets/scss/Mp3Player.scss"
 
 const Mp3Player = () => {
@@ -9,6 +10,7 @@ const Mp3Player = () => {
   const currentIndex = useMp3Store((state) => state.currentIndex)
   const isPlaying = useMp3Store((state) => state.isPlaying)
   const progress = useMp3Store((state) => state.progress)
+  const duration = useMp3Store((state) => state.duration)
   const toggle = useMp3Store((state) => state.toggle)
   const next = useMp3Store((state) => state.next)
   const prev = useMp3Store((state) => state.prev)
@@ -36,7 +38,7 @@ const Mp3Player = () => {
         <div className="mp3-player__info" aria-live="polite">
           <p className="mp3-player__title">
             <span aria-hidden="true">♪ </span>
-            {track?.title ?? "Laddar musik…"}
+            {track ? <span lang="en">{track.title}</span> : "Laddar musik…"}
           </p>
           {track && <p className="mp3-player__artist">{track.artist}</p>}
         </div>
@@ -51,6 +53,7 @@ const Mp3Player = () => {
         disabled={disabled}
         onChange={(event) => seek(event.target.valueAsNumber)}
         aria-label="Spola i låten"
+        aria-valuetext={duration ? `${spokenTime(progress * duration)} av ${spokenTime(duration)}` : undefined}
         style={{ "--fill": `${progress * 100}%` } as CSSProperties}
       />
       <div className="mp3-player__controls">

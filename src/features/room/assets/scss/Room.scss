@@ -6,9 +6,6 @@
     initial-value: 1;
 }
 
-$scene-width: 640px;
-$scene-height: 360px;
-
 .room {
     position: relative;
     width: calc(#{$scene-width} * var(--scale));
@@ -52,6 +49,14 @@ $scene-height: 360px;
 
 .music-notes {
     pointer-events: none;
+}
+
+.room-object--button.floor-lamp-knob {
+    --hit-padding: 8;
+}
+
+.room-object--button.light-switch {
+    --hit-padding: 7;
 }
 
 $rack-unclickable-bottom: 20;

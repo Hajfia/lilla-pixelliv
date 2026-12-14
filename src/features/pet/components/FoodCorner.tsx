@@ -10,6 +10,8 @@ import bowlHalf from "../assets/images/bowl-half.png"
 import bowlFull from "../assets/images/bowl-full.png"
 import { LANES, usePetStore, type BowlLevel } from "../store/petStore"
 import RoomObject from "../../room/components/RoomObject"
+import { usePetChoiceStore } from "../store/petChoiceStore"
+import { PET_SPRITES } from "../utils/petSprites"
 import "../assets/scss/FoodCorner.scss"
 
 
@@ -47,6 +49,7 @@ const FOOD_DEPTH = LANES[0] - 1
 const FoodCorner = () => {
     const bowl = usePetStore((state) => state.bowl)
     const goEat = usePetStore((state) => state.goEat)
+    const pet = PET_SPRITES[usePetChoiceStore((state) => state.petType)].definite
     const { phase, start } = usePour()
     const bag = BAG_POSES[phase]
 
@@ -79,7 +82,7 @@ return (
 
     <RoomObject 
         src={BOWL_IMAGES[bowl]}
-        alt={BOWL_ALT[bowl]}
+        alt={bowl === "empty" ? BOWL_ALT.empty : `${BOWL_ALT[bowl]}, låt ${pet} äta`}
         x={BOWL.x}
         y={BOWL.y}
         width={BOWL.width}

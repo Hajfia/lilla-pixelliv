@@ -30,7 +30,7 @@ const Clock = ({ x, y, onClick }: ClockProps) => {
       className="room-object room-object--button clock"
       style={style}
       onClick={onClick}
-      aria-label={label}
+      aria-label={`${label}, förstora`}
     >
       <img src={clockFace} alt="" />
       <canvas ref={canvasRef} width={SIZE} height={SIZE} className="clock-hands" />

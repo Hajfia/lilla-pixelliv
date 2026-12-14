@@ -1,0 +1,38 @@
+@use "variables" as *;
+@use "buttons" as *;
+
+.rotate-hint {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 2px solid rgb(222 150 186);
+    border-radius: 12px;
+    corner-shape: squircle;
+    background-color: rgb(255 240 245);
+    color: $focus-color;
+    font-family: $pixel-font;
+    font-size: 14px;
+
+    @media (orientation: portrait) and (pointer: coarse) and (max-width: #{$scene-width - 1px}) {
+        display: flex;
+    }
+}
+
+.rotate-hint__text {
+    flex: 1;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.rotate-hint__button {
+    @include pixel-button(2px);
+    @include pink-button-colors;
+    padding: 10px 14px;
+    font-size: 14px;
+}

@@ -73,6 +73,7 @@ import BigClock from "./components/BigClock"
 import PaintingZoom from "./components/PaintingZoom"
 import { PAINTING_IMAGES } from "./utils/paintingImages"
 import { usePetChoiceStore } from "../pet/store/petChoiceStore"
+import { PET_SPRITES } from "../pet/utils/petSprites"
 import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
 import { useSeason } from "./hooks/useSeason"
@@ -145,7 +146,9 @@ const Room = () => {
     openFrom("game")(event)
   }
   const isPlaying = useMp3Store((state) => state.isPlaying)
-  const painting = PAINTING_IMAGES[usePetChoiceStore((state) => state.petType)]
+  const petType = usePetChoiceStore((state) => state.petType)
+  const painting = PAINTING_IMAGES[petType]
+  const pet = PET_SPRITES[petType].definite
   const hunger = useNeedsStore((state) => state.hunger)
   const walk = useNeedsStore((state) => state.walk)
   const sleep = useNeedsStore((state) => state.sleep)
@@ -186,7 +189,7 @@ const Room = () => {
           <RoomObject src={floorLampBase} alt="Golvlampa med teleskopstång" x={22} y={224} width={22} />
           <RoomObject
             src={floorLampOn ? floorLampOnImg : floorLampOff}
-            alt="Golvlampans skärm"
+            alt="Golvlampans skärm, tänd och släck"
             x={18}
             y={floorLampShadeY}
             width={30}
@@ -195,11 +198,12 @@ const Room = () => {
           />
           <RoomObject
             src={floorLampKnob}
-            alt={`Vred på golvlampan, höjd ${FLOOR_LAMP_HEIGHT_LABELS[floorLampLevel]}`}
+            alt={`Vred på golvlampan, ändra höjd. Nu: ${FLOOR_LAMP_HEIGHT_LABELS[floorLampLevel]}`}
             x={29}
             y={220}
             width={10}
             onClick={adjustFloorLamp}
+            className="floor-lamp-knob"
           />
           <CrossFadeObject
             src={windows.left.day}
@@ -222,11 +226,11 @@ const Room = () => {
           />
           <WeatherLayer weather={weather} isDaytime={isDaytime} windowX={440} windowY={108} />
           <RoomObject src={alvaPainting} alt="Alvas målning av en stor blomma" x={122} y={148} width={61} />
-          <RoomObject src={bookShelf} alt="Vit vägghylla" x={64} y={121} width={48} />
+          <RoomObject src={bookShelf} alt="" x={64} y={121} width={48} />
           <RoomObject src={books} alt="Fem böcker i pastellfärger" x={82} y={106} width={25} />
           <RoomObject
             src={lavaOn ? lavaLampOn : lavaLampOff}
-            alt="Rosa lavalampa"
+            alt="Rosa lavalampa, tänd och släck"
             x={69}
             y={96}
             width={13}
@@ -235,7 +239,7 @@ const Room = () => {
             frames={lavaOn ? 12 : undefined}
             duration={3000}
           />
-          <RoomObject src={bookShelf} alt="Vit vägghylla" x={64} y={148} width={48} />
+          <RoomObject src={bookShelf} alt="" x={64} y={148} width={48} />
           <RoomObject
             src={isPlaying ? radioOn : radioOff}
             alt="Mintgrön radio, öppna mp3-spelaren"
@@ -259,7 +263,7 @@ const Room = () => {
           )}
           <RoomObject
             src={painting.small}
-            alt={painting.alt}
+            alt={`${painting.alt}, förstora och byt djur`}
             x={66}
             y={160}
             width={43}
@@ -297,7 +301,7 @@ const Room = () => {
           <RoomObject src={sideTable} alt="Runt vitt sidobord med tre fack" x={184} y={234} width={24} />
           <RoomObject
             src={sideLampOn ? tableLampOn : tableLampOff}
-            alt="Rosa bordslampa"
+            alt="Rosa bordslampa, tänd och släck"
             x={186}
             y={218}
             width={18}
@@ -312,16 +316,16 @@ const Room = () => {
             onClick={openFrom("clock")}
           />
           <RoomObject src={foodPicture} alt="Tavla med tallrik och bestick" x={547} y={131} width={27} />
-          <RoomObject src={foodShelf} alt="Vit vägghylla" x={542} y={180} width={36} />
-          <RoomObject src={wallHook} alt="Tom krok på väggen" x={550} y={200} width={4} />
-          <RoomObject src={wallHook} alt="Tom krok på väggen" x={560} y={200} width={4} />
+          <RoomObject src={foodShelf} alt="" x={542} y={180} width={36} />
+          <RoomObject src={wallHook} alt="" x={550} y={200} width={4} />
+          <RoomObject src={wallHook} alt="" x={560} y={200} width={4} />
           <RoomObject src={umbrella} alt="Ihopfällt paraply på en krok" x={569} y={200} width={12} />
           <RoomObject src={hangingPlant} alt="Hängväxt i rosa kruka" x={260} y={110} width={26} />
           <LampGlow cx={190} cy={84} on={lightsOn} />
           <LampGlow cx={410} cy={84} on={lightsOn} />
           <RoomObject
             src={lightsOn ? lampOn : lampOff}
-            alt="Taklampa"
+            alt="Taklampa, tänd och släck"
             x={175}
             y={10}
             width={30}
@@ -331,7 +335,7 @@ const Room = () => {
           />
           <RoomObject
             src={lightsOn ? lampOn : lampOff}
-            alt="Taklampa"
+            alt="Taklampa, tänd och släck"
             x={395}
             y={10}
             width={30}
@@ -376,7 +380,7 @@ const Room = () => {
           />
           <RoomObject
             src={computerTower}
-            alt="Datorlåda"
+            alt="Datorlåda, sätt på och stäng av"
             x={404}
             y={241}
             width={15}
@@ -415,11 +419,12 @@ const Room = () => {
             width={9}
             onClick={toggleLights}
             pressed={lightsOn}
+            className="light-switch"
           />
           <RoomObject src={doorFrame} alt="" x={607} y={147} width={33} />
           <RoomObject
             src={doorOpen ? doorOpenImg : doorClosed}
-            alt="Dörr"
+            alt={doorOpen ? `Dörr, kalla hem ${pet}` : `Dörr, gå ut på promenad med ${pet}`}
             x={611}
             y={153}
             width={25}

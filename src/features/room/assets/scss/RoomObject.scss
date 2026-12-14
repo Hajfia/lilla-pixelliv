@@ -33,6 +33,10 @@
         cursor: default;
     }
 
+    &:focus-visible {
+        z-index: var(--z, 1);
+    }
+
     @media (hover: hover) {
         &:hover:not([aria-disabled="true"]) {
             z-index: var(--z, 1);
