@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "../../../../shared/assets/scss/variables" as *;
 
 $scene-pixel: math.div(100cqw, 320);
 
@@ -34,4 +35,38 @@ $scene-pixel: math.div(100cqw, 320);
         position: absolute;
         inset: 0;
     }
+}
+
+.dress-up__arrow {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: scale 120ms ease-out;
+
+    img {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+    }
+
+    &:hover {
+        scale: 1.1;
+    }
+
+    &:active {
+        scale: 0.9;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.dress-up__arrow--previous img {
+    scale: -1 1;
 }
