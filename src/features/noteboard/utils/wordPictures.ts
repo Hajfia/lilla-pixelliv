@@ -8,7 +8,7 @@ import tableLampOn from "../../room/assets/images/table-lamp-on.png"
 import sofa from "../../room/assets/images/sofa.png"
 import deskRug from "../../room/assets/images/desk-rug.png"
 import computerOn from "../../room/assets/images/computer-on.png"
-import clockFace from "../../room/assets/images/clock-face.png"
+import clockTenPastTen from "../assets/images/clock-ten-past-ten.png"
 import mirror from "../../room/assets/images/mirror.png"
 import type { Word } from "./words"
 
@@ -29,7 +29,7 @@ export const WORD_PICTURES: Record<Word, WordPicture> = {
   soffa: { src: sofa, width: 125 },
   matta: { src: deskRug, width: 114 },
   dator: { src: computerOn, width: 41 },
-  klocka: { src: clockFace, width: 35 },
+  klocka: { src: clockTenPastTen, width: 35 },
   spegel: { src: mirror, width: 30 },
   kyckling: { src: chickFront, width: 50 },
 }

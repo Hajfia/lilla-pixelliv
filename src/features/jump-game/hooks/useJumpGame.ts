@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { drawWorld } from "../utils/drawWorld"
 import { createWorld, hitsRainbow, jumpWorld, stepWorld } from "../utils/jumpWorld"
 import { useGameImages } from "./useGameImages"
+import { useJumpGameStore } from "../store/jumpGameStore"
 
 type JumpGameStatus = "ready" | "playing" | "over"
 
@@ -13,6 +14,9 @@ export const useJumpGame = () => {
   const worldRef = useRef(createWorld())
   const [status, setStatus] = useState<JumpGameStatus>("ready")
   const [score, setScore] = useState(0)
+  const [isNewRecord, setIsNewRecord] = useState(false)
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false)
+  const highScore = useJumpGameStore((state) => state.highScore)
 
   const images = useGameImages()
 
@@ -24,6 +28,8 @@ export const useJumpGame = () => {
   const start = useCallback(() => {
     worldRef.current = createWorld()
     setScore(0)
+    setIsNewRecord(false)
+    setIsConfirmingClear(false)
     setStatus("playing")
   }, [])
 
@@ -31,6 +37,16 @@ export const useJumpGame = () => {
     if (status === "playing") worldRef.current = jumpWorld(worldRef.current)
     else start()
   }, [status, start])
+
+  const clearRecord = () => {
+    if (!isConfirmingClear) {
+      setIsConfirmingClear(true)
+      return
+    }
+    useJumpGameStore.getState().clearHighScore()
+    setIsNewRecord(false)
+    setIsConfirmingClear(false)
+  }
 
   useEffect(() => {
     draw()
@@ -50,6 +66,10 @@ export const useJumpGame = () => {
       draw()
 
       if (hitsRainbow(worldRef.current)) {
+        const finalScore = worldRef.current.score
+        const { highScore: previousBest, saveScore } = useJumpGameStore.getState()
+        setIsNewRecord(finalScore > previousBest)
+        saveScore(finalScore)
         setStatus("over")
         return
       }
@@ -72,5 +92,5 @@ export const useJumpGame = () => {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [press])
 
-  return { canvasRef, status, score, press, restart: start }
+  return { canvasRef, status, score, highScore, isNewRecord, isConfirmingClear, clearRecord, press, restart: start }
 }

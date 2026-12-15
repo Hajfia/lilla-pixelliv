@@ -28,6 +28,45 @@ $cork-outline: #c99a74;
 .writing-game__progress {
     margin: 0;
     font-size: calc(7px * var(--scale));
+    line-height: 1.4;
+    text-align: center;
+}
+
+.writing-game__checklist {
+    display: flex;
+    gap: calc(3px * var(--scale));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.writing-game__check {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: calc(12px * var(--scale));
+    height: calc(12px * var(--scale));
+    padding: 0;
+    border: calc(1px * var(--scale)) solid $cork-outline;
+    background-color: #fff;
+    cursor: pointer;
+
+    img {
+        width: calc(7px * var(--scale));
+        image-rendering: pixelated;
+    }
+
+    &[aria-current="true"] {
+        border: calc(1.5px * var(--scale)) solid $hot-pink-dark;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.writing-game__solved {
+    color: $hot-pink-dark;
 }
 
 .writing-game__row {
@@ -36,6 +75,25 @@ $cork-outline: #c99a74;
     justify-content: center;
     gap: calc(10px * var(--scale));
     height: calc(52px * var(--scale));
+}
+
+.writing-game__browse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.writing-game__arrow {
+    box-sizing: content-box;
+    width: calc(16px * var(--scale));
+    @include arrow-button;
+    padding: calc(10px * var(--scale));
+    margin: calc(-10px * var(--scale));
+}
+
+.writing-game__arrow--previous img {
+    scale: -1 1;
 }
 
 .writing-game__actions {
