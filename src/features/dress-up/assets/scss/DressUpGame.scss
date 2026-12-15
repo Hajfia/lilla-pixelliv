@@ -76,6 +76,32 @@ $scene-pixel: math.div(100cqw, 320);
     }
 }
 
+.dress-up__hit {
+    height: calc(var(--height) * #{$scene-pixel});
+    @include image-button;
+}
+
+.dress-up__rack-garment,
+.dress-up__garment {
+    pointer-events: none;
+    transition: filter 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+@media (hover: hover) {
+    .dress-up__hit:hover + .dress-up__rack-garment,
+    .dress-up__hit:hover + .dress-up__garment {
+        filter: $hover-glow;
+    }
+}
+
+.dress-up__rack-garment--taken {
+    visibility: hidden;
+}
+
 .dress-up__announcement {
     @include visually-hidden;
 }

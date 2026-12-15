@@ -27,12 +27,23 @@ export const useDressUp = () => {
   const [lipstickIndex, setLipstickIndex] = useState(0)
   const [announcement, setAnnouncement] = useState("")
 
-  const step = (slot: Slot, direction: 1 | -1) => {
-    const next = { ...outfit, [slot]: stepIndex(outfit[slot], direction, WARDROBE[slot].length) }
+  const changeSlot = (slot: Slot, index: number | null) => {
+    const next = { ...outfit, [slot]: index }
     if (slot === "top" && wearsDress(next)) next.bottom = null
     if (slot === "bottom" && wearsDress(outfit)) next.top = null
     setOutfit(next)
+    return next
+  }
+
+  const step = (slot: Slot, direction: 1 | -1) => {
+    const next = changeSlot(slot, stepIndex(outfit[slot], direction, WARDROBE[slot].length))
     setAnnouncement(garmentAt(slot, next[slot])?.label ?? SLOT_LABELS[slot].nothing)
+  }
+
+  const wear = (slot: Slot, index: number) => {
+    const isWorn = outfit[slot] === index
+    changeSlot(slot, isWorn ? null : index)
+    setAnnouncement(`${isWorn ? "Tog av" : "Tog på"} ${WARDROBE[slot][index].label}`)
   }
 
   const toggleAccessory = (name: AccessoryName) => {
@@ -72,5 +83,5 @@ export const useDressUp = () => {
 
   const lipstick = LIPSTICKS[lipstickIndex]
 
-  return { worn, step, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement }
+  return { outfit, worn, step, wear, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement }
 }

@@ -33,6 +33,39 @@ $game-pixel: math.div(100cqw, 320);
     text-shadow: 0 0.5cqw 0 #fff;
 }
 
+.jump-game__record {
+    position: absolute;
+    top: 4cqw;
+    left: 4cqw;
+    display: flex;
+    align-items: center;
+    gap: 1.5cqw;
+    font-size: 3.5cqw;
+    font-weight: 700;
+    color: $hot-pink-dark;
+    text-shadow: 0 0.4cqw 0 #fff;
+
+    p {
+        margin: 0;
+    }
+}
+
+.jump-game__clear {
+    width: calc(11 * #{$game-pixel});
+    transition: filter 200ms ease-out;
+    @include image-button;
+
+    @media (hover: hover) {
+        &:hover {
+            filter: $hover-glow;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 .jump-game__message {
     position: absolute;
     inset: 0;

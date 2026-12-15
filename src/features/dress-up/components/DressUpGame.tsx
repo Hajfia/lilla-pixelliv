@@ -1,9 +1,6 @@
 import { Fragment, type CSSProperties } from "react"
 import background from "../../room/assets/images/background-640.png"
 import mirror from "../../room/assets/images/mirror.png"
-import clothesRack from "../../room/assets/images/clothes-rack.png"
-import boots from "../../room/assets/images/boots.png"
-import heels from "../../room/assets/images/heels.png"
 import bookShelf from "../../room/assets/images/book-shelf.png"
 import arrow from "../../room/assets/images/arrow.png"
 import dollBody from "../assets/images/doll-body.png"
@@ -15,9 +12,10 @@ import SpriteStrip from "../../../shared/components/SpriteStrip"
 import { PET_SPRITES } from "../../pet/utils/petSprites"
 import { usePetChoiceStore } from "../../pet/store/petChoiceStore"
 import { useDressUp } from "../hooks/useDressUp"
-import { SLOTS, SLOT_LABELS, type Slot } from "../utils/wardrobe"
+import { DOLL_ZONES, DRESS_ZONE, SLOTS, SLOT_LABELS, WARDROBE, type Slot } from "../utils/wardrobe"
 import { ACCESSORIES, ACCESSORY_NAMES, type AccessoryName } from "../utils/accessories"
 import { LIPSTICK_SPOT } from "../utils/lipsticks"
+import { FLOOR_SHOES, RACK, RACK_GARMENTS } from "../utils/rack"
 import "../assets/scss/DressUpGame.scss"
 
 const ARROW_ROWS: { slot: Slot; y: number }[] = [
@@ -34,7 +32,7 @@ const place = (x: number, y: number, width: number) => ({ "--x": x, "--y": y, "-
 
 const DressUpGame = () => {
   const petSprites = PET_SPRITES[usePetChoiceStore((state) => state.petType)]
-  const { worn, step, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement } = useDressUp()
+  const { outfit, worn, step, wear, accessories, toggleAccessory, lipstick, nextLipstick, randomize, clearAll, announcement } = useDressUp()
 
   const layerOrder = worn.shoes?.boots ? BOOTS_LAYER_ORDER : LAYER_ORDER
   const wornAccessories = ACCESSORY_NAMES.filter((name) => accessories[name])
@@ -65,9 +63,44 @@ const DressUpGame = () => {
     <div className="dress-up">
       <img src={background} alt="" className="dress-up__item dress-up__background" style={place(-300, -305, 1200)} />
       <img src={mirror} alt="" className="dress-up__item" style={place(30, 6, 45)} />
-      <img src={clothesRack} alt="" className="dress-up__item" style={place(12, 70, 80)} />
-      <img src={boots} alt="" className="dress-up__item" style={place(24, 150, 30.7)} />
-      <img src={heels} alt="" className="dress-up__item" style={place(56, 162, 24)} />
+      <img src={RACK.src} alt="" className="dress-up__item" style={place(RACK.x, RACK.y, RACK.width)} />
+      {RACK_GARMENTS.map(({ slot, index, src, image, hit }) => {
+        const isWorn = outfit[slot] === index
+        return (
+          <Fragment key={src}>
+            <button
+              type="button"
+              className="dress-up__item dress-up__hit"
+              style={{ ...place(hit.x, hit.y, hit.width), "--height": hit.height } as CSSProperties}
+              aria-label={WARDROBE[slot][index].label}
+              aria-pressed={isWorn}
+              onClick={() => wear(slot, index)}
+            />
+            <img
+              src={src}
+              alt=""
+              className={isWorn ? "dress-up__item dress-up__rack-garment dress-up__rack-garment--taken" : "dress-up__item dress-up__rack-garment"}
+              style={place(image.x, image.y, image.width)}
+            />
+          </Fragment>
+        )
+      })}
+      {FLOOR_SHOES.map(({ index, src, x, y, width }) => {
+        const isWorn = outfit.shoes === index
+        return (
+          <button
+            key={src}
+            type="button"
+            className={isWorn ? "dress-up__item dress-up__accessory dress-up__accessory--taken" : "dress-up__item dress-up__accessory"}
+            style={place(x, y, width)}
+            aria-label={WARDROBE.shoes[index].label}
+            aria-pressed={isWorn}
+            onClick={() => wear("shoes", index)}
+          >
+            <img src={src} alt="" draggable={false} />
+          </button>
+        )
+      })}
       <img src={curtain} alt="" className="dress-up__item" style={place(105, 7, 110)} />
       {SHELF_Y.map((y) => (
         <img key={y} src={bookShelf} alt="" className="dress-up__item" style={place(246, y, 62)} />
@@ -104,7 +137,21 @@ const DressUpGame = () => {
         {lipstick.lips && <img src={lipstick.lips} alt="" className="dress-up__layer" />}
         {layerOrder.map((slot) => {
           const garment = worn[slot]
-          return garment && <img key={slot} src={garment.src} alt="" className="dress-up__layer" />
+          const index = outfit[slot]
+          if (!garment || index === null) return null
+          const zone = garment.dress ? DRESS_ZONE : DOLL_ZONES[slot]
+          return (
+            <Fragment key={slot}>
+              <button
+                type="button"
+                className="dress-up__item dress-up__hit"
+                style={{ ...place(zone.x, zone.y, zone.width), "--height": zone.height } as CSSProperties}
+                aria-label={`Ta av ${garment.label}`}
+                onClick={() => wear(slot, index)}
+              />
+              <img src={garment.src} alt="" className="dress-up__layer dress-up__garment" />
+            </Fragment>
+          )
         })}
         {worn.top?.sparkle && (
           <SpriteStrip src={worn.top.sparkle} frames={8} duration={1120} className="dress-up__layer" />

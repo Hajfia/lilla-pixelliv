@@ -1,4 +1,4 @@
-import { coinFlip } from "../../../shared/utils/random"
+import { coinFlip } from "../../../shared/utils/random.ts"
 
 export const GAME_WIDTH = 320
 export const GAME_HEIGHT = 180
@@ -16,13 +16,15 @@ export const RAINBOW_SIZES: Record<RainbowSize, { width: number; height: number 
 }
 
 const PET_GROUND_Y = GROUND_Y - PET_HEIGHT
-const GRAVITY = 1400
-const JUMP_SPEED = 380
-const START_SPEED = 120
+const GRAVITY = 1000
+const JUMP_SPEED = 320
+const START_SPEED = 100
 const SPEED_STEP = 15
 const MAX_SPEED = 240
 const POINTS_PER_STEP = 5
-const RAINBOW_INSET = 4
+const JUMP_BUFFER_SECONDS = 0.25
+const RAINBOW_INSET_SIDE = 2
+const RAINBOW_INSET_TOP = 4
 
 export type Rainbow = {
   x: number
@@ -38,6 +40,7 @@ export type World = {
   rainbows: Rainbow[]
   nextGap: number
   score: number
+  jumpBuffer: number
 }
 
 const speedFor = (score: number) =>
@@ -61,15 +64,18 @@ export const createWorld = (): World => ({
   rainbows: [],
   nextGap: 0,
   score: 0,
+  jumpBuffer: 0,
 })
 
 export const jumpWorld = (world: World): World =>
-  isOnGround(world) ? { ...world, velocityY: -JUMP_SPEED } : world
+  isOnGround(world) ? { ...world, velocityY: -JUMP_SPEED } : { ...world, jumpBuffer: JUMP_BUFFER_SECONDS }
 
 export const stepWorld = (world: World, seconds: number): World => {
   const speed = speedFor(world.score)
   const velocityY = world.velocityY + GRAVITY * seconds
   const petY = Math.min(world.petY + velocityY * seconds, PET_GROUND_Y)
+  const landed = petY === PET_GROUND_Y
+  const bufferedJump = landed && world.jumpBuffer > 0
 
   const moved = world.rainbows
     .map((rainbow) => ({ ...rainbow, x: rainbow.x - speed * seconds }))
@@ -84,19 +90,25 @@ export const stepWorld = (world: World, seconds: number): World => {
     time: world.time + seconds,
     distance: world.distance + speed * seconds,
     petY,
-    velocityY: petY === PET_GROUND_Y ? 0 : velocityY,
+    velocityY: bufferedJump ? -JUMP_SPEED : landed ? 0 : velocityY,
     rainbows: spawn ? [...rainbows, { x: GAME_WIDTH, size: randomSize(), passed: false }] : rainbows,
     nextGap: spawn ? randomGap(speed) : world.nextGap,
     score: world.score + cleared,
+    jumpBuffer: bufferedJump ? 0 : Math.max(world.jumpBuffer - seconds, 0),
   }
 }
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
 export const hitsRainbow = (world: World) =>
   world.rainbows.some((rainbow) => {
     const { width, height } = RAINBOW_SIZES[rainbow.size]
-    return (
-      rainbow.x + RAINBOW_INSET < PET_X + PET_WIDTH &&
-      rainbow.x + width - RAINBOW_INSET > PET_X &&
-      petBottom(world) > GROUND_Y - height + RAINBOW_INSET
-    )
+    const radiusX = width / 2 - RAINBOW_INSET_SIDE
+    const radiusY = height - RAINBOW_INSET_TOP
+    const centerX = rainbow.x + width / 2
+    const nearestX = clamp(centerX, PET_X, PET_X + PET_WIDTH)
+    const nearestY = clamp(GROUND_Y, world.petY, petBottom(world))
+    const dx = (nearestX - centerX) / radiusX
+    const dy = (nearestY - GROUND_Y) / radiusY
+    return dx * dx + dy * dy < 1
   })

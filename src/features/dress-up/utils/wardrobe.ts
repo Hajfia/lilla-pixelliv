@@ -26,6 +26,8 @@ import shoesBlackMaryJanes from "../assets/images/clothes/shoes-black-mary-janes
 import shoesBuckleBoots from "../assets/images/clothes/shoes-buckle-boots.png"
 import shoesWhiteFlats from "../assets/images/clothes/shoes-white-flats.png"
 import shoesMoonBoots from "../assets/images/clothes/shoes-moon-boots.png"
+import shoesFurBoots from "../assets/images/clothes/shoes-fur-boots.png"
+import shoesPinkHeels from "../assets/images/clothes/shoes-pink-heels.png"
 
 export const SLOTS = ["top", "bottom", "shoes"] as const
 export type Slot = (typeof SLOTS)[number]
@@ -43,6 +45,16 @@ export const SLOT_LABELS: Record<Slot, { name: string; nothing: string }> = {
   bottom: { name: "kjol eller byxor", nothing: "ingen kjol eller byxor" },
   shoes: { name: "skor", nothing: "barfota" },
 }
+
+type DollZone = { x: number; y: number; width: number; height: number }
+
+export const DOLL_ZONES: Record<Slot, DollZone> = {
+  top: { x: 12, y: 46, width: 42, height: 29 },
+  bottom: { x: 12, y: 75, width: 42, height: 30 },
+  shoes: { x: 11, y: 126, width: 48, height: 34 },
+}
+
+export const DRESS_ZONE: DollZone = { x: 14, y: 50, width: 40, height: 55 }
 
 export const WARDROBE: Record<Slot, Garment[]> = {
   top: [
@@ -77,5 +89,7 @@ export const WARDROBE: Record<Slot, Garment[]> = {
     { src: shoesBuckleBoots, label: "svarta kängor med spännen", boots: true },
     { src: shoesWhiteFlats, label: "vita ballerinaskor" },
     { src: shoesMoonBoots, label: "svarta fluffiga vinterkängor", boots: true },
+    { src: shoesFurBoots, label: "svarta stövlar med pälskant" },
+    { src: shoesPinkHeels, label: "rosa klackskor" },
   ],
 }

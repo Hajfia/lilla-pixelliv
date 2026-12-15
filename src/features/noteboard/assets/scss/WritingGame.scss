@@ -1,0 +1,168 @@
+@use "../../../../shared/assets/scss/variables" as *;
+@use "../../../../shared/assets/scss/buttons" as *;
+
+$cork: #f0cfae;
+$cork-shade: #ddb48f;
+$cork-outline: #c99a74;
+
+.writing-game {
+    display: grid;
+    justify-items: center;
+    gap: calc(8px * var(--scale));
+    width: calc(230px * var(--scale));
+    padding: calc(14px * var(--scale));
+    border: calc(1.5px * var(--scale)) solid $cork-outline;
+    background-color: $cork;
+    box-shadow:
+        inset calc(-2px * var(--scale)) calc(-2px * var(--scale)) 0 $cork-shade;
+    color: $focus-color;
+    font-family: $pixel-font;
+    font-size: calc(8px * var(--scale));
+}
+
+.writing-game__title {
+    margin: 0;
+    font-size: calc(10px * var(--scale));
+}
+
+.writing-game__progress {
+    margin: 0;
+    font-size: calc(7px * var(--scale));
+    line-height: 1.4;
+    text-align: center;
+}
+
+.writing-game__checklist {
+    display: flex;
+    gap: calc(3px * var(--scale));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.writing-game__check {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: calc(12px * var(--scale));
+    height: calc(12px * var(--scale));
+    padding: 0;
+    border: calc(1px * var(--scale)) solid $cork-outline;
+    background-color: #fff;
+    cursor: pointer;
+
+    img {
+        width: calc(7px * var(--scale));
+        image-rendering: pixelated;
+    }
+
+    &[aria-current="true"] {
+        border: calc(1.5px * var(--scale)) solid $hot-pink-dark;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.writing-game__solved {
+    color: $hot-pink-dark;
+}
+
+.writing-game__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(10px * var(--scale));
+    height: calc(52px * var(--scale));
+}
+
+.writing-game__browse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.writing-game__arrow {
+    box-sizing: content-box;
+    width: calc(16px * var(--scale));
+    @include arrow-button;
+    padding: calc(10px * var(--scale));
+    margin: calc(-10px * var(--scale));
+}
+
+.writing-game__arrow--previous img {
+    scale: -1 1;
+}
+
+.writing-game__actions {
+    display: grid;
+    grid-template-columns: calc(96px * var(--scale)) calc(50px * var(--scale));
+    align-items: center;
+    gap: calc(10px * var(--scale));
+}
+
+.writing-game__picture {
+    display: block;
+    width: calc(var(--picture-width) * var(--scale) * 1px);
+    image-rendering: pixelated;
+}
+
+.writing-game__pet {
+    width: calc(50px * var(--scale));
+}
+
+.writing-game__word {
+    margin: 0;
+    font-size: calc(20px * var(--scale));
+    line-height: 1;
+    white-space: nowrap;
+    color: $hot-pink-dark;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.writing-game__label {
+    font-size: calc(7px * var(--scale));
+}
+
+.writing-game__input {
+    width: 100%;
+    padding: calc(4px * var(--scale)) calc(6px * var(--scale));
+    border: calc(1.5px * var(--scale)) solid $cork-outline;
+    border-radius: calc(4px * var(--scale));
+    background-color: #fff;
+    color: $focus-color;
+    font-family: inherit;
+    font-size: calc(18px * var(--scale));
+    letter-spacing: 0.15em;
+    text-align: center;
+    text-transform: uppercase;
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+.writing-game__button {
+    @include pixel-button(calc(1px * var(--scale)));
+    @include hot-pink-button-colors;
+    padding: calc(6px * var(--scale)) calc(4px * var(--scale));
+    font-family: inherit;
+    font-size: calc(10px * var(--scale));
+    width: 100%;
+    white-space: nowrap;
+}
+
+.writing-game__feedback {
+    height: 2.4em;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0;
+    font-size: calc(9px * var(--scale));
+}
+
+.writing-game__feedback--right {
+    color: rgb(20 100 60);
+}
