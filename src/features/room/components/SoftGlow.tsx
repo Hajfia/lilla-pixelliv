@@ -7,7 +7,7 @@ type SoftGlowProps = {
   on: boolean
   width?: number
   height?: number
-  color?: "blue" | "lilac"
+  color?: "blue" | "lilac" | "green"
 }
 
 const SoftGlow = ({ cx, cy, on, width = 120, height = 80, color = "blue" }: SoftGlowProps) => {

@@ -8,6 +8,8 @@ import sofa from "./assets/images/sofa.png"
 import doorFrame from "./assets/images/door-frame.png"
 import doorClosed from "./assets/images/door-closed.png"
 import doorOpenImg from "./assets/images/door-open.png"
+import onlineLampOn from "./assets/images/online-lamp-on.png"
+import onlineLampOff from "./assets/images/online-lamp-off.png"
 import switchOn from "./assets/images/switch-on.png"
 import switchOff from "./assets/images/switch-off.png"
 import desk from "./assets/images/desk.png"
@@ -77,6 +79,7 @@ import { PET_SPRITES } from "../pet/utils/petSprites"
 import { useRoomScale } from "./hooks/useRoomScale"
 import { useDaytime } from "./hooks/useDaytime"
 import { useSeason } from "./hooks/useSeason"
+import { useBoardOnline } from "./hooks/useBoardOnline"
 import { WINDOW_IMAGES } from "./utils/windowImages"
 import WeatherLayer from "../weather/components/WeatherLayer"
 import { useWeather } from "../weather/hooks/useWeather"
@@ -116,6 +119,7 @@ const Room = () => {
   const motionOn = useSettingsStore((state) => state.motionOn)
   const toggleMotion = useSettingsStore((state) => state.toggleMotion)
   const doorOpen = usePetStore(selectIsAway)
+  const boardOnline = useBoardOnline()
   const toggleWalk = usePetStore((state) => state.toggleWalk)
   const toggleRead = usePetStore((state) => state.toggleRead)
   const reading = usePetStore((state) => state.activity === "read")
@@ -439,6 +443,13 @@ const Room = () => {
             onClick={toggleWalk}
             pressed={doorOpen}
           />
+          <RoomObject
+            src={boardOnline ? onlineLampOn : onlineLampOff}
+            alt={boardOnline ? "Grön lampa, LilyGo är online" : "Släckt lampa, LilyGo är offline"}
+            x={613}
+            y={140}
+            width={11}
+          />
           <Pet />
           <PetAnnouncer />
           <div className={lightsOn ? "room-night" : "room-night room-night--on"} />
@@ -460,6 +471,7 @@ const Room = () => {
           <SoftGlow cx={300} cy={218} on={!lightsOn} width={56} height={48} />
           <SoftGlow cx={381} cy={211} on={computerOn && !lightsOn} />
           <SoftGlow cx={89} cy={139} on={isPlaying && !lightsOn} width={56} height={40} />
+          <SoftGlow cx={616} cy={144} on={boardOnline} width={28} height={24} color="green" />
           <ZoomModal open={openItem === "painting"} origin={originRect} label="Tavlan förstorad" onClose={closeModal}>
             <PaintingZoom />
           </ZoomModal>

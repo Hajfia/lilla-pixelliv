@@ -31,3 +31,12 @@
         transparent
     );
 }
+
+.soft-glow--green {
+    background: radial-gradient(
+        closest-side,
+        rgb(150 245 140 / 60%),
+        rgb(95 214 90 / 28%) 55%,
+        transparent
+    );
+}
