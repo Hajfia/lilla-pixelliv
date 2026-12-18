@@ -1,3 +1,5 @@
+# Runs lint, typecheck, type coverage, tests and build on every pull request and push to main.
+# It remembers to check the code so I don't have to and catches broken code before it reaches Vercel
 name: CI
 
 on:
